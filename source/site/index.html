@@ -68,7 +68,7 @@ li button svg{margin:auto;display:block}
 .sheet h2{margin-top:4px}
 .opts{display:grid;gap:10px;margin-top:18px}
 .opts button{background:var(--tint);text-align:left;padding:12px 14px;font-weight:500;line-height:1.35}
-.opts .right{background:light-dark(#1c6b45,#1f7a4f);color:#fff}.opts .wrong{background:light-dark(#5c4449,#6d555a);color:#fff;text-decoration:line-through}
+.opts .right{background:light-dark(#1c6b45,#1f7a4f);color:#fff}.opts .wrong{background:light-dark(#5c4449,#6d555a);color:#fff}.opts .wrong span{text-decoration:line-through}
 .res{margin:0;font-size:14px;line-height:1.3;flex:1}
 /* quiz: --f shrinks from 1 until question, four answers and the button all fit on screen */
 #quiz{--f:1}
@@ -81,6 +81,10 @@ li button svg{margin:auto;display:block}
 #quiz .opts{gap:calc(8px*var(--f));margin:calc(12px*var(--f)) 0}
 #quiz .opts button{font-size:calc(16px*var(--f));line-height:1.25;padding:calc(9px*var(--f)) 12px}
 #quiz .foot{display:flex;align-items:center;gap:12px}
+#quiz .sheet{position:relative}#ask{padding-right:34px}
+#mute{position:absolute;top:2px;right:4px;width:44px;padding:0;background:none;color:var(--soft)}#mute svg{display:block;margin:auto}
+#quiz .opts button{display:flex;align-items:center;gap:10px}
+.opts b{flex:none;width:24px;height:24px;border-radius:7px;background:var(--page);color:var(--red);font-size:14px;line-height:24px;text-align:center}
 #qnext{flex:none;min-width:136px}
 #qshare{flex:1;padding-inline:8px}#res:empty{display:none}#res:empty+#qshare[hidden]+#qnext{flex:1}
 #quiz .prog i{margin-top:4px}
@@ -133,7 +137,7 @@ dialog .btn{width:100%;margin-top:10px}
 </section>
 <section id="quiz" hidden>
  <p class="prog" id="score"></p>
- <div class="sheet"><div id="ask"></div><div class="opts" id="opts"></div><div class="foot"><p class="res" id="res" role="status"></p><button class="tint btn" id="qshare" hidden>Share score</button><button class="solid btn" id="qnext">Next question</button></div></div>
+ <div class="sheet"><button id="mute" aria-label="Quiz sounds"></button><div id="ask"></div><div class="opts" id="opts"></div><div class="foot"><p class="res" id="res" role="status"></p><button class="tint btn" id="qshare" hidden>Share score</button><button class="solid btn" id="qnext">Next question</button></div></div>
 </section>
 </main>
 <nav><div>
@@ -157,9 +161,9 @@ const STAR='<svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg>';
 const KEY='corrigan-words-v1';
 let W=[],by={},deck=[],cur=0,view='',shown=60,db=null,docRef=null,timer=0,hist=[];
 // st[slug] = {k:'k'|'l'|'', s:0|1, t:time}; newest entry wins when devices are merged
-let st={},round=null,recent=[]; // round = {ids:[10 word ids], res:[1|0 per answered question]}; recent = ids asked lately
-try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');st=o.st||{};round=o.round||null;recent=o.recent||[]}catch(e){}
-const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify({st,round,recent}))}catch(e){}};
+let st={},round=null,recent=[],quiet=false; // round = {ids:[10 word ids], res:[1|0 per answered question]}; recent = ids asked lately
+try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');st=o.st||{};round=o.round||null;recent=o.recent||[];quiet=!!o.quiet}catch(e){}
+const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify({st,round,recent,quiet}))}catch(e){}};
 const get=w=>st[w.id]||{k:'',s:0};
 const mark=(w,ch)=>{st[w.id]={...get(w),...ch,t:Date.now()};keep();clearTimeout(timer);timer=setTimeout(sync,1500)};
 const merge=o=>{for(const i in o||{})if(by[i]&&(!st[i]||(o[i].t||0)>(st[i].t||0)))st[i]=o[i]};
@@ -241,6 +245,21 @@ addEventListener('resize',fit);document.fonts?.ready.then(fit);
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const ROUND=10;
+// short tones made on the spot: [pitch in Hz, start, length] in seconds
+const TONES={right:[[659.3,0,.14],[987.8,.1,.32]],wrong:[[220,0,.16],[164.8,.13,.3]],pass:[[330,0,.2]]};
+let ac=null;
+function tone(k){
+ if(quiet)return;
+ try{
+  ac??=new(window.AudioContext||window.webkitAudioContext)();
+  const go=()=>{const t0=ac.currentTime+.01;for(const[f,a,d]of TONES[k]){const o=ac.createOscillator(),g=ac.createGain(),t=t0+a;
+   o.type=k==='right'?'sine':'triangle';o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.22,t+.012);g.gain.exponentialRampToValueAtTime(.001,t+d);
+   o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d+.02)}};
+  // iPhones pause sound when the app is left, so wake it inside the tap first
+  ac.state==='running'?go():ac.resume().then(go,()=>{});
+ }catch(e){}
+}
+function muted(){$('mute').innerHTML=`<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z${quiet?'M17 9l5 6M22 9l-5 6':'M16.5 8.5a5 5 0 0 1 0 7M19 6a9 9 0 0 1 0 12'}"/></svg>`;$('mute').setAttribute('aria-pressed',!quiet)}
 // ten different words, none from the last 20 quizzes; up to three come from the learning list
 function newRound(){
  const old=new Set(recent),fresh=mix(W.filter(w=>!old.has(w.id))),l=fresh.filter(w=>get(w).k==='l').slice(0,3);
@@ -256,7 +275,7 @@ function ask(){
  while(o.length<4){const x=pick(W);if(x.th!==w.th&&(x.k===w.k||w.k==='d')&&!o.includes(x))o.push(x)}
  Q={w,rev:Math.random()<.4,o:mix(o),done:false};
  $('ask').innerHTML=Q.rev?`<p class="pos" style="margin:0">Which word means</p><p class="def">${esc(w.d)}</p>`:`<p class="pos" style="margin:0">What does this mean?</p><h2>${esc(w.w)}</h2><p class="say">${esc(w.p)}</p>`;
- $('opts').className='opts';$('opts').innerHTML=Q.o.map((x,i)=>`<button data-i="${i}">${esc(Q.rev?x.w:x.d)}</button>`).join('');
+ $('opts').className='opts';$('opts').innerHTML=Q.o.map((x,i)=>`<button data-i="${i}"><b>${i+1}</b><span>${esc(Q.rev?x.w:x.d)}</span></button>`).join('');
  $('res').textContent='';$('qshare').hidden=true;$('qnext').textContent='I don’t know';tally();fit();
 }
 function tally(){
@@ -264,7 +283,7 @@ function tally(){
  $('score').innerHTML=`Question ${Math.min(n,ROUND)} of ${ROUND}<i><b style="width:${round.res.length/ROUND*100}%"></b></i>`;
 }
 function answer(i){
- if(!Q||Q.done)return;Q.done=true;const ok=Q.o[i]===Q.w;round.res.push(ok?1:0);if(!ok)mark(Q.w,{k:'l'});keep();
+ if(!Q||Q.done)return;Q.done=true;const ok=Q.o[i]===Q.w;tone(ok?'right':i<0?'pass':'wrong');round.res.push(ok?1:0);if(!ok)mark(Q.w,{k:'l'});keep();
  [...$('opts').children].forEach((b,j)=>{b.className=Q.o[j]===Q.w?'right':j===i?'wrong':''});
  $('res').textContent=ok?'Correct!':(i<0?'Now you know.':'Not quite.')+' Added to your learning list.';
  $('qnext').textContent=round.res.length<ROUND?'Next question':'See my score';tally();fit();
@@ -298,6 +317,8 @@ $('more').onclick=()=>{shown+=60;list()};
 $('list').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;const w=by[b.dataset.s];mark(w,{s:get(w).s?0:1});b.className=get(w).s?'on':'';b.setAttribute('aria-pressed',!!get(w).s)};
 $('opts').onclick=e=>{const b=e.target.closest('button');if(b)answer(+b.dataset.i)};
 $('qnext').onclick=()=>{if(Q&&!Q.done)answer(-1);else{if(!Q)newRound();quiz();scrollTo(0,0)}};
+$('mute').onclick=()=>{quiet=!quiet;keep();muted();tone('right')};muted();
+addEventListener('keydown',e=>{if(view==='quiz'&&Q&&!Q.done&&!$('dlg').open&&/^[1-4]$/.test(e.key)&&!e.ctrlKey&&!e.metaKey&&!e.altKey)answer(e.key-1)});
 $('qshare').onclick=()=>share('Share your score',`I scored ${round.res.reduce((a,b)=>a+b,0)} out of ${ROUND} on the Corrigan Word Learner quiz. Can you beat me?\n\n${APP_URL}#quiz`);
 $('shareapp').onclick=()=>share('Share the app',`I'm building my vocabulary with the Corrigan Word Learner: 1,000 words worth knowing, with pronunciations and definitions.\n\n${APP_URL}`);
 $('sharew').onclick=()=>{const w=deck[cur];share('Send this word',`*${w.w}* (${w.p}), ${POS[w.k]}\n${w.d}\n_${w.e}_\n\n${APP_URL}#w-${w.id}`)};
