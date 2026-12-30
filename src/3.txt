@@ -1,0 +1,102 @@
+#Ideas and argument
+a priori|a|ah-pry-OR-eye|Based on reasoning alone rather than observation.|Mathematics is the usual example of a priori knowledge.
+abstruse|a|ab-STROOSS|Difficult to understand; obscure.|His theory is abstruse even to physicists.
+acumen|n|AK-yuh-mun|The ability to make quick, good judgements.|Her business acumen saved the shop.
+analogous|a|uh-NAL-uh-gus|Comparable in certain respects.|A bird's wing is analogous to an aircraft's.
+anomaly|n|uh-NOM-uh-lee|Something that departs from what is normal.|One anomaly in the data led to the discovery.
+antithesis|n|an-TITH-uh-sis|The direct opposite of something.|He is the antithesis of a salesman.
+apposite|a|AP-uh-zit|Very appropriate in the circumstances.|She found an apposite quotation for the card.
+arcane|a|ar-KAYN|Understood by few; mysterious.|The arcane rules of cricket delight him.
+axiom|n|AK-see-um|A statement accepted as true without proof.|It is an axiom of politics that voters hate chaos.
+byzantine|a|BIZ-un-teen|Excessively complicated, as of a system.|The byzantine tax code keeps accountants busy.
+casuistry|n|KAZH-oo-iss-tree|Clever but unsound reasoning, especially on moral questions.|It took some casuistry to justify the third cake.
+circumspect|a|SUR-kum-spekt|Cautious and unwilling to take risks.|Be circumspect about what you put in email.
+cogitate|v|KOJ-ih-tayt|To think deeply.|He retired to the shed to cogitate.
+cognisant|a|KOG-nih-zunt|Aware of something.|We are cognisant of the risks.
+conjecture|n|kun-JEK-cher|An opinion formed on incomplete information.|What happened next is pure conjecture.
+conundrum|n|kuh-NUN-drum|A confusing, difficult problem.|How to feed nine on one chicken was a conundrum.
+corollary|n|kuh-ROL-uh-ree|A natural consequence or result.|Traffic is a corollary of cheap petrol.
+corroborate|v|kuh-ROB-uh-rayt|To confirm or support with evidence.|Two neighbours corroborated her story.
+credence|n|KREE-duns|Belief that something is true.|The photos lend credence to his claim.
+credulous|a|KRED-yuh-lus|Too ready to believe things.|Credulous buyers paid fortunes for the fake relics.
+deduce|v|dih-DYOOSS|To reach a conclusion by reasoning.|From the crumbs I deduced a midnight raid.
+delineate|v|dih-LIN-ee-ayt|To describe or outline precisely.|The contract delineates each partner's duties.
+dialectic|n|dy-uh-LEK-tik|The testing of truth through opposing arguments.|Socrates taught through dialectic, not lectures.
+dichotomy|n|dy-KOT-uh-mee|A division into two sharply contrasting things.|The dichotomy between art and science is false.
+discern|v|dih-SURN|To recognise or perceive clearly.|I could just discern a ship in the fog.
+discrete|a|dih-SKREET|Individually separate and distinct.|Break the project into five discrete stages.
+disingenuous|a|dis-in-JEN-yoo-us|Not sincere; pretending to know less than one does.|It is disingenuous to call the cut a "reform".
+dogma|n|DOG-muh|A set of beliefs laid down as unquestionably true.|She questioned the dogma of her profession.
+eclectic|a|ih-KLEK-tik|Drawing on a wide variety of sources.|His eclectic playlist runs from Bach to bhangra.
+elucidate|v|ih-LOO-sih-dayt|To make clear; explain.|Could you elucidate your second point?
+empirical|a|em-PIR-ih-kul|Based on observation or experiment, not theory.|There is no empirical evidence for the claim.
+epiphany|n|ih-PIF-uh-nee|A sudden moment of insight.|In the shower he had an epiphany about the plot.
+epistemology|n|ih-pis-tuh-MOL-uh-jee|The study of knowledge and how we know things.|Epistemology asks what separates belief from knowledge.
+equivocal|a|ih-KWIV-uh-kul|Open to more than one interpretation; ambiguous.|The test results were equivocal.
+erroneous|a|ih-ROH-nee-us|Wrong; incorrect.|He was billed on an erroneous reading.
+esoteric|a|es-uh-TERR-ik|Intended for or understood by only a few.|The journal covers esoteric points of grammar.
+exegesis|n|ek-sih-JEE-sis|Critical explanation of a text.|The sermon was an exegesis of a single verse.
+extrapolate|v|ik-STRAP-uh-layt|To extend known facts to estimate the unknown.|Don't extrapolate a trend from two points.
+fallacious|a|fuh-LAY-shus|Based on a mistaken belief or faulty logic.|It is fallacious to assume old means wise.
+fallacy|n|FAL-uh-see|A mistaken belief or error in reasoning.|The gambler's fallacy has ruined many.
+gnomic|a|NOH-mik|Brief, wise-sounding and hard to interpret.|The coach's gnomic advice was "Be the pitch."
+heretical|a|huh-RET-ih-kul|Opposed to accepted beliefs.|It was heretical to suggest tea was overrated.
+heterodox|a|HET-er-uh-doks|Not conforming to accepted views.|Her heterodox economics is now mainstream.
+heuristic|n|hyoo-RIS-tik|A practical rule of thumb for solving problems.|"Buy the second cheapest" is a common heuristic.
+hypothesis|n|hy-POTH-uh-sis|A proposed explanation to be tested.|The experiment disproved our hypothesis.
+ideologue|n|EYE-dee-uh-log|An uncompromising supporter of a set of beliefs.|The minister was a manager, not an ideologue.
+inchoate|a|in-KOH-it|Just begun and not fully formed.|She had an inchoate idea for a novel.
+incisive|a|in-SY-siv|Clear, sharp and direct in analysis.|One incisive question exposed the flaw.
+incongruous|a|in-KONG-groo-us|Out of place or not in harmony.|A chandelier looked incongruous in the barn.
+incontrovertible|a|in-kon-truh-VUR-tuh-bul|Impossible to deny or dispute.|The footage was incontrovertible proof.
+inductive|a|in-DUK-tiv|Reasoning from particular cases to a general rule.|Science relies heavily on inductive reasoning.
+inexplicable|a|in-ek-SPLIK-uh-bul|Unable to be explained.|For some inexplicable reason the lights stayed on.
+infer|v|in-FUR|To conclude from evidence rather than direct statement.|I inferred from her tone that we had lost.
+inscrutable|a|in-SKROO-tuh-bul|Impossible to understand or interpret.|The cat regarded us with inscrutable eyes.
+insular|a|IN-syuh-ler|Uninterested in ideas or people outside one's own group.|The village had grown insular over the years.
+intuitive|a|in-TYOO-ih-tiv|Known or used by instinct rather than reasoning.|The new controls are pleasingly intuitive.
+irrefutable|a|ih-REF-yuh-tuh-bul|Impossible to disprove.|The DNA evidence was irrefutable.
+lucid|a|LOO-sid|Clear and easy to understand.|It is the most lucid account of the war I've read.
+milieu|n|meel-YUR|A person's social or cultural environment.|She was at home in the theatrical milieu.
+moot|a|MOOT|Open to debate; or no longer of practical importance.|With the bridge gone, the route became a moot point.
+myopic|a|my-OP-ik|Short-sighted; lacking foresight.|Cutting maintenance is a myopic economy.
+nebulous|a|NEB-yuh-lus|Vague; not clearly defined.|He has nebulous plans to travel.
+non sequitur|n|non-SEK-wih-ter|A statement that does not logically follow.|His answer about cheese was a complete non sequitur.
+nuance|n|NYOO-ahnss|A subtle difference in meaning, tone or feeling.|Translation loses the nuance of the joke.
+obfuscate|v|OB-fuh-skayt|To make unclear or hard to understand, often deliberately.|The small print is designed to obfuscate.
+objective|a|ub-JEK-tiv|Not influenced by personal feelings.|A judge must stay objective.
+ontology|n|on-TOL-uh-jee|The branch of philosophy dealing with the nature of being.|Whether numbers exist is a question of ontology.
+opaque|a|oh-PAYK|Not transparent; hard to understand.|The bank's fees are deliberately opaque.
+orthodox|a|OR-thuh-doks|Following accepted beliefs or practices.|He took the orthodox route from school to law.
+paradigm|n|PARR-uh-dyme|A typical model or pattern of something.|Relativity brought a new paradigm to physics.
+paradox|n|PARR-uh-doks|A statement that seems contradictory but may be true.|It is a paradox that standing still can be tiring.
+parochial|a|puh-ROH-kee-ul|Having a narrow, limited outlook.|The paper's parochial news ignored the war.
+percipient|a|per-SIP-ee-unt|Showing good insight or understanding.|A percipient friend noticed she was unhappy.
+peruse|v|puh-ROOZ|To read carefully; also, informally, to look through.|She perused the contract line by line.
+plausible|a|PLAW-zuh-bul|Seeming reasonable or probable.|The dog ate it is barely a plausible excuse.
+posit|v|POZ-it|To put forward as a basis for argument.|The theory posits a hidden ninth planet.
+postulate|v|POS-chuh-layt|To suggest or assume as true for discussion.|Astronomers postulated an unseen companion star.
+precept|n|PREE-sept|A general rule guiding behaviour or thought.|He lived by the precepts of his grandmother.
+prescient|a|PRESS-ee-unt|Seeming to know events before they happen.|Her prescient novel imagined video calls.
+presuppose|v|pree-suh-POHZ|To require or assume beforehand.|The recipe presupposes a decent oven.
+quandary|n|KWON-duh-ree|A state of uncertainty over what to do.|Two invitations put him in a quandary.
+ratiocination|n|rat-ee-oss-ih-NAY-shun|The process of logical thinking.|Poe called his detective stories tales of ratiocination.
+rationale|n|rash-uh-NAL|The reasons behind a decision or belief.|Explain the rationale for moving the office.
+recondite|a|REK-un-dyte|Little known; obscure.|He can talk for hours on recondite naval history.
+refute|v|rih-FYOOT|To prove wrong.|The records refute his version of events.
+reify|v|RAY-ih-fy|To treat something abstract as if it were a real thing.|We reify "the market" as though it had moods.
+ruminate|v|ROO-mih-nayt|To think deeply about something.|She ruminated on the offer for a week.
+semantic|a|sih-MAN-tik|Relating to meaning in language.|The dispute was semantic, not practical.
+specious|a|SPEE-shus|Seeming right but actually wrong.|It was a specious argument, neatly delivered.
+spurious|a|SPYOOR-ee-us|False or fake; not genuine.|The advert made spurious health claims.
+syllogism|n|SIL-uh-jiz-um|An argument drawing a conclusion from two premises.|"All men are mortal" begins a famous syllogism.
+synthesis|n|SIN-thuh-sis|The combining of parts or ideas into a whole.|Her book is a synthesis of ten years' research.
+tacit|a|TASS-it|Understood without being stated.|There was a tacit agreement never to mention it.
+tangential|a|tan-JEN-shul|Only slightly connected with the subject.|His point was interesting but tangential.
+tautology|n|taw-TOL-uh-jee|Saying the same thing twice in different words.|"Free gift" is a tautology.
+teleological|a|tel-ee-uh-LOJ-ih-kul|Explaining things by their purpose or goal.|"Eyes exist so that we can see" is a teleological claim.
+tendentious|a|ten-DEN-shus|Promoting a particular, controversial viewpoint.|The documentary was lively but tendentious.
+tenet|n|TEN-it|A main principle of a belief or theory.|Non-violence is a central tenet of the movement.
+tenuous|a|TEN-yoo-us|Very weak or slight.|The link between the two crimes is tenuous.
+treatise|n|TREE-tiss|A formal, systematic written work on a subject.|She published a treatise on bees.
+truism|n|TROO-iz-um|A statement so obviously true it says nothing new.|It's a truism that children grow up fast.

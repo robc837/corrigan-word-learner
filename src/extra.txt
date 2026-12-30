@@ -1,0 +1,168 @@
+1|sanctimonious|a|sangk-tih-MOH-nee-us|Making a show of being morally superior.|Spare me the sanctimonious lecture on recycling.
+1|sanguine|a|SANG-gwin|Optimistic, especially in a difficult situation.|She is sanguine about the company's prospects.
+1|scrupulous|a|SKROO-pyuh-lus|Very careful to be honest, fair and thorough.|He is scrupulous about declaring gifts.
+1|stoic|a|STOH-ik|Enduring pain or hardship without complaint.|She was stoic throughout the long treatment.
+1|supercilious|a|soo-per-SIL-ee-us|Behaving as though superior to others.|The shop assistant gave a supercilious sniff.
+1|surly|a|SUR-lee|Bad-tempered and unfriendly.|A surly porter pointed at the stairs.
+1|sybarite|n|SIB-uh-ryte|A person devoted to luxury and pleasure.|Only a sybarite needs three kinds of bath oil.
+1|sycophant|n|SIK-uh-fant|Someone who flatters powerful people to gain advantage.|The king was surrounded by sycophants.
+1|tenacious|a|tuh-NAY-shus|Holding on firmly; persistent.|A tenacious reporter uncovered the truth.
+1|timorous|a|TIM-er-us|Nervous and lacking confidence.|A timorous knock came at the door.
+1|truculent|a|TRUK-yuh-lunt|Quick to argue or fight; defiant.|The truculent teenager refused to move.
+1|unassuming|a|un-uh-SYOO-ming|Modest; not seeking attention.|The unassuming man at the back owned the building.
+1|unctuous|a|UNGK-choo-us|Excessively flattering in an oily, insincere way.|An unctuous salesman praised my taste.
+1|urbane|a|ur-BAYN|Courteous, refined and confident.|The urbane diplomat never raised his voice.
+1|vainglorious|a|vayn-GLOR-ee-us|Excessively proud of oneself.|The vainglorious general commissioned his own statue.
+1|venal|a|VEE-nul|Open to bribery; corrupt.|Venal officials sold passports for cash.
+1|virtuoso|n|vur-choo-OH-soh|A person highly skilled in an art, especially music.|She is a virtuoso on the accordion.
+1|vivacious|a|vih-VAY-shus|Attractively lively and animated.|Their vivacious daughter ran the party.
+1|voluble|a|VOL-yuh-bul|Talking fluently, readily and at length.|He grew voluble on the subject of trains.
+1|wastrel|n|WAY-strul|A wasteful or good-for-nothing person.|The wastrel gambled away his inheritance.
+1|winsome|a|WIN-sum|Attractive in a fresh, innocent way.|She won them over with a winsome smile.
+1|zealot|n|ZEL-ut|A person who is fanatical about a cause.|He's a fitness zealot who weighs his lettuce.
+2|tete-a-tete|n|tet-ah-TET|A private conversation between two people.|They had a tete-a-tete in the garden.
+2|trenchant|a|TREN-chunt|Vigorous, sharp and incisive in expression.|She made trenchant criticisms of the plan.
+2|trite|a|TRYTE|Unoriginal and dull from overuse.|The card carried a trite verse about friendship.
+2|vitriolic|a|vit-ree-OL-ik|Filled with bitter criticism or malice.|He received a vitriolic email about his haircut.
+2|voluminous|a|vuh-LOO-mih-nus|Very lengthy or very large.|Their voluminous correspondence fills six boxes.
+2|waffle|v|WOF-ul|To speak or write at length without saying much.|He waffled for ten minutes and sat down.
+2|wry|a|RY|Drily and mockingly humorous.|She made a wry comment about the weather.
+3|ubiquitous|a|yoo-BIK-wih-tus|Seeming to be found everywhere.|Coffee shops are now ubiquitous.
+3|unequivocal|a|un-ih-KWIV-uh-kul|Leaving no doubt; completely clear.|Her answer was an unequivocal no.
+3|untenable|a|un-TEN-uh-bul|Impossible to defend or maintain.|After the leak, his position was untenable.
+3|utilitarian|a|yoo-til-ih-TAIR-ee-un|Designed to be useful rather than attractive.|The block is grey and utilitarian.
+3|utopian|a|yoo-TOH-pee-un|Aiming for an impossibly perfect society.|He had a utopian vision of a world without money.
+3|vacuous|a|VAK-yoo-us|Showing no thought or intelligence.|The interview was a string of vacuous remarks.
+3|veracity|n|vuh-RASS-ih-tee|Truthfulness or accuracy.|Nobody doubted the veracity of her account.
+3|verisimilitude|n|verr-ih-sih-MIL-ih-tyood|The appearance of being true or real.|Real mud added verisimilitude to the play.
+3|weltanschauung|n|VELT-ahn-show-uung|A particular view of life; a world view.|War changed his whole weltanschauung.
+3|zeitgeist|n|ZYTE-gyste|The defining spirit or mood of a period.|The song captured the zeitgeist of the sixties.
+4|sullen|a|SUL-un|Bad-tempered, sulky and silent.|He ate his peas in sullen silence.
+4|trepidation|n|trep-ih-DAY-shun|Fear about something that may happen.|She opened the envelope with trepidation.
+4|umbrage|n|UM-brij|Offence or annoyance.|He took umbrage at the word "elderly".
+4|vehement|a|VEE-uh-munt|Showing strong, passionate feeling.|There was vehement opposition to the bypass.
+4|vexation|n|vek-SAY-shun|The state of being annoyed or worried.|He sighed in vexation at the tangled wool.
+4|vindictive|a|vin-DIK-tiv|Having a strong desire for revenge.|It was a vindictive review by a former friend.
+4|visceral|a|VISS-er-ul|Felt deeply and instinctively, not by reason.|She had a visceral dislike of the house.
+4|wistful|a|WIST-ful|Having a vague, regretful longing.|He cast a wistful glance at the sea.
+4|woebegone|a|WOH-bih-gon|Sad or miserable in appearance.|A woebegone spaniel waited at the gate.
+4|wrath|n|ROTH|Extreme anger.|He feared the wrath of his grandmother.
+4|zeal|n|ZEEL|Great energy or enthusiasm for a cause.|She tackled the weeds with missionary zeal.
+5|plebeian|a|pluh-BEE-un|Relating to ordinary people; lacking refinement.|He confessed to a plebeian love of chips.
+5|plutocrat|n|PLOO-tuh-krat|A person whose power comes from wealth.|Plutocrats arrived by helicopter.
+5|prerogative|n|prih-ROG-uh-tiv|A right or privilege belonging to a particular person.|It is her prerogative to change her mind.
+5|proletariat|n|proh-lih-TAIR-ee-ut|Working-class people as a group.|Marx looked to the proletariat for revolution.
+5|proscribe|v|proh-SKRYBE|To forbid, especially by law.|The regime proscribed all public meetings.
+5|purge|v|PURJ|To remove unwanted people or things.|The leader purged his rivals.
+5|putsch|n|PUUCH|A violent attempt to overthrow a government.|The putsch failed within hours.
+5|quell|v|KWEL|To put an end to, often by force.|Extra police were sent to quell the riot.
+5|quorum|n|KWOR-um|The minimum number needed for a valid meeting.|With only two present, there was no quorum.
+5|recalcitrant|a|rih-KAL-sih-trunt|Stubbornly uncooperative with authority.|The recalcitrant mule sat down.
+5|regalia|n|rih-GAY-lee-uh|Ceremonial clothing and emblems.|The mayor arrived in full regalia.
+5|relegate|v|REL-ih-gayt|To move to a lower rank or position.|The old sofa was relegated to the garage.
+5|remit|n|REE-mit|The area of activity one is responsible for.|Parking falls outside my remit.
+5|repudiate|v|rih-PYOO-dee-ayt|To reject or refuse to accept.|She repudiated the claims in court.
+5|sanction|n|SANGK-shun|Official permission; or a penalty for breaking rules.|The march went ahead without official sanction.
+5|sedition|n|suh-DISH-un|Words or acts inciting rebellion against the state.|The printer was jailed for sedition.
+5|serfdom|n|SURF-dum|The condition of a labourer bound to a lord's land.|Russia abolished serfdom in 1861.
+5|sinecure|n|SIN-ih-kyoor|A paid job requiring little or no work.|The post was a comfortable sinecure.
+5|sovereign|a|SOV-rin|Having supreme or independent power.|Each sovereign state has one vote.
+5|status quo|n|stay-tus-KWOH|The existing state of affairs.|The committee voted to keep the status quo.
+5|subjugate|v|SUB-juh-gayt|To bring under control by conquest.|The Romans subjugated much of Europe.
+5|subversive|a|sub-VUR-siv|Seeking to undermine an established system.|The puppet show was quietly subversive.
+5|suffrage|n|SUF-rij|The right to vote.|They campaigned for universal suffrage.
+5|totalitarian|a|toh-tal-ih-TAIR-ee-un|Of government with total control over its citizens.|The novel imagines a totalitarian state.
+5|triumvirate|n|try-UM-vih-rit|A group of three people sharing power.|A triumvirate of sisters ran the bakery.
+5|tyranny|n|TIRR-uh-nee|Cruel and oppressive rule.|They fled the tyranny of the emperor.
+5|usurp|v|yoo-ZURP|To take power or a position without right.|He plotted to usurp his brother's throne.
+5|vassal|n|VASS-ul|A person or state subordinate to another.|The duke was a vassal of the French king.
+5|xenophobia|n|zen-uh-FOH-bee-uh|Dislike or fear of people from other countries.|The speech was condemned for its xenophobia.
+6|unsavoury|a|un-SAY-vuh-ree|Unpleasant, or morally distasteful.|The bar had an unsavoury reputation.
+6|verdant|a|VUR-dunt|Green with growing plants.|The train crossed a verdant valley.
+6|virtuosity|n|vur-choo-OSS-ih-tee|Great technical skill, especially in the arts.|The solo was a display of sheer virtuosity.
+6|viscous|a|VISS-kus|Thick and sticky; slow to flow.|Viscous honey crept down the spoon.
+6|voluptuous|a|vuh-LUP-choo-us|Richly pleasing to the senses.|The composer loved voluptuous harmonies.
+6|zaftig|a|ZAF-tig|Of a woman, pleasantly plump; full-figured.|She played the zaftig heroine with gusto.
+7|protracted|a|pruh-TRAK-tid|Lasting longer than expected.|A protracted strike closed the port.
+7|quotidian|a|kwoh-TID-ee-un|Ordinary or everyday; daily.|The diary records quotidian worries about money.
+7|recrudescence|n|ree-kroo-DESS-uns|The return of something undesirable.|Doctors feared a recrudescence of the disease.
+7|relapse|v|rih-LAPS|To return to a worse state after improving.|He gave up sugar, then relapsed at Easter.
+7|respite|n|RESS-pyte|A short rest from something difficult.|The rain brought respite from the heat.
+7|resurgent|a|rih-SUR-junt|Rising again after a period of weakness.|The resurgent team won six in a row.
+7|retrospective|a|ret-ruh-SPEK-tiv|Looking back on past events.|The gallery held a retrospective show of her work.
+7|sempiternal|a|sem-pih-TUR-nul|Eternal and unchanging.|The monks sang of sempiternal light.
+7|sporadic|a|spuh-RAD-ik|Occurring at irregular intervals.|Sporadic gunfire was heard overnight.
+7|stagnant|a|STAG-nunt|Not flowing or developing.|Wages have been stagnant for a decade.
+7|superannuated|a|soo-per-AN-yoo-ay-tid|Too old or outdated to be useful.|He drives a superannuated tractor to work.
+7|superlative|a|soo-PUR-luh-tiv|Of the highest quality.|The restaurant serves superlative fish.
+7|supplant|v|suh-PLAHNT|To take the place of.|Email has largely supplanted the letter.
+7|tardy|a|TAR-dee|Late, or slow to act.|I apologise for my tardy reply.
+7|transient|a|TRAN-zee-unt|Lasting only a short time.|The pain is sharp but transient.
+7|transitory|a|TRAN-zih-tor-ee|Not permanent.|Fashionable slang is transitory.
+7|unremitting|a|un-rih-MIT-ing|Never relaxing or slackening.|She cared for him with unremitting patience.
+7|vestige|n|VESS-tij|A trace of something disappearing or gone.|The last vestiges of snow lay under the hedge.
+7|vicissitude|n|vih-SISS-ih-tyood|A change of circumstances, usually unwelcome.|They survived the vicissitudes of farm life.
+7|volatile|a|VOL-uh-tyle|Liable to change rapidly and unpredictably.|Oil prices remain volatile.
+7|wane|v|WAYN|To decrease in strength or extent.|Interest in the scandal soon waned.
+7|zenith|n|ZEN-ith|The highest or most successful point.|At its zenith the empire spanned three continents.
+8|rebuke|v|rih-BYOOK|To criticise sharply.|The judge rebuked the lawyer for shouting.
+8|recrimination|n|rih-krim-ih-NAY-shun|An accusation made in reply to another.|The talks ended in bitter recrimination.
+8|reprehensible|a|rep-rih-HEN-suh-bul|Deserving strong condemnation.|His treatment of the staff was reprehensible.
+8|ruinous|a|ROO-ih-nus|Disastrous or destructive.|They paid a ruinous rate of interest.
+8|schism|n|SKIZ-um|A split within a group over strong differences.|A schism divided the church.
+8|scurrilous|a|SKURR-ih-lus|Spreading scandalous, damaging claims.|He denied the scurrilous rumours.
+8|strident|a|STRY-dunt|Loud and harsh; forcefully expressing a view.|Strident voices demanded his resignation.
+8|strife|n|STRYFE|Angry or bitter disagreement.|The country was torn by civil strife.
+8|treacherous|a|TRECH-er-us|Guilty of betrayal; or hiding dangers.|Ice made the path treacherous.
+8|tribulation|n|trib-yuh-LAY-shun|Great trouble or suffering.|She wrote of the trials and tribulations of motherhood.
+8|turpitude|n|TUR-pih-tyood|Depravity; wickedness.|He was dismissed for moral turpitude.
+8|vendetta|n|ven-DET-uh|A prolonged, bitter feud.|He claims the paper has a vendetta against him.
+8|virulent|a|VIRR-uh-lunt|Extremely harmful, or bitterly hostile.|A virulent strain of flu swept the school.
+8|vituperative|a|vih-TYOO-per-uh-tiv|Bitter and abusive.|She published a vituperative attack on her editor.
+8|wanton|a|WON-tun|Deliberate, cruel and unprovoked.|It was an act of wanton destruction.
+9|obviate|v|OB-vee-ayt|To remove the need for.|The new bridge obviates the ferry.
+9|placate|v|pluh-KAYT|To make less angry.|He tried to placate her with flowers.
+9|prevaricate|v|prih-VARR-ih-kayt|To avoid giving a straight answer.|Stop prevaricating and tell me who broke it.
+9|proliferate|v|pruh-LIF-er-ayt|To increase rapidly in number.|Weeds proliferated in the wet spring.
+9|propitiate|v|pruh-PISH-ee-ayt|To win favour by doing something pleasing.|They made offerings to propitiate the gods.
+9|quaff|v|KWOF|To drink heartily.|They quaffed ale from pewter mugs.
+9|rebuff|v|rih-BUF|To reject abruptly or ungraciously.|She rebuffed every offer of help.
+9|recant|v|rih-KANT|To publicly withdraw a former belief.|Galileo was forced to recant.
+9|relinquish|v|rih-LING-kwish|To give up voluntarily.|He refused to relinquish the remote control.
+9|renege|v|rih-NAYG|To go back on a promise.|The buyer reneged on the deal.
+9|requite|v|rih-KWYTE|To return or repay, especially love.|His passion was never requited.
+9|scrutinise|v|SKROO-tih-nyze|To examine very closely.|She scrutinised the bill for errors.
+9|substantiate|v|sub-STAN-shee-ayt|To provide evidence for.|He could not substantiate his claims.
+9|supplicate|v|SUP-lih-kayt|To beg humbly.|Pilgrims knelt to supplicate at the shrine.
+9|surmise|v|ser-MYZE|To suppose without firm evidence.|I surmise that he overslept.
+9|temporise|v|TEM-puh-ryze|To delay a decision to gain time.|The minister temporised, hoping the fuss would fade.
+9|traduce|v|truh-DYOOSS|To tell damaging lies about.|He felt traduced by the biography.
+9|undulate|v|UN-dyuh-layt|To move in a smooth, wavelike way.|The barley undulated in the wind.
+9|vacillate|v|VASS-ih-layt|To waver between different choices.|She vacillated between the red and the blue.
+9|venerate|v|VEN-er-ayt|To regard with deep respect.|The villagers venerate the old oak.
+9|vilify|v|VIL-ih-fy|To speak or write about in an abusive way.|The press vilified her for a week.
+9|vindicate|v|VIN-dih-kayt|To clear of blame, or prove right.|The results vindicated her decision.
+9|vouchsafe|v|vowch-SAYF|To grant or reveal graciously.|He vouchsafed the secret of his gravy.
+9|waive|v|WAYV|To choose not to insist on a right or fee.|The bank agreed to waive the charge.
+9|wheedle|v|WEE-dul|To coax using flattery.|The children wheedled another story out of him.
+9|winnow|v|WIN-oh|To separate the valuable from the worthless.|They winnowed the list to three names.
+10|paltry|a|PAWL-tree|Very small or worthless.|He was paid a paltry sum.
+10|paucity|n|PAW-sih-tee|A shortage of something.|A paucity of evidence sank the case.
+10|plethora|n|PLETH-er-uh|An excess or very large amount.|There is a plethora of cookery shows.
+10|ramshackle|a|RAM-shak-ul|In a state of severe disrepair.|A ramshackle hut stood on the dunes.
+10|salient|a|SAY-lee-unt|Most noticeable or important.|She summarised the salient points.
+10|sine qua non|n|sin-ay-kwah-NOHN|An absolutely essential condition.|Patience is the sine qua non of fishing.
+10|soporific|a|sop-uh-RIF-ik|Tending to induce sleep.|The warm room had a soporific effect.
+10|stringent|a|STRIN-junt|Strict and precise.|Stringent rules govern food hygiene.
+10|superfluous|a|soo-PUR-floo-us|More than is needed; unnecessary.|Delete every superfluous word.
+10|surfeit|n|SUR-fit|An excessive amount.|We suffered from a surfeit of advice.
+10|surreptitious|a|surr-up-TISH-us|Done secretly to avoid notice.|He took a surreptitious bite of cake.
+10|swingeing|a|SWIN-jing|Severe or extreme, especially of cuts or charges.|The council announced swingeing cuts.
+10|torpid|a|TOR-pid|Mentally or physically inactive.|The lizards were torpid in the cold.
+10|turgid|a|TUR-jid|Swollen; or, of writing, tediously pompous.|I gave up on his turgid memoir.
+10|unwieldy|a|un-WEEL-dee|Hard to move or manage because of size or shape.|The wardrobe was too unwieldy for the stairs.
+10|vapid|a|VAP-id|Offering nothing stimulating; dull.|The party was full of vapid chatter.
+10|veritable|a|VERR-ih-tuh-bul|Used to stress that a description is apt.|The attic was a veritable museum.
+10|viable|a|VY-uh-bul|Capable of working successfully.|There was no viable alternative.
+10|vicarious|a|vih-KAIR-ee-us|Experienced through the actions of another.|I get vicarious pleasure from her travels.
+10|yen|n|YEN|A longing or yearning.|She had a sudden yen for pickled onions.

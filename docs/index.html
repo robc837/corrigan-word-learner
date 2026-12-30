@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<title>Corrigan Word Learner</title>
+<meta name="description" content="1,000 words worth knowing, each with a spoken pronunciation, a definition and an example.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-title" content="Word Learner">
+<meta name="theme-color" content="#b80f2e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="img/icon-192.png"><link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta property="og:type" content="website"><meta property="og:title" content="Corrigan Word Learner"><meta property="og:description" content="1,000 words worth knowing, each with a spoken pronunciation, a definition and an example.">
+<meta property="og:image" content="https://robc837.github.io/corrigan-word-learner/img/share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="https://robc837.github.io/corrigan-word-learner/">
+<link rel="apple-touch-startup-image" media="(device-width:375px) and (device-height:667px) and (-webkit-device-pixel-ratio:2) and (orientation:portrait)" href="img/splash-375x667@2.png">
+<link rel="apple-touch-startup-image" media="(device-width:414px) and (device-height:736px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="img/splash-414x736@3.png">
+<link rel="apple-touch-startup-image" media="(device-width:375px) and (device-height:812px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="img/splash-375x812@3.png">
+<link rel="apple-touch-startup-image" media="(device-width:414px) and (device-height:896px) and (-webkit-device-pixel-ratio:2) and (orientation:portrait)" href="img/splash-414x896@2.png">
+<link rel="apple-touch-startup-image" media="(device-width:414px) and (device-height:896px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="img/splash-414x896@3.png">
+<link rel="apple-touch-startup-image" media="(device-width:390px) and (device-height:844px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="img/splash-390x844@3.png">
+<link rel="apple-touch-startup-image" media="(device-width:428px) and (device-height:926px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="img/splash-428x926@3.png">
+<link rel="apple-touch-startup-image" media="(device-width:393px) and (device-height:852px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="img/splash-393x852@3.png">
+<link rel="apple-touch-startup-image" media="(device-width:430px) and (device-height:932px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="img/splash-430x932@3.png">
+<link rel="apple-touch-startup-image" media="(device-width:402px) and (device-height:874px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="img/splash-402x874@3.png">
+<link rel="apple-touch-startup-image" media="(device-width:440px) and (device-height:956px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="img/splash-440x956@3.png">
+<link rel="apple-touch-startup-image" media="(device-width:420px) and (device-height:912px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="img/splash-420x912@3.png">
+<style>
+@font-face{font-family:"Libre Caslon Condensed";src:url(fonts/caslon-700.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Figtree;src:url(fonts/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#b80f2e,#4d0815);--deep:light-dark(#8f0a22,#33040d);--page:light-dark(#fff,#1f1416);--ink:light-dark(#231417,#f8ecee);--soft:light-dark(#6d555a,#c3a9ae);--line:light-dark(#ecdfe1,#46323a);--tint:light-dark(#fbeef0,#33212a);--red:light-dark(#b80f2e,#ff8b9d);--hi:#a5e3f5}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{height:100%}
+body{margin:0;min-height:100%;background:var(--bg);color:#fff;font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+button,select,input,.btn{font:inherit;font-weight:600;min-height:44px;border-radius:10px;border:0;color:inherit}
+button,.btn{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+header,main{max-width:760px;margin:auto;padding-inline:16px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:14px 10px}
+h1{margin:0;font:700 25px/1.05 "Libre Caslon Condensed",Georgia,serif}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:8px 16px;text-decoration:none;text-align:center;line-height:1.2}
+.white{background:#fff;color:#8f0a22}
+.dark{background:var(--deep);color:#fff}
+.tint{background:var(--tint);color:var(--ink)}
+.solid{background:light-dark(#b80f2e,#c92a47);color:#fff}
+svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+main{padding-bottom:104px}
+.row{display:flex;gap:10px;align-items:center}
+.row>*{flex:1}
+.prog{font-size:14px;margin:0 0 12px}
+.prog i{display:block;height:6px;border-radius:3px;background:var(--deep);margin-top:6px;overflow:hidden}
+.prog b{display:block;height:100%;background:var(--hi);border-radius:3px}
+.book{display:grid;grid-template-columns:minmax(0,1fr) 40px;color:var(--ink)}
+.leaf{background:var(--page);border-radius:12px 0 0 12px;padding:20px 20px 18px;min-height:372px;display:flex;flex-direction:column;box-shadow:0 4px 0 var(--deep)}
+.guide{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:8px;font-size:14px;color:var(--soft)}
+.guide button{background:none;width:44px;margin:-8px -10px -8px 0;color:var(--red)}
+.on svg{fill:currentColor}
+h2{margin:16px 0 4px;font:700 clamp(34px,11vw,60px)/1.05 "Libre Caslon Condensed",Georgia,serif;overflow-wrap:anywhere}
+.say{font-size:19px;color:var(--red);font-weight:600;margin:0}
+.pos{color:var(--soft);font-style:italic;font-weight:400;font-size:16px}
+.def{font-size:19px;line-height:1.4;margin:16px 0 10px}
+.eg{color:var(--soft);margin:0 0 20px}
+.leaf .row{margin-top:auto}
+.tabs{display:flex;flex-direction:column;gap:3px;padding:10px 0}
+.tabs button{flex:1;min-height:36px;padding:0;background:var(--deep);color:#fff;border-radius:0 12px 12px 0;font-size:14px}
+.tabs .on{background:var(--page);color:var(--red)}
+.acts{margin-top:16px}
+.small{margin-top:10px}
+.wa{width:100%;margin-top:10px}
+nav{position:fixed;inset:auto 0 0;background:var(--deep);padding:6px 16px calc(6px + env(safe-area-inset-bottom,0px));z-index:5}
+nav div{display:flex;max-width:440px;margin:auto;gap:6px}
+nav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px;color:#fff;text-decoration:none;font-size:13px;font-weight:600;border-radius:10px}
+nav [aria-current]{background:#fff;color:#8f0a22}
+input,select{width:100%;background:#fff;color:#231417;padding:8px 12px;font-size:16px;font-weight:500}
+input::placeholder{color:#6d555a}
+.count{font-size:14px;margin:12px 0 8px}
+ul{list-style:none;margin:0;padding:0;background:var(--page);color:var(--ink);border-radius:12px;overflow:hidden}
+li{display:grid;grid-template-columns:minmax(0,1fr) 48px;border-bottom:1px solid var(--line)}
+li a{color:inherit;text-decoration:none;padding:12px 4px 12px 16px}
+li strong{font:700 23px/1.15 "Libre Caslon Condensed",Georgia,serif;margin-right:8px}
+li span{color:var(--red);font-size:14px;font-weight:600}
+li p{margin:2px 0 0;font-size:15px;line-height:1.4;color:var(--soft)}
+li em{font-style:normal;font-size:13px;font-weight:600;color:var(--ink);background:var(--tint);border-radius:6px;padding:1px 7px;margin-left:6px}
+li button{background:none;color:var(--red);padding:0}
+li button svg{margin:auto;display:block}
+.sheet{background:var(--page);color:var(--ink);border-radius:12px;padding:20px;box-shadow:0 4px 0 var(--deep)}
+.sheet h2{margin-top:4px}
+.opts{display:grid;gap:10px;margin-top:18px}
+.opts button{background:var(--tint);text-align:left;padding:12px 14px;font-weight:500;line-height:1.35}
+.opts .right{background:light-dark(#1c6b45,#1f7a4f);color:#fff}.opts .wrong{background:light-dark(#5c4449,#6d555a);color:#fff;text-decoration:line-through}
+.res{margin:0;font-size:14px;line-height:1.3;flex:1}
+/* quiz: --f shrinks from 1 until question, four answers and the button all fit on screen */
+#quiz{--f:1}
+#quiz .prog{margin:0 0 6px;font-size:13px}
+#quiz .sheet{padding:calc(16px*var(--f)) 16px}
+#quiz .pos{font-size:14px;line-height:1.3}
+#quiz h2{font-size:calc(36px*var(--f));margin:0}
+#quiz .say{font-size:calc(17px*var(--f));line-height:1.3}
+#quiz .def{font-size:calc(18px*var(--f));line-height:1.3;margin:2px 0 0}
+#quiz .opts{gap:calc(8px*var(--f));margin:calc(12px*var(--f)) 0}
+#quiz .opts button{font-size:calc(16px*var(--f));line-height:1.25;padding:calc(9px*var(--f)) 12px}
+#quiz .foot{display:flex;align-items:center;gap:12px}
+#qnext{flex:none;min-width:136px}
+.snug header{padding-block:8px 4px}
+.snug main{padding-bottom:76px}
+@media(max-height:540px){.snug header{display:none}.snug main{padding-top:6px}}
+/* learn: the card takes whatever height is left; its text shrinks by --f if it must */
+#learn{--f:1}
+#learn .prog{font-size:13px;margin:0 0 8px}
+#learn .prog i{margin-top:3px}
+#learn .leaf{min-height:var(--card,372px);padding-block:calc(18px*var(--f)) calc(16px*var(--f))}
+#learn h2{margin:calc(14px*var(--f)) 0 2px;zoom:var(--f)}
+#learn .say{font-size:calc(19px*var(--f));line-height:1.3}
+#learn .def{font-size:calc(19px*var(--f));line-height:1.35;margin:calc(12px*var(--f)) 0 calc(8px*var(--f))}
+#learn .eg{font-size:calc(16px*var(--f));line-height:1.4;margin:0 0 calc(12px*var(--f))}
+#learn .tabs{padding:6px 0;gap:2px}
+#learn .tabs button{min-height:24px}
+#learn .acts{margin-top:10px}#learn .small{margin-top:8px}
+#learn .row .btn{padding-inline:8px}
+dialog{border:0;border-radius:16px;background:var(--page);color:var(--ink);width:min(92vw,420px);padding:22px}
+dialog::backdrop{background:#0009}
+dialog h3{margin:0 0 6px;font:700 28px/1.1 "Libre Caslon Condensed",Georgia,serif}
+dialog .btn{width:100%;margin-top:10px}
+#msg{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--tint);border-radius:10px;padding:12px;font-size:15px;max-height:34vh;overflow:auto;margin:12px 0 4px}
+.green{background:#127a4a;color:#fff}
+@media(min-width:620px){#learn .leaf{padding-inline:32px}}
+/* installed app: keep clear of the notch and feel native */
+body{-webkit-tap-highlight-color:transparent;overscroll-behavior-y:none}
+button,nav,h1{-webkit-user-select:none;user-select:none}
+header{padding-top:max(14px,calc(env(safe-area-inset-top) + 4px))}
+.snug header{padding-top:max(8px,calc(env(safe-area-inset-top) + 2px))}
+header .btn{padding-inline:13px}header h1{flex:1}
+@media(max-width:400px){header{gap:8px}header h1{font-size:21px}#shareapp{font-size:0;gap:0;width:44px;padding:0}}
+#isteps{margin:12px 0 4px;padding-left:22px;background:none;list-style:decimal;border-radius:0;overflow:visible}
+#isteps li{display:list-item;border:0;padding:5px 0}
+</style></head><body>
+<header><h1>Corrigan Word Learner</h1><button class="dark btn" id="install" hidden>Install</button><button class="white btn" id="shareapp" aria-label="Share the app"><svg viewBox="0 0 24 24"><path d="M12 15V3m0 0L7.5 7.5M12 3l4.5 4.5M5 12v8h14v-8"/></svg>Share</button></header>
+<main>
+<p id="load">Opening the dictionary…</p>
+<section id="learn" hidden>
+ <div class="prog"><span id="ptext"></span><i><b id="pbar"></b></i></div>
+ <div class="book"><article class="leaf">
+  <div class="guide"><span id="gw"></span><button id="save" aria-label="Save word"></button></div>
+  <h2 id="w"></h2><p class="say"><span id="say"></span> <span class="pos" id="pos"></span></p>
+  <p class="def" id="def"></p><p class="eg" id="eg"></p>
+  <div class="row"><button class="solid btn" id="hear"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM16.5 8.5a5 5 0 0 1 0 7M19 6a9 9 0 0 1 0 12"/></svg>Hear it</button><button class="tint btn" id="slow">Slowly</button></div>
+  <p class="eg small" id="nosound" role="status" hidden></p>
+ </article><div class="tabs" id="tabs" role="group" aria-label="Jump to letter"></div></div>
+ <div class="row acts"><button class="dark btn" id="again">Still learning</button><button class="white btn" id="know">I know it</button></div>
+ <div class="row small"><button class="dark btn" id="prev">Previous</button><button class="dark btn" id="sharew" aria-label="Send this word by WhatsApp">WhatsApp</button><button class="dark btn" id="next">Skip</button></div>
+</section>
+<section id="words" hidden>
+ <input id="q" type="search" placeholder="Search words or meanings" aria-label="Search words or meanings" autocomplete="off">
+ <div class="row small"><select id="theme" aria-label="Theme"></select><select id="stat" aria-label="Show"><option value="">All words</option><option value="s">Saved</option><option value="l">Still learning</option><option value="k">Known</option><option value="n">Not seen yet</option></select></div>
+ <p class="count" id="count" role="status"></p><ul id="list"></ul><button class="dark btn wa" id="more">Show more</button>
+</section>
+<section id="quiz" hidden>
+ <p class="prog" id="score"></p>
+ <div class="sheet"><div id="ask"></div><div class="opts" id="opts"></div><div class="foot"><p class="res" id="res" role="status"></p><button class="solid btn" id="qnext">Next question</button></div></div>
+</section>
+</main>
+<nav><div>
+<a href="#learn"><svg viewBox="0 0 24 24"><path d="M12 6c-2-2-5-2-9-2v15c4 0 7 0 9 2 2-2 5-2 9-2V4c-4 0-7 0-9 2zm0 0v15"/></svg>Learn</a>
+<a href="#words"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Words</a>
+<a href="#quiz"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg>Quiz</a>
+</div></nav>
+<dialog id="dlg"><h3 id="dt"></h3><div id="msg"></div>
+<a class="green btn" id="walink" target="_blank" rel="noopener">Open WhatsApp</a>
+<button class="tint btn" id="copy">Copy message</button><button class="tint btn" id="close">Close</button></dialog>
+<dialog id="idlg"><h3>Put it on your Home Screen</h3>It opens full screen like any other app, and works without a connection.<ol id="isteps"></ol><button class="solid btn" id="iclose">Got it</button></dialog>
+<script>
+{
+const APP_URL=location.origin+location.pathname.replace(/index\.html$/,'');
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const slug=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-');
+const POS={a:'adjective',n:'noun',v:'verb',d:'adverb'};
+const THEMES=['People and character','Speech and writing','Ideas and argument','Mood and feeling','Power and society','Beauty and the senses','Time and change','Conflict and trouble','Actions and behaviour','The nature of things'];
+const GROUPS=['AB','CD','EF','GH','IK','LN','OQ','RS','TZ'];
+const STAR='<svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg>';
+const KEY='corrigan-words-v1';
+let W=[],by={},deck=[],cur=0,view='',shown=60,db=null,docRef=null,timer=0,hist=[];
+// st[slug] = {k:'k'|'l'|'', s:0|1, t:time}; newest entry wins when devices are merged
+let st={},score={r:0,n:0};
+try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');st=o.st||{};score=o.score||score}catch(e){}
+const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify({st,score}))}catch(e){}};
+const get=w=>st[w.id]||{k:'',s:0};
+const mark=(w,ch)=>{st[w.id]={...get(w),...ch,t:Date.now()};keep();clearTimeout(timer);timer=setTimeout(sync,1500)};
+const merge=o=>{for(const i in o||{})if(by[i]&&(!st[i]||(o[i].t||0)>(st[i].t||0)))st[i]=o[i]};
+let busy=false,redo=false;
+async function sync(){
+ if(!docRef)return; if(busy){redo=true;return}
+ busy=true;
+ try{const s=await docRef.get(),old=s.exists?s.data().st||{}:{};merge(old);keep();
+  if(Object.keys(st).some(i=>!old[i]||old[i].t!==st[i].t))await docRef.set({st});
+ }catch(e){}
+ busy=false;if(redo){redo=false;sync()}
+}
+async function connect(){
+ try{db=await window.claude?.use?.('db');const u=await window.claude?.use?.('user');const id=db&&u&&await u.id();
+  if(id){docRef=db.doc('data/users/'+id+'/progress');await sync();progress();if(view==='words')list();if(view==='learn')flag()}}catch(e){}
+}
+// one fixed shuffle for everyone, so each day starts on the same word of the day
+const shuffle=(a,seed)=>{a=[...a];for(let i=a.length-1;i>0;i--){seed=(seed*1103515245+12345)%2147483648;const j=Math.floor(seed/2147483648*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const day=()=>{const d=new Date();return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)};
+
+// Recordings: clips/NN.mp3 holds 20 words in deck order, a normal and a slow clip each;
+// clips.json gives [file, start, length, slowStart, slowLength] in bytes by word id.
+let clips=null,urls={};const files={},player=new Audio();
+const load=n=>files[n]??=fetch('clips/'+String(n).padStart(2,'0')+'.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).catch(e=>{delete files[n];throw e});
+async function ready(w){
+ if(urls[w.id])return urls[w.id];
+ clips??=fetch('clips.json').then(r=>{if(!r.ok)throw 0;return r.json()}).catch(e=>{clips=null;throw e});
+ const[n,a,al,b,bl]=(await clips)[w.id],f=await load(n),u=(o,l)=>URL.createObjectURL(new Blob([f.slice(o,o+l)],{type:'audio/mpeg'}));
+ return urls[w.id]??=[u(a,al),u(b,bl)];
+}
+let turn=0;
+async function speak(w,slow){
+ const n=$('nosound'),me=++turn;n.hidden=true;
+ try{
+  // already loaded with the card, so play() runs inside the tap, as iPhones require
+  const u=urls[w.id]||await ready(w);if(me!==turn)return;
+  player.src=u[slow?1:0];await player.play();
+ }catch(e){if(me!==turn||e?.name==='AbortError')return;n.textContent=e?.name==='NotAllowedError'?'Tap again to hear it.':'The recording did not play. Check your connection and try again.';n.hidden=false;fit()}
+}
+function progress(){
+ const k=W.filter(w=>get(w).k==='k').length,l=W.filter(w=>get(w).k==='l').length;
+ $('ptext').textContent=`${k} of ${W.length.toLocaleString('en-GB')} words known, ${l} still learning`;$('pbar').style.width=k/W.length*100+'%';
+}
+function flag(){const s=get(deck[cur]).s;$('save').innerHTML=STAR;$('save').className=s?'on':'';$('save').setAttribute('aria-pressed',!!s)}
+function card(){
+ const w=deck[cur];turn++;player.pause();ready(w).catch(()=>{});
+ $('gw').textContent=(w===deck[day()%deck.length]?'Word of the day':THEMES[w.th]);
+ $('w').textContent=w.w;$('w').style.fontSize=w.w.length>11?`clamp(24px,${(128/w.w.length).toFixed(1)}vw,56px)`:'';$('say').textContent=w.p;$('pos').textContent=POS[w.k];$('def').textContent=w.d;$('eg').textContent=w.e;$('nosound').hidden=true;
+ const c=slug(w.w)[0].toUpperCase();
+ $('tabs').innerHTML=GROUPS.map(g=>`<button data-g="${g}" aria-label="${g[0]} to ${g[1]}" class="${c>=g[0]&&c<=g[1]?'on':''}">${g[0]}–${g[1]}</button>`).join('');
+ flag();progress();$('prev').disabled=!hist.length;$('prev').style.opacity=hist.length?1:.5;fit();
+}
+function go(i){hist.push(cur);cur=i;card();clean()}
+const clean=()=>{if(/^#w-/.test(location.hash))history.replaceState(null,'','#learn')};
+// next unseen word, bringing back a "still learning" word every fourth card
+function advance(){
+ const n=deck.length,find=f=>{for(let i=1;i<n;i++){const j=(cur+i)%n;if(f(deck[j])&&!hist.slice(-8).includes(j))return j}return -1};
+ let j=-1;if(hist.length%4===3)j=find(w=>get(w).k==='l');
+ if(j<0)j=find(w=>!get(w).k);if(j<0)j=find(w=>get(w).k!=='k');if(j<0)j=(cur+1)%n;
+ go(j);
+}
+function list(){
+ const q=$('q').value.trim().toLowerCase(),t=$('theme').value,s=$('stat').value;
+ let r=W.filter(w=>(!t||w.th==t)&&(!s||(s==='s'?get(w).s:s==='n'?!get(w).k:get(w).k===s)));
+ if(q){const a=slug(q),rank=w=>w.id.startsWith(a)?0:w.id.includes(a)?1:2;r=r.filter(w=>w.id.includes(a)&&a!=='-'||w.d.toLowerCase().includes(q)).sort((x,y)=>rank(x)-rank(y))}
+ $('count').textContent=r.length?`${r.length.toLocaleString('en-GB')} word${r.length>1?'s':''}`:'No words match. Try a shorter search or show all words.';
+ $('list').innerHTML=r.slice(0,shown).map(w=>`<li><a href="#w-${w.id}"><strong>${esc(w.w)}</strong><span>${esc(w.p)}</span>${get(w).k?`<em>${get(w).k==='k'?'Known':'Learning'}</em>`:''}<p>${esc(w.d)}</p></a><button data-s="${w.id}" class="${get(w).s?'on':''}" aria-pressed="${!!get(w).s}" aria-label="Save ${esc(w.w)}">${STAR}</button></li>`).join('');
+ $('more').hidden=r.length<=shown;
+}
+let Q=null;
+function fit(){
+ if(view==='words'||!deck.length)return;
+ const q=$(view),room=innerHeight-document.querySelector('nav').offsetHeight-8,end=()=>q.getBoundingClientRect().bottom+scrollY;
+ q.style.setProperty('--card','0px');
+ for(let f=1;f>=.7;f-=.04){q.style.setProperty('--f',f);if(end()<=room)break}
+ if(view==='learn'){const h=document.querySelector('.leaf').offsetHeight;q.style.setProperty('--card',Math.max(h,Math.min(440,h+Math.floor(room-end())))+'px')}
+}
+addEventListener('resize',fit);document.fonts?.ready.then(fit);
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+function ask(){
+ const seen=W.filter(w=>get(w).k==='l'),w=seen.length>3&&Math.random()<.6?pick(seen):pick(W);
+ const o=[w];while(o.length<4){const x=pick(W);if(x.th!==w.th&&(x.k===w.k||w.k==='d')&&!o.includes(x))o.push(x)}
+ Q={w,rev:Math.random()<.4,o:o.sort(()=>Math.random()-.5),done:false};
+ $('ask').innerHTML=Q.rev?`<p class="pos" style="margin:0">Which word means</p><p class="def">${esc(w.d)}</p>`:`<p class="pos" style="margin:0">What does this mean?</p><h2>${esc(w.w)}</h2><p class="say">${esc(w.p)}</p>`;
+ $('opts').innerHTML=Q.o.map((x,i)=>`<button data-i="${i}">${esc(Q.rev?x.w:x.d)}</button>`).join('');
+ $('res').textContent='';$('qnext').textContent='Skip';tally();fit();
+}
+function tally(){$('score').textContent=score.n?`${score.r} right out of ${score.n}`:'Pick the right answer. Words you miss go to your learning list.'}
+function answer(i){
+ if(Q.done)return;Q.done=true;const ok=Q.o[i]===Q.w;score.n++;if(ok)score.r++;else mark(Q.w,{k:'l'});keep();
+ [...$('opts').children].forEach((b,j)=>{b.className=Q.o[j]===Q.w?'right':j===i?'wrong':''});
+ $('res').textContent=ok?'Correct!':'Not quite. Added to your learning list.';
+ $('qnext').textContent='Next question';tally();fit();
+}
+function share(title,text){
+ $('dt').textContent=title;$('msg').textContent=text;$('walink').href='https://wa.me/?text='+encodeURIComponent(text);$('copy').textContent='Copy message';$('dlg').showModal();
+}
+function route(){
+ const h=location.hash.slice(1);let v=['words','quiz'].includes(h)?h:'learn';
+ if(h.startsWith('w-')){const j=deck.findIndex(w=>w.id===h.slice(2));if(j>=0&&j!==cur){hist.push(cur);cur=j}}
+ view=v;document.body.classList.toggle('snug',v!=='words');for(const s of['learn','words','quiz'])$(s).hidden=s!==v;
+ document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ if(v==='learn')card();if(v==='words')list();if(v==='quiz')Q?fit():ask();scrollTo(0,0);
+}
+$('hear').onclick=()=>speak(deck[cur],false);$('slow').onclick=()=>speak(deck[cur],true);
+$('save').onclick=()=>{const w=deck[cur];mark(w,{s:get(w).s?0:1});flag()};
+$('know').onclick=()=>{mark(deck[cur],{k:'k'});advance()};
+$('again').onclick=()=>{mark(deck[cur],{k:'l'});advance()};
+$('next').onclick=advance;$('prev').onclick=()=>{if(hist.length){cur=hist.pop();card();clean()}};
+$('tabs').onclick=e=>{const g=e.target.dataset.g;if(!g)return;const m=deck.map((w,i)=>i).filter(i=>{const c=deck[i].id[0].toUpperCase();return c>=g[0]&&c<=g[1]&&i!==cur});const f=m.filter(i=>!get(deck[i]).k);go(pick(f.length?f:m))};
+$('q').oninput=$('theme').onchange=$('stat').onchange=()=>{shown=60;list()};
+$('more').onclick=()=>{shown+=60;list()};
+$('list').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;const w=by[b.dataset.s];mark(w,{s:get(w).s?0:1});b.className=get(w).s?'on':'';b.setAttribute('aria-pressed',!!get(w).s)};
+$('opts').onclick=e=>{const b=e.target.closest('button');if(b)answer(+b.dataset.i)};
+$('qnext').onclick=()=>{ask();scrollTo(0,0)};
+$('shareapp').onclick=()=>share('Share the app',`I'm building my vocabulary with the Corrigan Word Learner: 1,000 words worth knowing, with pronunciations and definitions.\n\n${APP_URL}`);
+$('sharew').onclick=()=>{const w=deck[cur];share('Send this word',`*${w.w}* (${w.p}), ${POS[w.k]}\n${w.d}\n_${w.e}_\n\n${APP_URL}#w-${w.id}`)};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('msg').textContent);$('copy').textContent='Copied'}catch(e){const r=document.createRange();r.selectNodeContents($('msg'));const s=getSelection();s.removeAllRanges();s.addRange(r);$('copy').textContent='Text selected: press and hold to copy'}};
+$('close').onclick=()=>$('dlg').close();
+$('dlg').onclick=e=>{if(e.target===$('dlg'))$('dlg').close()};
+$('theme').innerHTML='<option value="">All themes</option>'+THEMES.map((t,i)=>`<option value="${i}">${t}</option>`).join('');
+async function start(d={}){
+ try{const r=await fetch('words.json');if(!r.ok)throw 0;
+  W=(await r.json()).map(([w,k,p,d,e,th])=>({w,k,p,d,e,th,id:slug(w)}));
+ }catch(e){$('load').textContent='The word list did not load. Check your connection and reopen the page.';return}
+ by=Object.fromEntries(W.map(w=>[w.id,w]));deck=shuffle(W,1837);cur=d.id?Math.max(0,deck.findIndex(w=>w.id===d.id)):day()%deck.length;
+ if(d.q)$('q').value=d.q;$('load').hidden=true;
+ addEventListener('hashchange',route);route();connect();
+}
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>({id:deck[cur]?.id,q:$('q').value}));
+hot?.ready?hot.ready(d=>start(d||{})):start(hot?.data||{});
+}
+</script><script src="install.js"></script></body></html>
