@@ -108,6 +108,17 @@ li button svg{margin:auto;display:block}
 #qnext{flex:none;min-width:136px}
 #qshare{flex:1;padding-inline:8px}#res:empty{display:none}#res:empty+#qshare[hidden]+#qnext{flex:1}
 #quiz .prog i{margin-top:4px}
+#quiz .top{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;column-gap:4px;position:relative;margin-bottom:6px}
+#quiz .top .prog{margin:0}#quiz .top i{position:absolute;left:0;right:0;bottom:-2px;margin:0}
+.top button,.top a{display:flex;align-items:center;min-height:44px;padding:0 8px 4px;background:none;color:#fff;font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.top a{padding-right:0}
+#scores h2{font-size:36px;margin:0}#stats{margin:4px 0 14px}
+#log{list-style:none;margin:0 0 16px;padding:0}
+#log li{grid-template-columns:minmax(0,1fr) minmax(60px,34%) 58px;align-items:center;gap:10px;padding:10px 0}
+#log span{color:inherit;font-size:15px;font-weight:600;line-height:1.25}#log small{display:block;color:var(--soft);font-size:13px;font-weight:400}
+#log i{height:8px;border-radius:4px;background:var(--tint);overflow:hidden}#log i b{display:block;height:100%;border-radius:4px;background:var(--red)}
+#log em{background:none;margin:0;padding:0;font-size:15px;text-align:right;white-space:nowrap}
+#cm{margin:0 0 6px}
 #quiz .sum{grid-template-columns:repeat(2,minmax(0,1fr))}
 .sum a{display:flex;align-items:center;gap:6px;min-height:calc(42px*var(--f));padding:4px 8px;border-radius:10px;background:var(--tint);color:inherit;text-decoration:none;font-size:14px;font-weight:600;line-height:1.15}
 .sum svg{width:16px;height:16px}.sum span{overflow-wrap:anywhere}
@@ -166,8 +177,12 @@ header .btn{padding-inline:13px}header h1{flex:1}
  <p class="count" id="count" role="status"></p><ul id="list"></ul><button class="dark btn wa" id="more">Show more</button>
 </section>
 <section id="quiz" hidden>
- <p class="prog" id="score"></p>
+ <div class="top"><p class="prog" id="score"></p><button id="restart">Start again</button><a href="#scores">My scores</a></div>
  <div class="sheet"><button id="mute" aria-label="Quiz sounds"></button><div id="ask"></div><div class="opts" id="opts"></div><div class="foot"><p class="res" id="res" role="status"></p><button class="tint btn" id="qshare" hidden>Share score</button><button class="solid btn" id="qnext">Next question</button></div></div>
+</section>
+<section id="scores" hidden>
+ <div class="sheet"><h2>My scores</h2><p class="def" id="stats"></p><ol id="log"></ol>
+ <div class="row"><button class="tint btn" id="clear">Clear scores</button><a class="solid btn" href="#quiz">Back to quiz</a></div></div>
 </section>
 </main>
 <nav><div>
@@ -178,6 +193,7 @@ header .btn{padding-inline:13px}header h1{flex:1}
 <dialog id="dlg"><h3 id="dt"></h3><div id="msg"></div>
 <a class="green btn" id="walink" target="_blank" rel="noopener">Open WhatsApp</a>
 <button class="tint btn" id="copy">Copy message</button><button class="tint btn" id="close">Close</button></dialog>
+<dialog id="cdlg"><h3 id="ct"></h3><p id="cm"></p><button class="solid btn" id="cyes"></button><button class="tint btn" id="cno">Cancel</button></dialog>
 <button class="btn" id="newver" hidden>New version ready. Tap to update</button>
 <dialog id="idlg"><h3>Put it on your Home Screen</h3>It opens full screen like any other app, and works without a connection.<ol id="isteps"></ol><button class="solid btn" id="iclose">Got it</button></dialog>
 <script>
@@ -193,24 +209,27 @@ const STAR='<svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg>';
 const KEY='corrigan-words-v1';
 let W=[],by={},deck=[],cur=0,view='',shown=60,db=null,docRef=null,timer=0,hist=[];
 // st[slug] = {k:'k'|'l'|'', s:0|1, t:time}; newest entry wins when devices are merged
-let st={},round=null,recent=[],quiet=false; // round = {ids:[10 word ids], res:[1|0 per answered question]}; recent = ids asked lately
-try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');st=o.st||{};round=o.round||null;recent=o.recent||[];quiet=!!o.quiet}catch(e){}
-const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify({st,round,recent,quiet}))}catch(e){}};
+let st={},round=null,recent=[],quiet=false,log=[],cleared=0; // log = [{t:finish time,r:right answers}]; cleared = when the log was last wiped
+// round = {ids:[10 word ids], res:[1|0 per answered question]}; recent = ids asked lately
+try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');st=o.st||{};round=o.round||null;recent=o.recent||[];quiet=!!o.quiet;log=o.log||[];cleared=o.cleared||0}catch(e){}
+const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify({st,round,recent,quiet,log,cleared}))}catch(e){}};
 const get=w=>st[w.id]||{k:'',s:0};
 const mark=(w,ch)=>{st[w.id]={...get(w),...ch,t:Date.now()};keep();clearTimeout(timer);timer=setTimeout(sync,1500)};
+const saveLog=()=>{keep();clearTimeout(timer);timer=setTimeout(sync,1500)};
 const merge=o=>{for(const i in o||{})if(by[i]&&(!st[i]||(o[i].t||0)>(st[i].t||0)))st[i]=o[i]};
+const mergeLog=(l,c)=>{cleared=Math.max(cleared,c||0);const m=new Map([...(l||[]),...log].map(x=>[x.t,{t:x.t,r:x.r}]));log=[...m.values()].filter(x=>x.t>cleared).sort((a,b)=>a.t-b.t).slice(-1000)};
 let busy=false,redo=false;
 async function sync(){
  if(!docRef)return; if(busy){redo=true;return}
  busy=true;
- try{const s=await docRef.get(),old=s.exists?s.data().st||{}:{};merge(old);keep();
-  if(Object.keys(st).some(i=>!old[i]||old[i].t!==st[i].t))await docRef.set({st});
+ try{const s=await docRef.get(),d=s.exists?s.data():{},old=d.st||{};merge(old);mergeLog(d.log,d.cleared);keep();
+  if(Object.keys(st).some(i=>!old[i]||old[i].t!==st[i].t)||(d.log||[]).length!==log.length||(d.cleared||0)!==cleared)await docRef.set({st,log,cleared});
  }catch(e){}
  busy=false;if(redo){redo=false;sync()}
 }
 async function connect(){
  try{db=await window.claude?.use?.('db');const u=await window.claude?.use?.('user');const id=db&&u&&await u.id();
-  if(id){docRef=db.doc('data/users/'+id+'/progress');await sync();progress();if(view==='words')list();if(view==='learn')flag()}}catch(e){}
+  if(id){docRef=db.doc('data/users/'+id+'/progress');await sync();progress();if(view==='words')list();if(view==='learn')flag();if(view==='scores')scores()}}catch(e){}
 }
 // one fixed shuffle for everyone, so each day starts on the same word of the day
 const shuffle=(a,seed)=>{a=[...a];for(let i=a.length-1;i>0;i--){seed=(seed*1103515245+12345)%2147483648;const j=Math.floor(seed/2147483648*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -267,7 +286,7 @@ function list(){
 }
 let Q=null;
 function fit(){
- if(view==='words'||!deck.length)return;
+ if(view!=='learn'&&view!=='quiz'||!deck.length)return;
  const q=$(view),room=innerHeight-document.querySelector('nav').offsetHeight-8,end=()=>q.getBoundingClientRect().bottom+scrollY;
  q.style.setProperty('--card','0px');
  for(let f=1;f>=.7;f-=.04){q.style.setProperty('--f',f);if(end()<=room)break}
@@ -308,35 +327,46 @@ function ask(){
  Q={w,rev:Math.random()<.4,o:mix(o),done:false};
  $('ask').innerHTML=Q.rev?`<p class="pos" style="margin:0">Which word means</p><p class="def">${esc(w.d)}</p>`:`<p class="pos" style="margin:0">What does this mean?</p><h2>${esc(w.w)}</h2><p class="say">${esc(w.p)}</p>`;
  $('opts').className='opts';$('opts').innerHTML=Q.o.map((x,i)=>`<button data-i="${i}"><b>${i+1}</b><span>${esc(Q.rev?x.w:x.d)}</span></button>`).join('');
- $('res').textContent='';$('qshare').hidden=true;$('qnext').textContent='I don’t know';tally();fit();
+ $('res').textContent='';$('qshare').hidden=true;$('restart').hidden=false;$('qnext').textContent='I don’t know';tally();fit();
 }
 function tally(){
  const n=round.res.length+(Q&&!Q.done?1:0);
  $('score').innerHTML=`Question ${Math.min(n,ROUND)} of ${ROUND}<i><b style="width:${round.res.length/ROUND*100}%"></b></i>`;
 }
 function answer(i){
- if(!Q||Q.done)return;Q.done=true;const ok=Q.o[i]===Q.w;tone(ok?'right':i<0?'pass':'wrong');round.res.push(ok?1:0);if(!ok)mark(Q.w,{k:'l'});keep();
+ if(!Q||Q.done)return;Q.done=true;const ok=Q.o[i]===Q.w;tone(ok?'right':i<0?'pass':'wrong');round.res.push(ok?1:0);if(!ok)mark(Q.w,{k:'l'});
+ if(round.res.length===ROUND){log.push({t:Date.now(),r:round.res.reduce((a,b)=>a+b,0)});saveLog()}
+ keep();
  [...$('opts').children].forEach((b,j)=>{b.className=Q.o[j]===Q.w?'right':j===i?'wrong':''});
  $('res').textContent=ok?'Correct!':(i<0?'Now you know.':'Not quite.')+' Added to your learning list.';
  $('qnext').textContent=round.res.length<ROUND?'Next question':'See my score';tally();fit();
 }
 function result(){
  Q=null;const n=round.res.reduce((a,b)=>a+b,0);
- $('score').textContent='Quiz finished';
+ $('score').textContent='Quiz finished';$('restart').hidden=true;
  $('ask').innerHTML=`<h2>${n} out of ${ROUND}</h2><p class="def">${n===ROUND?'Perfect. Every one right.':n>=8?'Excellent work.':n>=5?'Good going. The ones you missed are on your learning list.':'Tough round. The ones you missed are on your learning list.'}</p>`;
  $('opts').className='opts sum';
  $('opts').innerHTML=round.ids.map((id,i)=>`<a href="#w-${id}" class="${round.res[i]?'right':''}" aria-label="${esc(by[id].w)}, ${round.res[i]?'right':'missed'}"><svg viewBox="0 0 24 24"><path d="${round.res[i]?'M4 12.5l5 5L20 6.5':'M6 6l12 12M18 6L6 18'}"/></svg><span>${esc(by[id].w)}</span></a>`).join('');
  $('res').textContent='';$('qshare').hidden=false;$('qnext').textContent='New quiz';fit();
 }
+function scores(){
+ const n=log.length,D=t=>new Date(t);
+ $('clear').hidden=!n;
+ $('stats').textContent=n?`${n} quiz${n>1?'zes':''} finished. Best ${Math.max(...log.map(x=>x.r))} out of ${ROUND}, average ${(log.reduce((a,x)=>a+x.r,0)/n).toFixed(1).replace('.0','')}.`:'Finish a quiz and your score will appear here with the date.';
+ $('log').innerHTML=[...log].reverse().map(x=>`<li><span>${esc(D(x.t).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}))}<small>${esc(D(x.t).toLocaleDateString('en-GB',{weekday:'long'}))}, ${esc(D(x.t).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}))}</small></span><i aria-hidden="true"><b style="width:${+x.r/ROUND*100}%"></b></i><em>${+x.r} / ${ROUND}</em></li>`).join('');
+}
+let onYes=null;
+function confirmBox(t,m,y,f){$('ct').textContent=t;$('cm').textContent=m;$('cyes').textContent=y;onYes=f;$('cdlg').showModal()}
+function restart(){newRound();quiz();scrollTo(0,0)}
 function share(title,text){
  $('dt').textContent=title;$('msg').textContent=text;$('walink').href='https://wa.me/?text='+encodeURIComponent(text);$('copy').textContent='Copy message';$('dlg').showModal();
 }
 function route(){
- const h=location.hash.slice(1);let v=['words','quiz'].includes(h)?h:'learn';
+ const h=location.hash.slice(1);let v=['words','quiz','scores'].includes(h)?h:'learn';
  if(h.startsWith('w-')){const j=deck.findIndex(w=>w.id===h.slice(2));if(j>=0&&j!==cur){hist.push(cur);cur=j}}
- view=v;document.body.classList.toggle('snug',v!=='words');for(const s of['learn','words','quiz'])$(s).hidden=s!==v;
- document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
- if(v==='learn')card();if(v==='words')list();if(v==='quiz')Q?fit():quiz();scrollTo(0,0);
+ view=v;document.body.classList.toggle('snug',v==='learn'||v==='quiz');for(const s of['learn','words','quiz','scores'])$(s).hidden=s!==v;
+ document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+(v==='scores'?'quiz':v)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ if(v==='learn')card();if(v==='words')list();if(v==='scores')scores();if(v==='quiz')Q?fit():quiz();scrollTo(0,0);
 }
 $('hear').onclick=()=>speak(deck[cur],false);$('slow').onclick=()=>speak(deck[cur],true);
 $('save').onclick=()=>{const w=deck[cur];mark(w,{s:get(w).s?0:1});flag()};
@@ -349,8 +379,12 @@ $('more').onclick=()=>{shown+=60;list()};
 $('list').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;const w=by[b.dataset.s];mark(w,{s:get(w).s?0:1});b.className=get(w).s?'on':'';b.setAttribute('aria-pressed',!!get(w).s)};
 $('opts').onclick=e=>{const b=e.target.closest('button');if(b)answer(+b.dataset.i)};
 $('qnext').onclick=()=>{if(Q&&!Q.done)answer(-1);else{if(!Q)newRound();quiz();scrollTo(0,0)}};
+$('restart').onclick=()=>round.res.length?confirmBox('Start again?','You’ll get 10 new words. This quiz won’t be added to your scores.','Start again',restart):restart();
+$('clear').onclick=()=>confirmBox('Clear all scores?','This deletes your score history for good. Your known and saved words stay.','Clear scores',()=>{cleared=Date.now();log=[];saveLog();scores()});
+$('cyes').onclick=()=>{$('cdlg').close();onYes?.()};$('cno').onclick=()=>$('cdlg').close();
+$('cdlg').onclick=e=>{if(e.target===$('cdlg'))$('cdlg').close()};
 $('mute').onclick=()=>{quiet=!quiet;keep();muted();tone('right')};muted();
-addEventListener('keydown',e=>{if(view==='quiz'&&Q&&!Q.done&&!$('dlg').open&&/^[1-4]$/.test(e.key)&&!e.ctrlKey&&!e.metaKey&&!e.altKey)answer(e.key-1)});
+addEventListener('keydown',e=>{if(view==='quiz'&&Q&&!Q.done&&!document.querySelector('dialog[open]')&&/^[1-4]$/.test(e.key)&&!e.ctrlKey&&!e.metaKey&&!e.altKey)answer(e.key-1)});
 $('qshare').onclick=()=>share('Share your score',`I scored ${round.res.reduce((a,b)=>a+b,0)} out of ${ROUND} on the Corrigan Word Learner quiz. Can you beat me?\n\n${APP_URL}#quiz`);
 $('shareapp').onclick=()=>share('Share the app',`I'm building my vocabulary with the Corrigan Word Learner: 1,000 words worth knowing, with pronunciations and definitions.\n\n${APP_URL}`);
 $('sharew').onclick=()=>{const w=deck[cur];share('Send this word',`*${w.w}* (${w.p}), ${POS[w.k]}\n${w.d}\n_${w.e}_\n\n${APP_URL}#w-${w.id}`)};
