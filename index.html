@@ -101,7 +101,8 @@ li button svg{margin:auto;display:block}
 #quiz .opts{gap:calc(8px*var(--f));margin:calc(12px*var(--f)) 0}
 #quiz .opts button{font-size:calc(16px*var(--f));line-height:1.25;padding:calc(9px*var(--f)) 12px}
 #quiz .foot{display:flex;align-items:center;gap:12px}
-#quiz .sheet{position:relative}#ask{padding-right:34px}
+#quiz .sheet{position:relative}#ask .pos{padding-right:74px}
+#fav{position:absolute;top:2px;right:44px;width:44px;padding:0;background:none;color:var(--red)}#fav svg{display:block;margin:auto}
 #mute{position:absolute;top:2px;right:4px;width:44px;padding:0;background:none;color:var(--soft)}#mute svg{display:block;margin:auto}
 #quiz .opts button{display:flex;align-items:center;gap:10px}
 .opts b{flex:none;width:24px;height:24px;border-radius:7px;background:var(--page);color:var(--red);font-size:14px;line-height:24px;text-align:center}
@@ -120,8 +121,11 @@ li button svg{margin:auto;display:block}
 #log em{background:none;margin:0;padding:0;font-size:15px;text-align:right;white-space:nowrap}
 #cm{margin:0 0 6px}
 #quiz .sum{grid-template-columns:repeat(2,minmax(0,1fr))}
-.sum a{display:flex;align-items:center;gap:6px;min-height:calc(42px*var(--f));padding:4px 8px;border-radius:10px;background:var(--tint);color:inherit;text-decoration:none;font-size:14px;font-weight:600;line-height:1.15}
-.sum svg{width:16px;height:16px}.sum span{overflow-wrap:anywhere}
+.sum div{display:grid;grid-template-columns:minmax(0,1fr) 34px;border-radius:10px;background:var(--tint)}
+.sum a{display:flex;align-items:center;gap:5px;min-height:calc(42px*var(--f));padding:4px 0 4px 7px;color:inherit;text-decoration:none;font-size:14px;font-weight:600;line-height:1.15}
+.sum a.long{font-size:13px}.sum a svg{width:15px;height:15px}.sum span{overflow-wrap:break-word;hyphens:auto;-webkit-hyphens:auto}
+#quiz .sum button{display:block;min-height:0;padding:0;background:none;color:inherit}.sum button svg{display:block;margin:auto;width:18px;height:18px}
+@media(max-width:350px){.sum a svg{display:none}}@media(max-width:400px){h1{font-size:22px}}
 .snug header{padding-block:8px 4px}
 .snug main{padding-bottom:76px}
 @media(max-height:540px){.snug header{display:none}.snug main{padding-top:6px}}
@@ -162,7 +166,7 @@ header .btn{padding-inline:13px}header h1{flex:1}
 <section id="learn" hidden>
  <div class="prog"><span id="ptext"></span><i><b id="pbar"></b></i></div>
  <div class="book"><article class="leaf">
-  <div class="guide"><span id="gw"></span><button id="save" aria-label="Save word"></button></div>
+  <div class="guide"><span id="gw"></span><button id="save" aria-label="Add to favourites"></button></div>
   <h2 id="w"></h2><p class="say"><span id="say"></span> <span class="pos" id="pos"></span></p>
   <p class="def" id="def"></p><p class="eg" id="eg"></p>
   <div class="row"><button class="solid btn" id="hear"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM16.5 8.5a5 5 0 0 1 0 7M19 6a9 9 0 0 1 0 12"/></svg>Hear it</button><button class="tint btn" id="slow">Slowly</button></div>
@@ -173,12 +177,12 @@ header .btn{padding-inline:13px}header h1{flex:1}
 </section>
 <section id="words" hidden>
  <input id="q" type="search" placeholder="Search words or meanings" aria-label="Search words or meanings" autocomplete="off">
- <div class="row small"><select id="theme" aria-label="Theme"></select><select id="stat" aria-label="Show"><option value="">All words</option><option value="s">Saved</option><option value="l">Still learning</option><option value="k">Known</option><option value="n">Not seen yet</option></select></div>
+ <div class="row small"><select id="theme" aria-label="Theme"></select><select id="stat" aria-label="Show"><option value="">All words</option><option value="s">Favourites</option><option value="l">Still learning</option><option value="k">Known</option><option value="n">Not seen yet</option></select></div>
  <p class="count" id="count" role="status"></p><ul id="list"></ul><button class="dark btn wa" id="more">Show more</button>
 </section>
 <section id="quiz" hidden>
  <div class="top"><p class="prog" id="score"></p><button id="restart">Start again</button><a href="#scores">My scores</a></div>
- <div class="sheet"><button id="mute" aria-label="Quiz sounds"></button><div id="ask"></div><div class="opts" id="opts"></div><div class="foot"><p class="res" id="res" role="status"></p><button class="tint btn" id="qshare" hidden>Share score</button><button class="solid btn" id="qnext">Next question</button></div></div>
+ <div class="sheet"><button id="fav" aria-label="Add this word to favourites"></button><button id="mute" aria-label="Quiz sounds"></button><div id="ask"></div><div class="opts" id="opts"></div><div class="foot"><p class="res" id="res" role="status"></p><button class="tint btn" id="qshare" hidden>Share score</button><button class="solid btn" id="qnext">Next question</button></div></div>
 </section>
 <section id="scores" hidden>
  <div class="sheet"><h2>My scores</h2><p class="def" id="stats"></p><ol id="log"></ol>
@@ -205,7 +209,7 @@ const slug=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().re
 const POS={a:'adjective',n:'noun',v:'verb',d:'adverb'};
 const THEMES=['People and character','Speech and writing','Ideas and argument','Mood and feeling','Power and society','Beauty and the senses','Time and change','Conflict and trouble','Actions and behaviour','The nature of things'];
 const GROUPS=['AB','CD','EF','GH','IK','LN','OQ','RS','TZ'];
-const STAR='<svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg>';
+const STAR='<svg viewBox="0 0 24 24"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-2.9-5.6 2.9 1.1-6.2L3 9.6l6.2-.9z"/></svg>';
 const KEY='corrigan-words-v1';
 let W=[],by={},deck=[],cur=0,view='',shown=60,db=null,docRef=null,timer=0,hist=[];
 // st[slug] = {k:'k'|'l'|'', s:0|1, t:time}; newest entry wins when devices are merged
@@ -281,7 +285,7 @@ function list(){
  let r=W.filter(w=>(!t||w.th==t)&&(!s||(s==='s'?get(w).s:s==='n'?!get(w).k:get(w).k===s)));
  if(q){const a=slug(q),rank=w=>w.id.startsWith(a)?0:w.id.includes(a)?1:2;r=r.filter(w=>w.id.includes(a)&&a!=='-'||w.d.toLowerCase().includes(q)).sort((x,y)=>rank(x)-rank(y))}
  $('count').textContent=r.length?`${r.length.toLocaleString('en-GB')} word${r.length>1?'s':''}`:'No words match. Try a shorter search or show all words.';
- $('list').innerHTML=r.slice(0,shown).map(w=>`<li><a href="#w-${w.id}"><strong>${esc(w.w)}</strong><span>${esc(w.p)}</span>${get(w).k?`<em>${get(w).k==='k'?'Known':'Learning'}</em>`:''}<p>${esc(w.d)}</p></a><button data-s="${w.id}" class="${get(w).s?'on':''}" aria-pressed="${!!get(w).s}" aria-label="Save ${esc(w.w)}">${STAR}</button></li>`).join('');
+ $('list').innerHTML=r.slice(0,shown).map(w=>`<li><a href="#w-${w.id}"><strong>${esc(w.w)}</strong><span>${esc(w.p)}</span>${get(w).k?`<em>${get(w).k==='k'?'Known':'Learning'}</em>`:''}<p>${esc(w.d)}</p></a><button data-s="${w.id}" class="${get(w).s?'on':''}" aria-pressed="${!!get(w).s}" aria-label="Favourite ${esc(w.w)}">${STAR}</button></li>`).join('');
  $('more').hidden=r.length<=shown;
 }
 let Q=null;
@@ -327,8 +331,11 @@ function ask(){
  Q={w,rev:Math.random()<.4,o:mix(o),done:false};
  $('ask').innerHTML=Q.rev?`<p class="pos" style="margin:0">Which word means</p><p class="def">${esc(w.d)}</p>`:`<p class="pos" style="margin:0">What does this mean?</p><h2>${esc(w.w)}</h2><p class="say">${esc(w.p)}</p>`;
  $('opts').className='opts';$('opts').innerHTML=Q.o.map((x,i)=>`<button data-i="${i}"><b>${i+1}</b><span>${esc(Q.rev?x.w:x.d)}</span></button>`).join('');
- $('res').textContent='';$('qshare').hidden=true;$('restart').hidden=false;$('qnext').textContent='I don’t know';tally();fit();
+ $('res').textContent='';$('qshare').hidden=true;$('restart').hidden=false;favs();$('qnext').textContent='I don’t know';tally();fit();
 }
+// coming back from another page: keep an answered question as it is, but refresh the stars
+function quizView(){if(Q){favs();fit()}else quiz()}
+function favs(){const on=!!get(Q.w).s,b=$('fav');b.hidden=false;b.innerHTML=STAR;b.className=on?'on':'';b.setAttribute('aria-pressed',on)}
 function tally(){
  const n=round.res.length+(Q&&!Q.done?1:0);
  $('score').innerHTML=`Question ${Math.min(n,ROUND)} of ${ROUND}<i><b style="width:${round.res.length/ROUND*100}%"></b></i>`;
@@ -343,10 +350,10 @@ function answer(i){
 }
 function result(){
  Q=null;const n=round.res.reduce((a,b)=>a+b,0);
- $('score').textContent='Quiz finished';$('restart').hidden=true;
+ $('score').textContent='Quiz finished';$('restart').hidden=true;$('fav').hidden=true;
  $('ask').innerHTML=`<h2>${n} out of ${ROUND}</h2><p class="def">${n===ROUND?'Perfect. Every one right.':n>=8?'Excellent work.':n>=5?'Good going. The ones you missed are on your learning list.':'Tough round. The ones you missed are on your learning list.'}</p>`;
  $('opts').className='opts sum';
- $('opts').innerHTML=round.ids.map((id,i)=>`<a href="#w-${id}" class="${round.res[i]?'right':''}" aria-label="${esc(by[id].w)}, ${round.res[i]?'right':'missed'}"><svg viewBox="0 0 24 24"><path d="${round.res[i]?'M4 12.5l5 5L20 6.5':'M6 6l12 12M18 6L6 18'}"/></svg><span>${esc(by[id].w)}</span></a>`).join('');
+ $('opts').innerHTML=round.ids.map((id,i)=>`<div class="${round.res[i]?'right':''}"><a href="#w-${id}" class="${id.length>11?'long':''}" aria-label="${esc(by[id].w)}, ${round.res[i]?'right':'missed'}"><svg viewBox="0 0 24 24"><path d="${round.res[i]?'M4 12.5l5 5L20 6.5':'M6 6l12 12M18 6L6 18'}"/></svg><span>${esc(by[id].w)}</span></a><button data-f="${id}" class="${get(by[id]).s?'on':''}" aria-pressed="${!!get(by[id]).s}" aria-label="Favourite ${esc(by[id].w)}">${STAR}</button></div>`).join('');
  $('res').textContent='';$('qshare').hidden=false;$('qnext').textContent='New quiz';fit();
 }
 function scores(){
@@ -366,7 +373,7 @@ function route(){
  if(h.startsWith('w-')){const j=deck.findIndex(w=>w.id===h.slice(2));if(j>=0&&j!==cur){hist.push(cur);cur=j}}
  view=v;document.body.classList.toggle('snug',v==='learn'||v==='quiz');for(const s of['learn','words','quiz','scores'])$(s).hidden=s!==v;
  document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+(v==='scores'?'quiz':v)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
- if(v==='learn')card();if(v==='words')list();if(v==='scores')scores();if(v==='quiz')Q?fit():quiz();scrollTo(0,0);
+ if(v==='learn')card();if(v==='words')list();if(v==='scores')scores();if(v==='quiz')quizView();scrollTo(0,0);
 }
 $('hear').onclick=()=>speak(deck[cur],false);$('slow').onclick=()=>speak(deck[cur],true);
 $('save').onclick=()=>{const w=deck[cur];mark(w,{s:get(w).s?0:1});flag()};
@@ -377,10 +384,15 @@ $('tabs').onclick=e=>{const g=e.target.dataset.g;if(!g)return;const m=deck.map((
 $('q').oninput=$('theme').onchange=$('stat').onchange=()=>{shown=60;list()};
 $('more').onclick=()=>{shown+=60;list()};
 $('list').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;const w=by[b.dataset.s];mark(w,{s:get(w).s?0:1});b.className=get(w).s?'on':'';b.setAttribute('aria-pressed',!!get(w).s)};
-$('opts').onclick=e=>{const b=e.target.closest('button');if(b)answer(+b.dataset.i)};
+$('opts').onclick=e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(!b.dataset.f)return answer(+b.dataset.i);
+ const w=by[b.dataset.f];mark(w,{s:get(w).s?0:1});b.className=get(w).s?'on':'';b.setAttribute('aria-pressed',!!get(w).s);
+};
+$('fav').onclick=()=>{if(Q){mark(Q.w,{s:get(Q.w).s?0:1});favs()}};
 $('qnext').onclick=()=>{if(Q&&!Q.done)answer(-1);else{if(!Q)newRound();quiz();scrollTo(0,0)}};
 $('restart').onclick=()=>round.res.length?confirmBox('Start again?','You’ll get 10 new words. This quiz won’t be added to your scores.','Start again',restart):restart();
-$('clear').onclick=()=>confirmBox('Clear all scores?','This deletes your score history for good. Your known and saved words stay.','Clear scores',()=>{cleared=Date.now();log=[];saveLog();scores()});
+$('clear').onclick=()=>confirmBox('Clear all scores?','This deletes your score history for good. Your known words and favourites stay.','Clear scores',()=>{cleared=Date.now();log=[];saveLog();scores()});
 $('cyes').onclick=()=>{$('cdlg').close();onYes?.()};$('cno').onclick=()=>$('cdlg').close();
 $('cdlg').onclick=e=>{if(e.target===$('cdlg'))$('cdlg').close()};
 $('mute').onclick=()=>{quiet=!quiet;keep();muted();tone('right')};muted();
