@@ -30,10 +30,12 @@ header{padding-top:max(14px,calc(env(safe-area-inset-top) + 4px))}
 header .btn{padding-inline:13px}header h1{flex:1}
 @media(max-width:400px){header{gap:8px}header h1{font-size:21px}#shareapp{font-size:0;gap:0;width:44px;padding:0}}
 #isteps{margin:12px 0 4px;padding-left:22px;background:none;list-style:decimal;border-radius:0;overflow:visible}
+#newver{position:fixed;left:16px;right:16px;bottom:calc(72px + env(safe-area-inset-bottom,0px));max-width:440px;margin:auto;background:var(--hi);color:#231417;box-shadow:0 4px 14px #0005;z-index:6}
 #isteps li{display:list-item;border:0;padding:5px 0}
 </style></head>''')
 r('<button class="white btn" id="shareapp">','<button class="dark btn" id="install" hidden>Install</button><button class="white btn" id="shareapp" aria-label="Share the app">')
-r('<script>\n{\nconst APP_URL=','''<dialog id="idlg"><h3>Put it on your Home Screen</h3>It opens full screen like any other app, and works without a connection.<ol id="isteps"></ol><button class="solid btn" id="iclose">Got it</button></dialog>
+r('<script>\n{\nconst APP_URL=','''<button class="btn" id="newver" hidden>New version ready. Tap to update</button>
+<dialog id="idlg"><h3>Put it on your Home Screen</h3>It opens full screen like any other app, and works without a connection.<ol id="isteps"></ol><button class="solid btn" id="iclose">Got it</button></dialog>
 <script>
 {
 const APP_URL=''')

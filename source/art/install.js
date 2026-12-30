@@ -15,7 +15,16 @@ addEventListener('appinstalled',()=>{b.hidden=true;if(d.open)d.close()});
 b.onclick=async()=>{if(ask){const a=ask;ask=null;a.prompt();return}d.showModal()};
 $('iclose').onclick=()=>d.close();
 d.onclick=e=>{if(e.target===d)d.close()};
-if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(async()=>{
+// Updates: look for one at launch and whenever the app comes back to the front. A new version
+// loads straight away if nothing has been tapped yet; otherwise a button offers it.
+if('serviceWorker'in navigator){
+ const had=!!navigator.serviceWorker.controller;let used=false,done=false;
+ addEventListener('pointerdown',()=>used=true,{capture:true});
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')navigator.serviceWorker.getRegistration().then(r=>r?.update()).catch(()=>{})});
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||done)return;done=true;if(used)$('newver').hidden=false;else location.reload()});
+}
+$('newver').onclick=()=>location.reload();
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(()=>navigator.serviceWorker.ready).then(async()=>{
  if(!app)return;
  navigator.storage?.persist?.().catch(()=>{});
  // wait until the service worker is in charge, or the first files would not be stored
