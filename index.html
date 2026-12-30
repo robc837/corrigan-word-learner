@@ -132,7 +132,9 @@ li button svg{margin:auto;display:block}
 /* learn: the card takes whatever height is left; its text shrinks by --f if it must */
 #learn{--f:1}
 #learn .prog{font-size:13px;margin:0 0 8px}
-#learn .prog i{margin-top:3px}
+#learn .prog{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:8px}
+#learn .prog i{grid-column:1/-1;margin-top:0}#ptext{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#today{min-height:44px;margin:-9px 0 -7px;padding:0;background:none;color:#fff;font-size:13px;text-decoration:underline;text-underline-offset:3px}
 #learn .leaf{min-height:var(--card,372px);padding-block:calc(18px*var(--f)) calc(16px*var(--f))}
 #learn h2{margin:calc(14px*var(--f)) 0 2px;zoom:var(--f)}
 #learn .say{font-size:calc(19px*var(--f));line-height:1.3}
@@ -164,7 +166,7 @@ header .btn{padding-inline:13px}header h1{flex:1}
 <main>
 <p id="load">Opening the dictionary…</p>
 <section id="learn" hidden>
- <div class="prog"><span id="ptext"></span><i><b id="pbar"></b></i></div>
+ <div class="prog"><span id="ptext"></span><button id="today">Word of the day</button><i><b id="pbar"></b></i></div>
  <div class="book"><article class="leaf">
   <div class="guide"><span id="gw"></span><button id="save" aria-label="Add to favourites"></button></div>
   <h2 id="w"></h2><p class="say"><span id="say"></span> <span class="pos" id="pos"></span></p>
@@ -237,6 +239,8 @@ async function connect(){
 }
 // one fixed shuffle for everyone, so each day starts on the same word of the day
 const shuffle=(a,seed)=>{a=[...a];for(let i=a.length-1;i>0;i--){seed=(seed*1103515245+12345)%2147483648;const j=Math.floor(seed/2147483648*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+// steps of 387 visit all 1,000 words before repeating, and keep Skip from giving away tomorrow's word
+const wordOfDay=()=>day()*387%deck.length;
 const day=()=>{const d=new Date();return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)};
 
 // Recordings: clips/NN.mp3 holds 20 words in deck order, a normal and a slow clip each;
@@ -260,17 +264,18 @@ async function speak(w,slow){
 }
 function progress(){
  const k=W.filter(w=>get(w).k==='k').length,l=W.filter(w=>get(w).k==='l').length;
- $('ptext').textContent=`${k} of ${W.length.toLocaleString('en-GB')} words known, ${l} still learning`;$('pbar').style.width=k/W.length*100+'%';
+ $('ptext').textContent=`${k} of ${W.length.toLocaleString('en-GB')} known, ${l} learning`;$('pbar').style.width=k/W.length*100+'%';
 }
 function flag(){const s=get(deck[cur]).s;$('save').innerHTML=STAR;$('save').className=s?'on':'';$('save').setAttribute('aria-pressed',!!s)}
 function card(){
  const w=deck[cur];turn++;player.pause();ready(w).catch(()=>{});
- $('gw').textContent=(w===deck[day()%deck.length]?'Word of the day':THEMES[w.th]);
+ const wod=cur===wordOfDay();$('gw').textContent=wod?'Word of the day':THEMES[w.th];$('today').style.visibility=wod?'hidden':'';
  $('w').textContent=w.w;$('w').style.fontSize=w.w.length>11?`clamp(24px,${(128/w.w.length).toFixed(1)}vw,56px)`:'';$('say').textContent=w.p;$('pos').textContent=POS[w.k];$('def').textContent=w.d;$('eg').textContent=w.e;$('nosound').hidden=true;
  const c=slug(w.w)[0].toUpperCase();
  $('tabs').innerHTML=GROUPS.map(g=>`<button data-g="${g}" aria-label="${g[0]} to ${g[1]}" class="${c>=g[0]&&c<=g[1]?'on':''}">${g[0]}–${g[1]}</button>`).join('');
  flag();progress();$('prev').disabled=!hist.length;$('prev').style.opacity=hist.length?1:.5;fit();
 }
+const today=()=>{const j=wordOfDay();j===cur?card():go(j)};
 function go(i){hist.push(cur);cur=i;card();clean()}
 const clean=()=>{if(/^#w-/.test(location.hash))history.replaceState(null,'','#learn')};
 // next unseen word, bringing back a "still learning" word every fourth card
@@ -375,6 +380,10 @@ function route(){
  document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+(v==='scores'?'quiz':v)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  if(v==='learn')card();if(v==='words')list();if(v==='scores')scores();if(v==='quiz')quizView();scrollTo(0,0);
 }
+$('today').onclick=today;
+// coming back to the app on a new day brings up the new word; nothing jumps while it is in use
+let lastDay=day();
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&deck.length&&day()!==lastDay){lastDay=day();today()}});
 $('hear').onclick=()=>speak(deck[cur],false);$('slow').onclick=()=>speak(deck[cur],true);
 $('save').onclick=()=>{const w=deck[cur];mark(w,{s:get(w).s?0:1});flag()};
 $('know').onclick=()=>{mark(deck[cur],{k:'k'});advance()};
@@ -408,7 +417,7 @@ async function start(d={}){
  try{const r=await fetch('words.json');if(!r.ok)throw 0;
   W=(await r.json()).map(([w,k,p,d,e,th])=>({w,k,p,d,e,th,id:slug(w)}));
  }catch(e){$('load').textContent='The word list did not load. Check your connection and reopen the page.';return}
- by=Object.fromEntries(W.map(w=>[w.id,w]));deck=shuffle(W,1837);cur=d.id?Math.max(0,deck.findIndex(w=>w.id===d.id)):day()%deck.length;
+ by=Object.fromEntries(W.map(w=>[w.id,w]));deck=shuffle(W,1837);cur=d.id?Math.max(0,deck.findIndex(w=>w.id===d.id)):wordOfDay();
  if(d.q)$('q').value=d.q;$('load').hidden=true;
  addEventListener('hashchange',route);route();connect();
 }
