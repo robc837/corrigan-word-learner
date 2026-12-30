@@ -1,8 +1,8 @@
-# build_pwa.py [public address]: makes the installable app in docs/ from the web version in site/
+# build_pwa.py [public address]: makes the installable app in the top folder from the web version in site/
 import sys,pathlib,shutil,hashlib,json,re
-R=pathlib.Path(__file__).parent;S=R/'site';A=R/'art';O=R/'docs';BASE=(sys.argv[1].rstrip('/')+'/') if len(sys.argv)>1 else ''
-if O.exists(): shutil.rmtree(O)
-shutil.copytree(S,O);shutil.copytree(A/'fonts',O/'fonts');shutil.copytree(A/'img',O/'img')
+R=pathlib.Path(__file__).parent;S=R/'site';A=R/'art';O=R.parent;BASE=(sys.argv[1].rstrip('/')+'/') if len(sys.argv)>1 else ''
+for d in ('clips','fonts','img'): shutil.rmtree(O/d,ignore_errors=True)  # only the folders this script makes
+shutil.copytree(S,O,dirs_exist_ok=True);shutil.copytree(A/'fonts',O/'fonts');shutil.copytree(A/'img',O/'img')
 s=(S/'index.html').read_text()
 def r(a,b):
     global s
@@ -49,4 +49,4 @@ F=['index.html','install.js','manifest.webmanifest','words.json','clips.json','f
 h=lambda fs:hashlib.sha256(b''.join((O/f).read_bytes() for f in fs)).hexdigest()[:10]
 clips=sorted(str(p.relative_to(O)) for p in (O/'clips').glob('*.mp3'))
 sw=(A/'sw.js').read_text().replace('__V__',h(F)).replace('__C__',h(clips)).replace('__FILES__',json.dumps(['./']+F[1:]))
-(O/'sw.js').write_text(sw);print('docs/ built',BASE or '(no address yet)')
+(O/'sw.js').write_text(sw);print('app built',BASE or '(no address yet)')
