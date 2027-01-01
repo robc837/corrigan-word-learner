@@ -11,7 +11,8 @@ def f0(x,r):
     a=np.correlate(w,w,'full')[2047:];lo,hi=r//300,r//60;j=lo+a[lo:hi].argmax()
     if a[j]>.4*a[0]:e.append(r/j)
   return np.median(e) if e else 0
+FAST=1.33  # brisk, but still clear
 ps=[]
 for n,(t,p,s) in L.items():
-  x,r=k.create(p,voice=v.astype(np.float32),speed=s,lang='en-gb',is_phonemes=True);sf.write(f'{out}/{n}.wav',x,r);ps.append(f0(x,r))
+  x,r=k.create(p,voice=v.astype(np.float32),speed=s*FAST,lang='en-gb',is_phonemes=True);sf.write(f'{out}/{n}.wav',x,r);ps.append(f0(x,r))
 print(out,'median pitch',round(np.median([p for p in ps if p])),'Hz')
