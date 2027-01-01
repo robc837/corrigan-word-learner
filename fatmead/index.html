@@ -95,7 +95,7 @@ button:disabled{opacity:.55;cursor:default}
   <text x="243" y="620" text-anchor="middle" font-family="Chango,Arial Black,sans-serif" font-size="44" fill="#ffc61a">Big bites</text>
   </g>
 </svg>
-<svg id="stage" viewBox="0 -15 600 735" preserveAspectRatio="xMidYMax meet" role="img" aria-label="A cartoon man with a round head, receding brown hair and a white and navy football shirt, standing on a big weighing scale" style="overflow:visible">
+<svg id="stage" viewBox="0 -15 600 735" preserveAspectRatio="xMidYMax meet" role="img" aria-label="A cartoon man with a round head, receding brown hair, a white and navy football shirt and a rainbow captain's armband, standing on a big weighing scale" style="overflow:visible">
   <ellipse cx="300" cy="706" rx="240" ry="14" fill="#9c8771"/>
   <g stroke="#35151a" stroke-width="6" stroke-linejoin="round"><path fill="#a81a16" d="M120 704l24-92h312l24 92z"/><rect x="104" y="590" width="392" height="24" rx="12" fill="#ffc61a"/><path fill="#fff6dc" d="M226 704a74 74 0 0 1 148 0z"/></g>
   <g fill="none" stroke-width="12"><path stroke="#4fb9c9" d="M242 702a58 58 0 0 1 29-50"/><path stroke="#ffc61a" d="M271 652a58 58 0 0 1 58 0"/><path stroke="#d92c20" d="M329 652a58 58 0 0 1 29 50"/></g>
@@ -188,6 +188,10 @@ const hair=k=>`<path transform="translate(300 0) scale(${k.toFixed(3)} 1) transl
 const badge=`<g fill="${NAVY}"><circle cy="13" r="7"/><path d="M-3 7l-5-9q-6-2-8-9 7 3 11 1 2-8 8-11l3-4 2 5 5 3-5 2q2 9-4 15l1 7z"/></g>`;
 const shirt=`<path d="M-26-58Q0-42 26-58L74-36 56 2 42-6V62H-42V-6L-56 2-74-36z" fill="#fff" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/><path d="M-26-56Q0-38 26-56M-42 54H42" fill="none" stroke="${NAVY}" stroke-width="7"/><g transform="translate(20 -16)">${badge}</g>`;
 const boots=(x)=>`<g stroke="${INK}" stroke-width="5" stroke-linejoin="round" fill="#ffc61a">${[-1,1].map(s=>`<path transform="translate(${P(300+s*x)} 0) scale(${s} 1)" d="M-17 590v-32h30v12q26 2 26 20z"/>`).join('')}</g>`;
+// rainbow captain's armband: six stripes along a curve at(t), from t=a to t=b
+const RAINBOW=['#e5202b','#ff8c1a','#ffe02e','#1f9e48','#2456c9','#7a2a90'];
+const armband=(at,a,b,w)=>{const pt=t=>at(t).map(P).join(' '),st=(b-a)/6,g=(x,y,c,k)=>`<path d="M${pt(x)}L${pt((x+y)/2)}L${pt(y)}" stroke="${c}" stroke-width="${P(k)}"/>`;
+  return `<g fill="none">${g(a-st*.45,b+st*.45,INK,w+9)}${RAINBOW.map((c,i)=>g(a+i*st,a+(i+1)*st+(i<5?st*.15:0),c,w)).join('')}</g>`};
 let look=0;
 function man(v,mouth,T){
   const f=clamp(v,0,1.15),s=clamp(-v,0,1),br=calm?0:Math.sin(T*2.4)*2;
@@ -197,12 +201,13 @@ function man(v,mouth,T){
   const hx=92+185*f-14*s,hh=412-84*f,wave=calm?0:Math.sin(T*3)*(3+10*f);
   const arm=[-1,1].map(k=>`M${P(300+k*(sh-10))} 285Q${P(300+k*(hx*.9+12*f))} ${P(310+10*f)} ${P(300+k*hx)} ${P(hh+k*wave)}`).join('');
   const mid=(a,b)=>a+(b-a)*.5,sleeve=[-1,1].map(k=>{const x0=sh-10,x1=hx*.9+12*f,y1=310+10*f,y2=hh+k*wave,ax=mid(x0,x1),ay=mid(285,y1);return`M${P(300+k*x0)} 285Q${P(300+k*ax)} ${P(ay)} ${P(300+k*mid(ax,mid(x1,hx)))} ${P(mid(ay,mid(y1,y2)))}`}).join('');
+  const onArm=t=>{const u=1-t,x0=sh-10,x1=hx*.9+12*f,y1=310+10*f,y2=hh+wave;return[300+u*u*x0+2*u*t*x1+t*t*hx,u*u*285+2*u*t*y1+t*t*y2]};
   const sock=[-1,1].map(k=>`M${P(300+k*lx)} 540L${P(300+k*lx)} 560`).join('');
   const leg=[-1,1].map(k=>`M${P(300+k*lx)} 455L${P(300+k*lx)} 560`).join(''),thigh=[-1,1].map(k=>`M${P(300+k*lx*.7)} 455L${P(300+k*(lx+2))} 505`).join('');
   const hem=476-66*f,cut=`M0 200H600V${P(hem-26*f)}Q300 ${P(hem+40*f)} 0 ${P(hem-26*f)}z`;
   const head=blob([[0,122],[47,142],[66+10*f-5*s,190],[52+47*f-13*s,234+14*f],[0,258+23*f]]);
   const er=67+12*f-5*s,dr=tip>.25,worry=f>.62&&!dr?1:0,wob=calm?0:Math.sin(T*3)*3,my=233+4*f;
-  return `${limb(arm,at,skin)}${limb(sleeve,at+11,'#fff')}${limb(leg,lt,skin)}${limb(sock,lt+2,'#fff')}${boots(lx)}${limb(thigh,Math.max(lt+14,34),NAVY)}
+  return `${limb(arm,at,skin)}${limb(sleeve,at+11,'#fff')}${armband(onArm,.3-.04*f,.52-.1*f,at+13)}${limb(leg,lt,skin)}${limb(sock,lt+2,'#fff')}${boots(lx)}${limb(thigh,Math.max(lt+14,34),NAVY)}
   <path d="${body}" fill="${skin}" stroke="${INK}" stroke-width="6"/>
   <clipPath id="cb"><path d="${body}"/></clipPath><clipPath id="ch"><path d="${cut}"/></clipPath>
   <g clip-path="url(#cb)">
@@ -229,7 +234,7 @@ function man(v,mouth,T){
   </g>`}
 function bones(T){
   const k=calm?0:T*7,a=Math.sin(k)*22,b=Math.cos(k)*14,y=calm?0:Math.abs(Math.sin(k))*-9,j=calm?3:3+Math.abs(Math.sin(k*1.5))*8,W='#fffdf2';
-  const arm=(s,r)=>`<g transform="rotate(${P(r)} ${300+s*50} 284)">${limb(`M${300+s*50} 284L${300+s*88} 335L${300+s*104} ${s>0?280:392}`,10,W)}<circle cx="${300+s*88}" cy="335" r="9" fill="${W}" stroke="${INK}" stroke-width="4"/>${limb(`M${300+s*104} ${s>0?280:392}l${s*12} ${s>0?-16:14}M${300+s*104} ${s>0?280:392}l${s*-2} ${s>0?-20:18}`,6,W)}</g>`;
+  const arm=(s,r)=>`<g transform="rotate(${P(r)} ${300+s*50} 284)">${limb(`M${300+s*50} 284L${300+s*88} 335L${300+s*104} ${s>0?280:392}`,10,W)}${s>0?armband(t=>[350+38*t,284+51*t],.22,.68,20):''}<circle cx="${300+s*88}" cy="335" r="9" fill="${W}" stroke="${INK}" stroke-width="4"/>${limb(`M${300+s*104} ${s>0?280:392}l${s*12} ${s>0?-16:14}M${300+s*104} ${s>0?280:392}l${s*-2} ${s>0?-20:18}`,6,W)}</g>`;
   return `<g>${[-1,1].map(s=>limb(`M${300+s*20} ${445+y}L${300+s*(30+Math.abs(b))} ${P(505+y/2)}L${300+s*29} 565`,12,W)+`<circle cx="${300+s*(30+Math.abs(b))}" cy="${P(505+y/2)}" r="10" fill="${W}" stroke="${INK}" stroke-width="4"/>`).join('')}
   <path d="M246 538q54 16 108 0l8 34q-30 12-54 2l-8-8-8 8q-24 10-54-2z" fill="${NAVY}" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>${boots(29)}
   <g transform="translate(0 ${P(y)})">${limb('M300 250L300 440',12,W)}${[290,314,338,362].map((r,i)=>limb(`M300 ${r}q-${46-i*4}-8-${44-i*5} 20M300 ${r}q${46-i*4}-8 ${44-i*5} 20`,8,W)).join('')}
