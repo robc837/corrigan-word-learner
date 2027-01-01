@@ -44,7 +44,8 @@ footer>div{max-width:760px;margin:auto}
 button:disabled{opacity:.55;cursor:default}
 @media(prefers-reduced-motion:no-preference){#train{animation:go 16s linear infinite}@keyframes go{0%{transform:translateX(-900px)}45%,100%{transform:translateX(900px)}}}
 @media(max-width:600px){#foods{grid-template-columns:repeat(4,minmax(0,1fr))}#foods button{min-height:58px}#foods svg{width:34px;height:34px}}
-@media(max-height:560px){#foods{grid-template-columns:repeat(8,minmax(0,1fr))}#foods button{min-height:44px;font-size:0}#foods svg{width:32px;height:32px}#acts button{min-height:50px;font-size:13px}#acts b{font-size:18px}}
+@media(max-width:380px){#foods button{font-size:13px}}
+@media(max-height:600px){#foods button{min-height:46px;padding:2px;font-size:13px}#foods svg{width:26px;height:26px}#acts{margin-top:8px}#acts button{min-height:52px;font-size:13px}#acts b{font-size:19px}footer{padding-top:8px}}
 </style>
 </head>
 <body>
@@ -118,7 +119,7 @@ const rnd=(a,b)=>a+Math.random()*(b-a),clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 
 // name, label on the button, weight gain, eating sound, 64x64 drawing
 const foods=[
-['Burger','a burger',.11,'squish','<path fill="#e9a03b" d="M6 28q2-20 26-20t26 20z"/><path fill="#6fbf3a" d="M4 32q7-8 14 0 7-6 14 0 7-6 14 0 7-6 14 0v5H4z"/><path fill="#7a3a1e" d="M6 37h52v9H6z"/><path fill="#e9a03b" d="M7 46h50q0 11-11 11H18Q7 57 7 46z"/>'],
+['Pie &amp; mash','some pie and mash',.11,'squish','<ellipse cx="32" cy="42" rx="30" ry="17" fill="#fff"/><path fill="#5fb548" d="M8 42q2-9 24-9t24 9q-1 11-24 11T8 42z"/><path fill="#fff0b8" d="M31 40q-3-9 4-11 1-9 9-7 8-1 8 7 7 3 4 11-3 5-13 5-10 0-12-5z"/><path fill="none" stroke="#d9b95c" stroke-width="2.500" d="M38 32q4-4 8 0M42 39q4-3 8 0"/><path fill="#e0973c" d="M7 28h28l-4 17q-10 4-20 0z"/><path fill="#f0b45c" d="M4 29Q6 15 21 15t17 14q-3 4-7 1-5 4-10 0-5 4-10 0-4 3-7-1z"/><path fill="none" stroke="#7a4315" stroke-width="2.500" d="M17 20l2 4M25 20l-2 4"/>'],
 ['Chips','some chips',.08,'crunch','<path fill="#ffd34d" d="M12 34L7 15l9-3 6 20zM22 32l-2-25h10l1 25zM32 32l3-23 10 1-3 23zM41 34l7-18 9 4-8 17z"/><path fill="#f2b632" d="M17 36l4-18 9 2-3 17zM33 36l-1-17 9-1 1 18z"/><path fill="#fff" d="M5 31q27 9 54 0l-9 29H14z"/><path fill="none" stroke="#8fb9c9" stroke-width="3" d="M16 44h32M18 51h28"/>'],
 ['Pizza','a pizza slice',.1,'squish','<path fill="#ffd34d" d="M9 18q23-9 46 0L32 60z"/><path fill="#c9772e" d="M6 18q26-18 52 0l-4 7q-22-10-44 0z"/><circle cx="25" cy="31" r="5" fill="#d92c20"/><circle cx="39" cy="32" r="5" fill="#d92c20"/><circle cx="32" cy="45" r="4" fill="#d92c20"/>'],
 ['Chinese','a Chinese takeaway',.1,'slurp','<path fill="none" stroke-width="6" d="M36 24L50 3M42 25L58 7"/><path fill="none" stroke="#d98a3d" stroke-width="3" d="M36 24L50 3M42 25L58 7"/><path fill="#ffd877" d="M11 29q-3-9 6-10 3-8 12-5 8-5 13 2 10 0 10 13z"/><path fill="none" stroke="#c98a25" stroke-width="2.500" d="M17 27q0-7 7-6t6 6M29 20q8-3 9 7M39 21q7 0 7 6"/><circle cx="23" cy="18" r="3" fill="#6fbf3a"/><path fill="#fff" d="M6 28h52l-7 32H13z"/><path fill="#e3e6e8" stroke="none" d="M48 29.500h8l-6 29h-8z"/><path fill="none" d="M6 28l10 8h32l10-8"/><path fill="#d92c20" stroke="none" d="M22 43h18v4H22zM22 50h18v4H22z"/>'],
