@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>The Fatmead</title>
-<meta name="claude:search" content="A silly cartoon tap game set on Wickford High Street in Essex. Pick a fast food and feed a cartoon football fan with a cheeky Essex voice until he swells up and explodes, floats off or sinks through the pavement, poke his belly, give him a green pint that makes him tipsy, or make him thinner until he is a dancing skeleton. The captions contain swearing. Bright red and yellow burger van look, with cartoon sound effects. Similar to a feed-the-character or virtual pet toy.">
+<meta name="claude:search" content="A silly cartoon tap game set on Wickford High Street in Essex. Pick a fast food and feed a cartoon football fan with a cheeky Essex voice until he swells up and explodes, floats off or sinks through the pavement, poke his belly, start match day, switch to night time, give him a green pint that makes him tipsy, or make him thinner until he is a dancing skeleton. The captions contain swearing. Bright red and yellow burger van look, with cartoon sound effects. Similar to a feed-the-character or virtual pet toy.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#d92c20">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -18,8 +18,13 @@ body{margin:0;color-scheme:light;background:var(--red);color:var(--cream);font:6
 button{font:inherit;color:var(--ink);cursor:pointer;border:3px solid var(--ink);-webkit-tap-highlight-color:transparent}
 button:focus-visible{outline:4px solid #fff;outline-offset:2px}
 header{display:flex;align-items:center;gap:8px;padding:calc(8px + env(safe-area-inset-top,0px)) 16px 8px;border-bottom:4px solid var(--ink)}
-h1{white-space:nowrap;margin:0;flex:1;font:400 clamp(20px,7.2vw,40px)/1.05 Chango,"Arial Black",sans-serif;color:var(--mustard);text-shadow:0 3px 0 var(--ink)}
-header button{min-height:44px;padding:0 14px;border-radius:22px;background:var(--cream)}
+h1{white-space:nowrap;margin:0;flex:1;font:400 clamp(18px,6.5vw,40px)/1.05 Chango,"Arial Black",sans-serif;color:var(--mustard);text-shadow:0 3px 0 var(--ink)}
+header button{flex:none;width:46px;height:46px;padding:0;border-radius:50%;background:var(--cream)}
+header svg,#reset svg{display:block;width:26px;height:26px;margin:auto;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}#reset svg{position:static;stroke-width:2.4}
+#nite[aria-pressed=true]{background:#1b2a5c;color:#fff}
+#reset{position:absolute;left:10px;bottom:10px;width:48px;height:48px;padding:0;border-radius:50%;background:var(--cream)}
+#score{position:absolute;left:10px;top:60px;display:grid;gap:2px;padding:6px 10px;border:3px solid var(--ink);border-radius:12px;background:#16244f;color:#fff;font-size:15px;line-height:1.2}
+#score span{display:flex;justify-content:space-between;gap:12px}#score b{color:var(--mustard)}#score small{font-size:13px}
 main{position:relative;overflow:hidden}
 main svg{position:absolute;inset:0;width:100%;height:100%}
 #say{position:absolute;top:10px;left:50%;transform:translateX(-50%);margin:0;padding:6px 18px;max-width:92%;width:max-content;text-align:center;
@@ -50,7 +55,7 @@ button:disabled{opacity:.55;cursor:default}
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="syms"></defs></svg>
-<header><h1>The Fatmead</h1><button id="reset">Reset</button></header>
+<header><h1>The Fatmead</h1><button id="match" aria-label="Match day"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.500" fill="#fff"/><path fill="currentColor" d="M12 7.500l4.300 3.100-1.600 5h-5.400l-1.600-5z"/><path d="M12 7.500V2.800M16.300 10.600l4.700-1.400M14.700 15.600l2.800 4M9.300 15.600l-2.800 4M7.700 10.600L3 9.200"/></svg></button><button id="nite" aria-label="Night time" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#ffc61a" d="M20 14.500A8.700 8.700 0 1 1 9.500 4a7 7 0 0 0 10.500 10.500z"/></svg></button></header>
 <main>
 <svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
   <defs>
@@ -98,6 +103,13 @@ button:disabled{opacity:.55;cursor:default}
   <g fill="#35151a"><circle cx="110" cy="676" r="40"/><circle cx="376" cy="676" r="40"/></g><g fill="#fff6dc"><circle cx="110" cy="676" r="17"/><circle cx="376" cy="676" r="17"/></g>
   <text text-anchor="end" font-family="Chango,Arial Black,sans-serif" font-size="32" fill="#ffc61a"><tspan x="450" y="584">Local</tspan><tspan x="450" y="624">curry house</tspan></text>
   </g>
+  <g id="dark" style="display:none"><defs><radialGradient id="glow"><stop offset="0" stop-color="#ffe9a0" stop-opacity=".85"/><stop offset="1" stop-color="#ffe9a0" stop-opacity="0"/></radialGradient></defs>
+    <path fill="#0a1240" opacity=".66" d="M0 0h1200v800H0z"/><g fill="#fff"><circle cx="493" cy="85" r="2"/><circle cx="821" cy="130" r="2"/><circle cx="194" cy="25" r="2"/><circle cx="832" cy="148" r="2.5"/><circle cx="130" cy="64" r="3.5"/><circle cx="1109" cy="100" r="2.5"/><circle cx="363" cy="219" r="2"/><circle cx="546" cy="62" r="2"/><circle cx="543" cy="212" r="2.5"/><circle cx="406" cy="50" r="2.5"/><circle cx="603" cy="168" r="3.5"/><circle cx="772" cy="30" r="3.5"/><circle cx="701" cy="179" r="2.5"/><circle cx="1046" cy="71" r="2"/><circle cx="516" cy="129" r="2.5"/><circle cx="192" cy="217" r="3.5"/><circle cx="624" cy="9" r="2.5"/><circle cx="1182" cy="188" r="2.5"/><circle cx="1051" cy="57" r="2.5"/><circle cx="877" cy="161" r="2.5"/><circle cx="892" cy="123" r="2"/><circle cx="487" cy="86" r="2.5"/><circle cx="98" cy="28" r="2"/><circle cx="957" cy="168" r="2.5"/><circle cx="1072" cy="144" r="3.5"/><circle cx="975" cy="187" r="2.5"/><circle cx="307" cy="180" r="2"/><circle cx="146" cy="113" r="2"/><circle cx="913" cy="78" r="2"/><circle cx="738" cy="119" r="3.5"/><circle cx="666" cy="170" r="3.5"/><circle cx="416" cy="90" r="2"/><circle cx="136" cy="189" r="2"/><circle cx="578" cy="203" r="3.5"/><circle cx="496" cy="39" r="2.5"/><circle cx="373" cy="82" r="2.5"/><circle cx="62" cy="18" r="2.5"/><circle cx="179" cy="81" r="3.5"/><circle cx="679" cy="12" r="2.5"/><circle cx="601" cy="90" r="2"/><circle cx="850" cy="228" r="3.5"/><circle cx="169" cy="83" r="3.5"/><circle cx="402" cy="121" r="2.5"/><circle cx="289" cy="72" r="2.5"/><circle cx="335" cy="92" r="3.5"/><circle cx="29" cy="101" r="2"/></g><path fill="#fff3c4" d="M372 92a48 48 0 1 0 52 66 40 40 0 0 1-52-66z"/>
+    <g fill="#ffd257" opacity=".62"><path d="M368 348h34v56h-34z"/><path d="M438 348h34v56h-34z"/><path d="M800 372h40v58h-40z"/><path d="M876 372h40v58h-40z"/><path d="M996 372h40v58h-40z"/><path d="M1072 372h40v58h-40z"/><path d="M1020 504h116v74h-116zM352 496h94v104h-94zM-80 384h280v90H-80z"/></g>
+    <g font-family="Fredoka,sans-serif" font-weight="600" text-anchor="middle"><text x="858" y="473" font-size="27" fill="#ffe9a8">The Swan</text><text x="420" y="469" font-size="23" fill="#9be7ff">Fish &amp; chips</text></g><text text-anchor="end" font-family="Chango,Arial Black,sans-serif" font-size="32" fill="#ffc61a"><tspan x="300" y="584">Local</tspan><tspan x="300" y="624">curry house</tspan></text>
+    <g stroke="#0d0a14" stroke-width="5" stroke-linejoin="round"><path fill="#24303f" d="M515 650V352h10v298zM505 650h30v14h-30zM968 690V372h10v318zM958 690h30v14h-30z"/><path fill="#fff1b8" d="M502 352l6-34h24l6 34zM955 372l6-34h24l6 34z"/></g>
+    <circle cx="520" cy="335" r="120" fill="url(#glow)"/><circle cx="973" cy="355" r="120" fill="url(#glow)"/><ellipse cx="520" cy="672" rx="130" ry="26" fill="url(#glow)"/><ellipse cx="973" cy="712" rx="130" ry="26" fill="url(#glow)"/>
+  </g>
 </svg>
 <svg id="stage" viewBox="0 -15 600 735" preserveAspectRatio="xMidYMax meet" role="img" aria-label="A cartoon man with a round head, receding brown hair, a white and navy football shirt and a rainbow captain's armband, standing on a big weighing scale" style="overflow:visible">
   <ellipse cx="300" cy="706" rx="240" ry="14" fill="#9c8771"/>
@@ -111,6 +123,8 @@ button:disabled{opacity:.55;cursor:default}
   <g id="guy"></g></g></g><g id="arm"></g><g id="fx"></g>
 </svg>
 <p id="say" role="status">Go on, feed him.</p>
+<div id="score" hidden><span>Spurs <b id="s1">0</b></span><span>Them <b id="s2">0</b></span><small id="min">1 min</small></div>
+<button id="reset" aria-label="Reset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12a7.500 7.500 0 1 0 2.500-5.600M7.800 2.500v4.300h4.300"/></svg></button>
 <button id="mute" aria-label="Mute sound" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 9h4l6-5v16l-6-5H3z"/><path id="waves" d="M16 9q2.500 3 0 6M18.500 6.500q5 5.500 0 11"/><path id="cross" d="M16 9l6 6M22 9l-6 6"/></svg></button>
 <button id="again" hidden>Put him back together</button>
 </main>
@@ -194,13 +208,16 @@ const snd={
   whee(){tone('sine',1700,380,3.1,.14,0,8);snd.fart(3,150,.1)},
   lift(){tone('sine',200,900,4,.16,0,3);tone('triangle',300,1350,4,.07,0,3)},
   crumble(){hiss('lowpass',900,90,1.6,1.5);tone('sine',110,35,1,.9);for(let i=0;i<10;i++)tone('triangle',rnd(120,300),60,.08,.4,rnd(0,.9));tone('sine',900,160,1.3,.2,.45,5);hiss('lowpass',700,60,.5,1.2,1.75)},
+  peep(n=1){for(let i=0;i<n;i++){tone('sine',2850,2900,i===n-1?.55:.2,.3,i*.3,34);hiss('bandpass',2900,2900,i===n-1?.5:.18,.2,i*.3,12)}},
+  groan(){for(let i=0;i<14;i++)tone('sawtooth',rnd(170,290),rnd(85,125),rnd(1.1,1.7),.07,rnd(0,.2),5,800);hiss('bandpass',600,260,1.7,.7,0,.8)},
+  owl(){[[0,.16],[.3,.14],[.5,.5]].forEach(([t,l])=>tone('sine',430,385,l,.4,t,0))},
   bones(){[[0,523],[.16,622],[.32,784],[.48,740],[.72,622],[.88,523],[1.04,587],[1.2,392],[1.5,523]].forEach(([t,f])=>{tone('sine',f*2,f*2,.22,.4,t);tone('triangle',f*4,f*4,.07,.2,t);hiss('bandpass',2400,2200,.03,.5,t,6)})},
   rattle(){for(let i=0;i<7;i++)tone('triangle',rnd(900,1700),rnd(800,1500),.05,.25,i*.06)},
   back(){tone('sine',280,1300,.4,.3,0,7);tone('sine',500,1000,.09,.5,.42)}
 };
 
 /* ---------- his voice: recorded lines in one file, [start, length] in seconds ---------- */
-const VO={"thin1":[0.25,0.92],"thin2":[1.42,0.83],"thin3":[2.51,1.29],"thin4":[4.06,1.33],"norm1":[5.64,1.5],"norm2":[7.4,0.62],"norm3":[8.27,1.24],"norm4":[9.76,1.07],"big1":[11.08,1.28],"big2":[12.62,1.18],"big3":[14.06,0.85],"big4":[15.16,1.13],"big5":[16.55,1.38],"big6":[18.18,0.82],"big7":[19.25,1.52],"drunk1":[21.02,2.32],"drunk2":[23.6,1.59],"drunk3":[25.45,1.31],"drunk4":[27.01,1.73],"chinese":[28.99,0.91],"chips1":[30.16,0.76],"chips2":[31.18,1.51],"pie":[32.95,1.67],"mash":[34.88,1.37],"beer":[36.51,1.4],"chicken":[38.16,0.68],"pizza":[39.09,1.08],"zap1":[40.42,1.17],"zap2":[41.85,1.09],"zap3":[43.19,1.09],"zap4":[44.53,1.6],"zap5":[46.38,1.09],"zap6":[47.72,0.58],"bones1":[48.55,0.94],"bones2":[49.75,1.02],"bones3":[51.02,1.57],"poke1":[52.85,0.43],"poke2":[53.54,0.51],"poke3":[54.31,0.6],"poke4":[55.17,1.33],"poke5":[56.76,0.81],"cross1":[57.83,1.42],"cross2":[59.5,1.27],"cross3":[61.02,1.27],"fart1":[62.55,0.7],"fart2":[63.5,1.0],"fart3":[64.75,0.84],"fart4":[65.84,0.91],"fuse1":[67.0,0.67],"fuse2":[67.93,1.09],"fuse3":[69.27,0.87],"fly":[70.39,0.84],"float":[71.48,1.47],"sink":[73.2,0.84],"back1":[74.29,1.03],"back2":[75.58,1.39]};
+const VO={"thin1":[0.25,0.92],"thin2":[1.42,0.83],"thin3":[2.51,1.29],"thin4":[4.06,1.33],"norm1":[5.64,1.5],"norm2":[7.4,0.62],"norm3":[8.27,1.24],"norm4":[9.76,1.07],"big1":[11.08,1.28],"big2":[12.62,1.18],"big3":[14.06,0.85],"big4":[15.16,1.13],"big5":[16.55,1.38],"big6":[18.18,0.82],"big7":[19.25,1.52],"drunk1":[21.02,2.32],"drunk2":[23.6,1.59],"drunk3":[25.45,1.31],"drunk4":[27.01,1.73],"chinese":[28.99,0.91],"chips1":[30.16,0.76],"chips2":[31.18,1.51],"pie":[32.95,1.67],"mash":[34.88,1.37],"beer":[36.51,1.4],"chicken":[38.16,0.68],"pizza":[39.09,1.08],"zap1":[40.42,1.17],"zap2":[41.85,1.09],"zap3":[43.19,1.09],"zap4":[44.53,1.6],"zap5":[46.38,1.09],"zap6":[47.72,0.58],"bones1":[48.55,0.94],"bones2":[49.75,1.02],"bones3":[51.02,1.57],"poke1":[52.85,0.43],"poke2":[53.54,0.51],"poke3":[54.31,0.6],"poke4":[55.17,1.33],"poke5":[56.76,0.81],"cross1":[57.83,1.42],"cross2":[59.5,1.27],"cross3":[61.02,1.27],"fart1":[62.55,0.7],"fart2":[63.5,1.0],"fart3":[64.75,0.84],"fart4":[65.84,0.91],"fuse1":[67.0,0.67],"fuse2":[67.93,1.09],"fuse3":[69.27,0.87],"fly":[70.39,0.84],"float":[71.48,1.47],"sink":[73.2,0.84],"back1":[74.29,1.03],"back2":[75.58,1.39],"match1":[78.94,1.05],"match2":[80.25,1.04],"goal1":[81.54,1.04],"goal2":[82.84,1.2],"con1":[84.3,1.08],"con2":[85.63,1.24],"con3":[87.12,1.41],"lost1":[88.78,1.19],"lost2":[90.22,1.1],"lost3":[91.57,1.16],"won":[92.98,1.49],"night1":[94.72,1.4],"night2":[96.38,0.62],"night3":[97.26,1.17],"big8":[77.22,1.47],"fuse4":[77.22,1.47],"zap7":[77.22,1.47],"thin5":[77.22,1.47]};
 let raw=null,vbuf=null,talking=null,talkEnd=0;const spoken=new Map();let spokenN=0;
 function decode(){if(!raw||!ac||vbuf)return;const b=raw;raw=null;ac.decodeAudioData(b,x=>{vbuf=x},()=>{})}
 fetch('voice.mp3').then(r=>r.ok?r.arrayBuffer():null).then(b=>{raw=b;decode()}).catch(()=>{});
@@ -228,13 +245,13 @@ const boots=(x)=>`<g stroke="${INK}" stroke-width="5" stroke-linejoin="round" fi
 const RAINBOW=['#e5202b','#ff8c1a','#ffe02e','#1f9e48','#2456c9','#7a2a90'];
 const armband=(at,a,b,w)=>{const pt=t=>at(t).map(P).join(' '),st=(b-a)/6,g=(x,y,c,k)=>`<path d="M${pt(x)}L${pt((x+y)/2)}L${pt(y)}" stroke="${c}" stroke-width="${P(k)}"/>`;
   return `<g fill="none">${g(a-st*.45,b+st*.45,INK,w+9)}${RAINBOW.map((c,i)=>g(a+i*st,a+(i+1)*st+(i<5?st*.15:0),c,w)).join('')}</g>`};
-let look=0,wob=0,cross=0,strand=null;
+let look=0,up=0,sad=0,game=null,night=false,wob=0,cross=0,strand=null;
 function man(v,mouth,T){
   const f=clamp(v,0,1.15),s=clamp(-v,0,1),br=calm?0:Math.sin(T*2.4)*2;
   const skin=mix([247,190,150],f>.6?[238,92,74]:[214,206,176],f>.6?(f-.6)*1.9>1?1:(f-.6)*1.9:s*.8),shade=f>.6?'#c94a3a':'#dd9468';
   const jig=calm?0:Math.sin(T*32)*wob*(7+13*f),sh=60+50*f-18*s,ch=58+112*f-24*s+br-jig*.6,bw=57+168*f-32*s+br+jig,hip=50+112*f-22*s,lt=34+48*f-23*s,lx=29+50*f-8*s,at=27+40*f-17*s,hy=-10-10*s-8*f;
   const body=blob([[0,246-4*f],[sh*.7,252],[sh,276],[ch,335],[bw,400+16*f],[hip,452+32*f],[0,472+44*f]]);
-  const hx=92+185*f-14*s,hh=412-84*f,wave=calm?0:Math.sin(T*3)*(3+10*f);
+  const hx=92+185*f-14*s+up*(40-60*f),hh=(412-84*f)*(1-up)+(150+20*f)*up,wave=calm?0:Math.sin(T*3)*(3+10*f);
   const arm=[-1,1].map(k=>`M${P(300+k*(sh-10))} 285Q${P(300+k*(hx*.9+12*f))} ${P(310+10*f)} ${P(300+k*hx)} ${P(hh+k*wave)}`).join('');
   const mid=(a,b)=>a+(b-a)*.5,sleeve=[-1,1].map(k=>{const x0=sh-10,x1=hx*.9+12*f,y1=310+10*f,y2=hh+k*wave,ax=mid(x0,x1),ay=mid(285,y1);return`M${P(300+k*x0)} 285Q${P(300+k*ax)} ${P(ay)} ${P(300+k*mid(ax,mid(x1,hx)))} ${P(mid(ay,mid(y1,y2)))}`}).join('');
   const onArm=t=>{const u=1-t,x0=sh-10,x1=hx*.9+12*f,y1=310+10*f,y2=hh+wave;return[300+u*u*x0+2*u*t*x1+t*t*hx,u*u*285+2*u*t*y1+t*t*y2]};
@@ -242,7 +259,7 @@ function man(v,mouth,T){
   const leg=[-1,1].map(k=>`M${P(300+k*lx)} 455L${P(300+k*lx)} 560`).join(''),thigh=[-1,1].map(k=>`M${P(300+k*lx*.7)} 455L${P(300+k*(lx+2))} 505`).join('');
   const hem=476-66*f,cut=`M0 200H600V${P(hem-26*f)}Q300 ${P(hem+40*f)} 0 ${P(hem-26*f)}z`;
   const head=blob([[0,122],[47,142],[66+10*f-5*s,190],[52+47*f-13*s,234+14*f],[0,258+23*f]]);
-  const er=67+12*f-5*s,dr=tip>.25,mad=cross>0&&!dr,worry=f>.62&&!dr&&!mad?1:0,sway=calm?0:Math.sin(T*3)*3,my=233+4*f;
+  const er=67+12*f-5*s,dr=tip>.25,mad=cross>0&&!dr,worry=(f>.62&&!up||sad>0)&&!dr&&!mad?1:0,sway=calm?0:Math.sin(T*3)*3,my=233+4*f;
   return `${limb(arm,at,skin)}${limb(sleeve,at+11,'#fff')}${armband(onArm,.3-.04*f,.52-.1*f,at+13)}${limb(leg,lt,skin)}${limb(sock,lt+2,'#fff')}${boots(lx)}${limb(thigh,Math.max(lt+14,34),NAVY)}
   <path d="${body}" fill="${skin}" stroke="${INK}" stroke-width="6"/>
   <clipPath id="cb"><path d="${body}"/></clipPath><clipPath id="ch"><path d="${cut}"/></clipPath>
@@ -254,6 +271,7 @@ function man(v,mouth,T){
   </g>
   <path d="${body}" fill="none" stroke="${INK}" stroke-width="6"/>
   ${limb('M300 236L300 262',30+40*f-14*s,skin)}<path d="M${P(300-28-36*f+8*s)} 256Q300 ${P(300+10*f)} ${P(328+36*f-8*s)} 256" fill="${skin}" stroke="${NAVY}" stroke-width="11"/>
+  ${game?(d=>`<g fill="none" stroke-linejoin="round"><path d="${d}" stroke="${INK}" stroke-width="35"/><path d="${d}" stroke="${NAVY}" stroke-width="26"/><path d="${d}" stroke="#fff" stroke-width="26" stroke-dasharray="13 15"/></g>`)(`M${P(258-34*f+6*s)} 250Q300 ${P(286+18*f)} ${P(342+34*f-6*s)} 250M${P(322+20*f)} 272L${P(334+26*f)} ${P(352+12*f)}`):''}
   <g transform="translate(0 ${P(hy)}) rotate(${calm?0:P(Math.sin(T*1.7)*1.6)} 300 250)">
     <g fill="${skin}" stroke="${INK}" stroke-width="5"><ellipse cx="${P(300-er)}" cy="192" rx="11" ry="15"/><ellipse cx="${P(300+er)}" cy="192" rx="11" ry="15"/></g>
     <path d="${head}" fill="${skin}" stroke="${INK}" stroke-width="6"/>
@@ -282,7 +300,7 @@ function bones(T){
 
 /* ---------- game ---------- */
 let tipsy=0,tip=0,hicT=0,sel=0,goal=0,v=0,vel=0,mode='on',mt=0,chew=0,T=0,last=0,eaten=0,bits=[],shake=0,popped=false;
-let timers=[],end='boom',deck=['boom'],nextFart=3,jolt=0,droop=0,blow=0,peep=0,crack=0,tx=-900,tooted=false,pokes=[],quiet=0,tried={},robbed=false,puffT=0;
+let timers=[],end='boom',deck=['boom'],nextFart=3,jolt=0,droop=0,blow=0,peep=0,crack=0,tx=-900,tooted=false,pokes=[],quiet=0,tried={},robbed=false,puffT=0,leap=0;
 const later=(sec,fn)=>timers.push({sec,fn}),busy=()=>mode!=='on'&&mode!=='bones',endings=['fly','float','sink'];
 const say=t=>{$('say').textContent=t};
 // captions: [smallest size, biggest size, line]. Each size band holds more lines than it takes taps to cross.
@@ -298,6 +316,7 @@ const zapped=[
 [-.99,-.3,"Seen more meat on a Wickford chip."],[-.99,-.3,"Thinner than the Spurs trophy cabinet."],[-.99,-.3,"Hold on to him, there's a train coming."],[-.99,-.3,"He's hiding behind a lamp post. All of him."],[-.99,-.3,"Somebody get this man a bloody burger."],[-.99,-.3,"He just fell through a drain cover."],[-.99,-.3,"Turn sideways, mate. Oh. He did."],
 [-2,-.99,"Skin and bones, minus the skin."],[-2,-.99,"Well, shit. He's a xylophone."],[-2,-.99,"Still waiting for Spurs to win the league."],[-2,-.99,"Every dog in Wickford is on its way."],[-2,-.99,"Nothing left to zap, you monster."]];
 const drunk=["He's had a Bowyer. God help us.","He loves you. He loves everyone.","He's ordering a kebab from a lamp post.","Now singing. Nobody asked.","He's just texted his ex.","The High Street is spinning. Just for him.","He says he's fine to play on Saturday.","Two Wickford signs? He's sure there are two.","He's arguing with the scale.","It's green. He didn't ask why.","He's called everyone in The Swan a legend.","Walking home. Wrong way.","He's only had the one, officer.","Trying to get on a train that left at six."];
+const stay={fly:3.2,float:4.4,sink:1.9};
 const moments={
 badge:["There goes the badge.","Ping! Badge down.","The badge has left the club.","Mind your eye, that was the badge."],
 fuse:["Oh shit. Stand back.","Oh bollocks. He's going to blow.","Everybody get behind the van!","That was not a burp. Run."],
@@ -310,6 +329,13 @@ prod:["Mind his ribs.","Careful, bits come off.","That's not a handle.","You've 
 balloon:["Pffffft! And he's off.","Somebody let go of the end.","Last seen over Billericay.","No refunds on balloons."],
 float:["He's cleared for take-off.","Southend Airport have been informed.","Lovely view of the bypass.","Up, up and off his tits on Moretti."],
 sink:["The pavement has resigned.","Basildon Council will not be happy.","He's in the River Crouch now.","Another bloody pothole."],
+kick:["Match day. What could go wrong?","Kick-off. He's nervous already.","Spurs are on. Hide the breakables."],
+goal:["GOAL! Spurs score! He's airborne!","GOAL! Somebody hold his pint!","GOAL! He's booked the open-top bus!","GOAL! The scale just left the ground!"],
+against:["Oh no. They've let one in.","Here we go again.","Defending like a wet Greggs bag.","He's seen this film before.","That's another one. Of course it is.","The keeper waved at it."],
+lost:["Full time. They've thrown it away. Comfort food!","Full time. Spurs have Spursed it. Feed him!","Full time. He's eating his feelings."],
+won:["Full time. SPURS WIN! Check what's in that Bowyer!","Full time. They held on! He's having a cry."],
+night:["Chucking-out time at The Swan.","Night out in Wickford. He's had a few already.","Last orders was an hour ago.","The last train's gone. So has he."],
+day:["Morning. He remembers nothing.","Rise and shine, big lad.","The sun's up. He wishes it wasn't."],
 meat:["He has some meat on him again.","He's alive! And still hungry.","Back from the dead for a bite."],
 fresh:["Good as new. Go on, feed him.","Found most of him. Go again.","Right, who's hungry?","Fresh shirt, same appetite."]};
 let turn=0;const used=new Map();
@@ -323,13 +349,14 @@ function pick(i,focus){sel=i;[...$('foods').children].forEach((b,n)=>{b.setAttri
 function add(svg,o){const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.innerHTML=svg;$('fx').append(g);const b={g,x:300,y:400,vx:0,vy:0,r:0,vr:0,sc:1,t:0,life:2,grav:900,...o};bits.push(b);return b}
 const foodBit=(i,z)=>`<use href="#f${i}" x="${-z/2}" y="${-z/2}" width="${z}" height="${z}"/>`;
 const puff=c=>`<circle r="20" fill="${c}"/>`;
-function ui(){const off=busy();$('fat').disabled=off;$('thin').disabled=off||mode==='bones';$('again').hidden=mode!=='gone'||mt<1.3}
+function ui(){$('match').disabled=!!game||mode==='fuse'||!!stay[mode];const off=busy();$('fat').disabled=off;$('thin').disabled=off||mode==='bones';$('again').hidden=mode!=='gone'||mt<1.3}
+const launch=(i,side)=>add(foodBit(i,96),{fly:1,sx:300+side*270,life:.42,done(){bite(i)}});
 function feed(){
   if(busy())return;wake();quiet=0;const i=sel,side=Math.random()<.5?-1:1;look=side;
   // chips: the seagull always gets the first lot, then now and again
   if(i===1&&mode==='on'&&!bits.some(b=>b.gull)&&!robbed&&(!tried.gull||Math.random()<.35)){tried.gull=robbed=true;rob();return}
   if(i===1)robbed=false;
-  add(foodBit(i,96),{fly:1,sx:300+side*270,life:.42,done(){bite(i)}})}
+  launch(i,side)}
 function bite(i){
   if(busy())return;const f=foods[i];snd[f[3]]();chew=.5;eaten++;look=0;if(i===7){tipsy=Math.min(1.2,tipsy+.6);hicT=1.3}
   for(let n=0;n<6;n++)add(`<circle r="${rnd(3,6)}" fill="${['#e9a03b','#ffd34d','#d92c20'][n%3]}"/>`,{x:300,y:225,vx:rnd(-170,170),vy:rnd(-220,-40),life:.8});
@@ -373,6 +400,26 @@ function slim(){
   if(goal<-.99){goal=-1;mode='bones';v=-1;vel=0;timers=[];wob=0;later(1,fetchBone);later(2.1,()=>speak('bones',true));cloud();snd.rattle();setTimeout(()=>mode==='bones'&&snd.bones(),420);ui()}
   tease()}
 function cloud(){for(let n=0;n<14;n++)add(puff('#fff'),{x:300+rnd(-80,80),y:rnd(170,560),vx:rnd(-90,90),vy:rnd(-60,20),grav:0,life:.7,sc:rnd(1,2.4)})}
+// match day: ninety minutes in about fourteen seconds. Spurs go ahead, then usually throw it away
+function kickoff(){
+  if(game)return;if(mode!=='on')reset();wake();quiet=0;const win=Math.random()<.17;
+  game={t:0,us:0,them:0,plan:[[2.6,1],[5.4,1],[8,0],[10.2,0],[12.4,win?1:0]],len:13.6};snd.peep();fresh(moments.kick);later(.7,()=>speak('match',true));board();ui()}
+function board(){$('score').hidden=!game;if(game){$('s1').textContent=game.us;$('s2').textContent=game.them;$('min').textContent=game.t>=12.2?'90+'+Math.min(5,1+Math.floor((game.t-12.2)*3.5))+' min':Math.max(1,Math.round(game.t/12.2*90))+' min'}}
+function playOn(dt){
+  if(!game)return;if(busy()){game=null;board();return}
+  game.t+=dt;while(game.plan.length&&game.t>=game.plan[0][0]){const [,us]=game.plan.shift();
+    if(us){game.us++;leap=2;sad=0;snd.roar();fresh(moments.goal);later(.25,()=>speak('goal',true));
+      for(let n=0;n<(calm?8:30);n++)add(`<path d="M-7-4h14v8h-14z" fill="${n%2?NAVY:'#fff'}" stroke="${INK}" stroke-width="1.500"/>`,{x:rnd(20,580),y:rnd(-60,40),vx:rnd(-40,40),vy:rnd(40,120),vr:rnd(-400,400),grav:60,life:rnd(1.8,2.8)})}
+    else{game.them++;leap=0;sad=2.4;snd.groan();fresh(moments.against);later(.4,()=>speak('con',true))}}
+  board();
+  if(game.t>=game.len){const won=game.us>game.them;game=null;snd.peep(3);ui();
+    if(won){leap=3.5;fresh(moments.won);later(.9,()=>{snd.roar();speak('won',true)})}
+    else{sad=4;fresh(moments.lost);later(.9,()=>speak('lost',true));for(let n=0;n<3;n++)later(2.3+n*.75,()=>{if(mode==='on')launch([0,6,1][n],n%2?1:-1)})}
+    later(3.5,()=>{$('score').hidden=!game})
+    $('score').hidden=false}}
+function setNight(on,quietly){
+  night=on;$('dark').style.display=on?'':'none';$('nite').setAttribute('aria-pressed',on);if(on)tipsy=Math.max(tipsy,.6);
+  if(quietly)return;wake();if(mode==='on'||mode==='bones'){fresh(on?moments.night:moments.day);if(on){snd.owl();later(1.1,()=>speak('night',true))}else snd.back()}}
 function finish(){ // the first go is always the big bang; after that he finds other ways to leave
   if(!deck.length){deck=[...endings,'boom'].sort(()=>Math.random()-.5);if(deck[0]===end)deck.push(deck.shift())}
   end=deck.shift();if(deck.length===0&&end==='boom'&&!tried.boom){tried.boom=true;deck=endings.slice().sort(()=>Math.random()-.5)}
@@ -382,7 +429,6 @@ function finish(){ // the first go is always the big bang; after that he finds o
   if(end==='float'){snd.lift();later(1,()=>speak('float',true))}
   if(end==='sink'){snd.crumble();shake=.5;$('hole').style.display='';$('clipper').setAttribute('clip-path','url(#above)');later(.25,()=>speak('sink',true));
     for(let n=0;n<22;n++)add(n%3?puff('#d8cbb8'):`<path d="M-14-8l20-6 12 14-14 14-18-6z" fill="#a8937c" stroke="${INK}" stroke-width="4"/>`,{x:300+rnd(-200,200),y:690,vx:rnd(-200,200),vy:rnd(-520,-120),vr:rnd(-300,300),life:rnd(.9,1.6),sc:rnd(.7,1.6)})}}
-const stay={fly:3.2,float:4.4,sink:1.9};
 function left(){mode='gone';mt=0;snd.roar();if(end==='fly')add(shirt,{x:330,y:-40,vx:0,vy:60,drift:1,life:6});if(end==='float')add(`<path transform="scale(1.3)" d="M-17 15v-32h30v12q26 2 26 20z" fill="#ffc61a" stroke="${INK}" stroke-width="5"/>`,{x:340,y:-60,vy:200,vr:160,life:1.25,done(){tone('triangle',160,70,.15,.6)}});ui()}
 function boom(){
   end='boom';mode='gone';mt=0;tipsy=tip=0;shake=calm?0:1;snd.boom();snd.roar();fresh(moments.boom);ui();
@@ -392,7 +438,7 @@ function boom(){
   for(let n=0;n<16;n++)add(puff(n%2?'#fff':'#f6d9a8'),{y:380,vx:rnd(-260,260),vy:rnd(-230,160),grav:-60,life:1.5,sc:rnd(1.5,4)});
   add(shirt,{y:300,vx:-50,vy:-420,drift:1,life:6});
   add(`<path d="M-54-30q54 16 108 0l14 58q-34 12-60 2L0 12-8 30q-26 10-60-2z" fill="${NAVY}" stroke="${INK}" stroke-width="5"/>`,{y:450,vx:60,vy:-560,drift:1,life:6})}
-function reset(silent){goal=0;v=mode==='gone'?-.6:clamp(v,-1,1);timers=[];hush();strand=null;wob=cross=jolt=shake=0;pokes=[];nextFart=3;$('hole').style.display='none';$('clipper').removeAttribute('clip-path');$('arm').innerHTML='';vel=0;tipsy=tip=0;const was=mode;mode='on';popped=false;eaten=0;chew=0;look=0;bits.forEach(b=>b.g.remove());bits=[];if(!silent){wake();snd.back();if(was!=='on')cloud();if(was==='gone')later(.7,()=>speak('back',true))}fresh(moments.fresh);ui()}
+function reset(silent){goal=0;v=mode==='gone'?-.6:clamp(v,-1,1);timers=[];hush();game=null;board();sad=leap=0;strand=null;wob=cross=jolt=shake=0;pokes=[];nextFart=3;$('hole').style.display='none';$('clipper').removeAttribute('clip-path');$('arm').innerHTML='';vel=0;tipsy=tip=0;const was=mode;mode='on';popped=false;eaten=0;chew=0;look=0;bits.forEach(b=>b.g.remove());bits=[];if(!silent){wake();snd.back();if(was!=='on')cloud();if(was==='gone')later(.7,()=>speak('back',true))}fresh(moments.fresh);if(night)tipsy=.6;ui()}
 function frame(now){
   const dt=Math.min(.033,(now-last)/1000||0);last=now;T+=dt;mt+=dt;
   if(mode==='on'){vel+=((goal-v)*150-vel*(calm?25:9))*dt;v+=vel*dt}
@@ -402,6 +448,7 @@ function frame(now){
   for(const t of timers.slice())if((t.sec-=dt)<=0){timers.splice(timers.indexOf(t),1);t.fn()}
   wob=Math.max(0,wob-dt*1.5);cross=Math.max(0,cross-dt);jolt=Math.max(0,jolt-dt);if(strand&&(strand.t-=dt)<=0)strand=null;
   if(mode==='on'&&(quiet+=dt)>14){quiet=-1e9;speak(goal>.15?'big':goal<-.15?'thin':'norm')}
+  playOn(dt);sad=Math.max(0,sad-dt);leap=Math.max(0,leap-dt);up+=((leap>0&&mode==='on'?1:0)-up)*Math.min(1,dt*12);
   town(dt);
   tipsy=Math.max(0,tipsy-dt*.075);tip+=(Math.min(1,tipsy*1.6)-tip)*Math.min(1,dt*4);
   if(tipsy>.15&&mode==='on'&&(hicT-=dt)<0){hicT=rnd(1.8,3);snd.hic();vel+=.35;
@@ -415,6 +462,7 @@ function frame(now){
     if((puffT-=dt)<0){puffT=.05;add(puff('#fff'),{x:300+gx,y:380+gy,vx:rnd(-60,60),vy:rnd(-60,60),grav:0,life:.5,sc:.8})}}
   if(mode==='float'){v=1.06;gx=Math.sin(mt*1.6)*36;gy=-52*mt*mt;gr=Math.sin(mt*1.3)*7}
   if(mode==='sink'){ry=mt<.35?rnd(-5,5):1500*(mt-.35)**2;if(mt<.35)gx=0}
+  if(leap>0&&mode==='on'&&!calm)gy-=Math.abs(Math.sin(leap*7))*(50-15*Math.max(0,goal));
   if(jolt>0&&!calm){gy-=Math.abs(Math.sin(T*26))*7;ry+=rnd(-2.5,2.5)}
   $('rig').setAttribute('transform',`translate(${jolt>0&&!calm?P(rnd(-3,3)):0} ${P(mode==='gone'&&end==='sink'?2000:ry)})`);
   $('guy').setAttribute('transform',`translate(${P(gx)} ${P(gy)}) rotate(${gr.toFixed(2)} 300 ${stay[mode]?380:588}) translate(300 380) scale(${gs.toFixed(3)}) translate(-300 -380)`);
@@ -446,10 +494,10 @@ function town(dt){
 $('guy').addEventListener('pointerdown',poke);
 $('foods').onclick=e=>{const b=e.target.closest('button');if(b){wake();pick(+b.dataset.i);if(ac)tone('sine',500,800,.07,.2)}};
 $('foods').onkeydown=e=>{const d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(d){e.preventDefault();pick((sel+d+8)%8,true)}};
-$('fat').onclick=feed;$('thin').onclick=slim;$('reset').onclick=()=>reset();$('again').onclick=()=>reset();
+$('fat').onclick=feed;$('thin').onclick=slim;$('reset').onclick=()=>reset();$('match').onclick=kickoff;$('nite').onclick=()=>setNight(!night);$('again').onclick=()=>reset();
 const muteUi=()=>{$('mute').setAttribute('aria-pressed',muted)};
 $('mute').onclick=()=>{muted=!muted;wake();if(out)out.gain.value=muted?0:.8;try{localStorage.fatmeadMute=muted?'1':'0'}catch{}muteUi()};
-muteUi();pick(0);ui();
+muteUi();pick(0);ui();{const h=new Date().getHours();if(h>=20||h<6)setNight(true,true)} // starts as day or night by the player's own clock
 const hot=window.claude?.hot,start=d=>{if(d&&typeof d.goal==='number'){pick(clamp(d.sel|0,0,7));goal=v=clamp(d.goal,-1,.99);if(goal<=-.99)mode='bones';if(goal)goal<0?tease():heckle();ui()}requestAnimationFrame(frame)};
 hot?.snapshot?.(()=>({sel,goal:mode==='gone'||mode==='fuse'?0:goal}));
 hot?.ready?hot.ready(start):start(hot?.data??{});

@@ -7,4 +7,5 @@ for n in L:
   ix[n]=[round(t,2),round(len(x)/R,2)];pad=np.zeros(R//4+(-len(x)-R//4)%240,'f');out+=[x,pad];t+=(len(x)+len(pad))/R
 sf.write('all.wav',np.concatenate(out),R)
 subprocess.run('ffmpeg -y -loglevel error -i all.wav -ac 1 -b:a 48k -map_metadata -1 /home/user/corrigan-word-learner/fatmead/voice.mp3',shell=True,check=True)
+x=ix.pop('baines');ix.update({k:x for k in('big8','fuse4','zap7','thin5')})  # his favourite, used in several places
 open('ix.json','w').write(json.dumps(ix,separators=(',',':')));print(round(t),'s')

@@ -18,6 +18,7 @@ r('<style>\n','''<style>
 ''')
 r('</style>\n</head>','''/* app only */
 body{overscroll-behavior:none}
+#reset{bottom:72px}
 #install{position:absolute;left:8px;bottom:8px;width:56px;height:56px;padding:0;border-radius:50%;background:var(--mustard);font-size:14px}
 #newver{position:absolute;left:50%;bottom:76px;transform:translateX(-50%);width:max-content;min-height:48px;padding:0 20px;border-radius:24px;background:var(--mustard)}
 dialog{max-width:min(420px,90vw);padding:22px;border:4px solid var(--ink);border-radius:20px;background:var(--cream);color:var(--ink);font-weight:500;line-height:1.45}
