@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>The Fatmead</title>
-<meta name="claude:search" content="A silly cartoon tap game set on a seaside pier. Pick a fast food and feed a cartoon football fan until he swells up and explodes, or make him thinner until he is a dancing skeleton. Bright red and yellow burger van look, with cartoon sound effects. Similar to a feed-the-character or virtual pet toy.">
+<meta name="claude:search" content="A silly cartoon tap game set on Wickford High Street in Essex. Pick a fast food and feed a cartoon football fan until he swells up and explodes, or make him thinner until he is a dancing skeleton. Bright red and yellow burger van look, with cartoon sound effects. Similar to a feed-the-character or virtual pet toy.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#d92c20">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -38,6 +38,7 @@ footer>div{max-width:760px;margin:auto}
 #fat{background:var(--mustard)}#thin{background:#8fe3e0}
 #acts button:active:not(:disabled){transform:translateY(5px);box-shadow:0 1px 0 var(--ink)}
 button:disabled{opacity:.55;cursor:default}
+@media(prefers-reduced-motion:no-preference){#train{animation:go 16s linear infinite}@keyframes go{0%{transform:translateX(-900px)}45%,100%{transform:translateX(900px)}}}
 @media(max-width:600px){#foods{grid-template-columns:repeat(4,minmax(0,1fr))}#foods button{min-height:58px}#foods svg{width:34px;height:34px}}
 @media(max-height:560px){#foods{grid-template-columns:repeat(8,minmax(0,1fr))}#foods button{min-height:44px;font-size:0}#foods svg{width:32px;height:32px}#acts button{min-height:50px;font-size:13px}#acts b{font-size:18px}}
 </style>
@@ -48,18 +49,35 @@ button:disabled{opacity:.55;cursor:default}
 <main>
 <svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
   <defs>
-    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2fb4c8"/><stop offset="1" stop-color="#c9f0d8"/></linearGradient>
-    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a9fb8"/><stop offset="1" stop-color="#12718f"/></linearGradient>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4fb0d8"/><stop offset="1" stop-color="#e2f3ea"/></linearGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5f9c9a"/><stop offset="1" stop-color="#33706f"/></linearGradient>
   </defs>
-  <path fill="url(#sky)" d="M0 0h1200v520H0z"/>
-  <circle cx="905" cy="190" r="74" fill="#ffe27a"/>
-  <g fill="#fff" opacity=".85"><path d="M560 130q10-40 50-34 20-40 62-18 44-10 48 32 34 4 30 30H550q-14-4 10-10z"/><path d="M170 90q10-30 40-26 20-30 52-12 34-6 38 26 24 4 20 22H160q-10-6 10-10z"/></g>
-  <path fill="url(#sea)" d="M0 480h1200v180H0z"/>
-  <g stroke="#9fe3e4" stroke-width="5" stroke-linecap="round" opacity=".7"><path d="M470 520h60M640 548h90M830 515h50M960 560h110M1060 510h70M560 590h70"/></g>
-  <g fill="#1d5f78"><path d="M790 440h410v18H790z"/><path d="M820 458h12v60h-12zM900 458h12v60h-12zM980 458h12v60h-12zM1060 458h12v60h-12zM1140 458h12v60h-12z"/><path d="M1010 440v-60q60-60 120 0v60z"/></g>
-  <path fill="#e2a24f" d="M0 640h1200v160H0z"/>
-  <g stroke="#b97431" stroke-width="5"><path d="M0 642h1200M0 690h1200M0 745h1200M180 642v48M520 642v48M860 642v48M340 690v55M700 690v55M1040 690v55M120 745v55M480 745v55M900 745v55"/></g>
-  <ellipse cx="225" cy="700" rx="250" ry="18" fill="#a9652a"/>
+  <path fill="url(#sky)" d="M0 0h1200v660H0z"/>
+  <g fill="#fff" opacity=".9"><path d="M700 130q10-40 50-34 20-40 62-18 44-10 48 32 34 4 30 30H690q-14-4 10-10z"/><path d="M330 110q10-30 40-26 20-30 52-12 34-6 38 26 24 4 20 22H320q-10-6 10-10z"/></g>
+  <path fill="#7db37a" d="M400 380q20-60 70-44 30-50 80-20 50-40 90 4 50-34 90 10 50-20 80 50v60H400z"/>
+  <!-- railway over the River Crouch -->
+  <g id="train" stroke="#35151a" stroke-width="5" stroke-linejoin="round"><path fill="#f4f5f6" d="M330 342h500q34 4 44 50H330z"/><path fill="#d92c20" d="M330 380h541l3 12H330z"/><path fill="#26344a" d="M350 350h470q20 4 28 20H350z"/><path fill="#d92c20" d="M430 346h26v46h-26zM560 346h26v46h-26zM690 346h26v46h-26z"/></g>
+  <g stroke="#35151a" stroke-width="5" stroke-linejoin="round"><path fill="#9a5a45" d="M480 406h320v180h-50q0-96-110-96t-110 96h-50z"/><path fill="#9a5a45" d="M1140 406h70v240h-70z"/><path fill="#5d6c74" d="M480 392h730v20H480z"/></g>
+  <path fill="#b9b7ae" d="M500 586h280l60 74H440z"/><path fill="url(#sea)" d="M560 560h160l50 100H510z"/><path d="M580 600h46M650 622h60M560 642h40M634 582h40" stroke="#b9dedb" stroke-width="4" stroke-linecap="round"/>
+  <g stroke="#35151a" stroke-width="5" stroke-linejoin="round">
+    <path fill="#c98a63" d="M190 300h150v340H190z"/><path fill="#8a4534" d="M186 300l14-46h130l14 46z"/><path fill="#bfe6ee" d="M215.0 348h34v56h-34z"/><path d="M232.0 348v56M215.0 376h34"/><path fill="#bfe6ee" d="M281.0 348h34v56h-34z"/><path d="M298.0 348v56M281.0 376h34"/>
+    <path fill="#7a3f78" d="M190 440h150v42H190z"/><path fill="#d6f0ee" d="M202 496h84v104H202z"/><path fill="#7a3f78" d="M296 496h32v144h-32z"/>
+    <text x="265.0" y="469" stroke="none" fill="#fff" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="600" font-size="23">Bakery</text><path fill="#b5634a" d="M340 300h160v340H340z"/><path fill="#8a4534" d="M336 300l14-46h140l14 46z"/><path fill="#bfe6ee" d="M367.8 348h34v56h-34z"/><path d="M384.8 348v56M367.8 376h34"/><path fill="#bfe6ee" d="M438.2 348h34v56h-34z"/><path d="M455.2 348v56M438.2 376h34"/>
+    <path fill="#1f6f95" d="M340 440h160v42H340z"/><path fill="#d6f0ee" d="M352 496h94v104H352z"/><path fill="#1f6f95" d="M456 496h32v144h-32z"/>
+    <text x="420.0" y="469" stroke="none" fill="#fff" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="600" font-size="23">Fish &amp; chips</text>
+    <!-- old coaching inn -->
+    <path d="M930 262V195" stroke-width="7"/><path fill="#d92c20" d="M933 197q40 14 90 0v62q-50 14-90 0z"/>
+    <path fill="#fff6dc" d="M780 340h380v300H780z"/><path fill="#a5503a" d="M764 342l46-84h320l46 84z"/><path fill="#a5503a" d="M842 262v-44h34v44zM1070 262v-44h34v44z"/><path fill="#bfe6ee" d="M800 372h40v58h-40zM820 372v58M800 401h40"/><path fill="#bfe6ee" d="M876 372h40v58h-40zM896 372v58M876 401h40"/><path fill="#bfe6ee" d="M996 372h40v58h-40zM1016 372v58M996 401h40"/><path fill="#bfe6ee" d="M1072 372h40v58h-40zM1092 372v58M1072 401h40"/>
+    <path fill="#2f5d43" d="M780 446h380v36H780z"/><path fill="#4b2b2b" d="M926 640V540q34-40 68 0v100z"/><path fill="#bfe6ee" d="M800 504h100v74H800zM850 504v74M1020 504h116v74h-116zM1078 504v74"/>
+  </g>
+  <g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"><path d="M952 219q26 10 50 0M952 233q26 10 50 0M952 247q26 10 50 0"/></g>
+  <text x="858" y="473" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="600" font-size="27" fill="#ffe9a8">The Swan</text>
+  <path fill="#cbb9a4" d="M0 640h1200v160H0z"/>
+  <g stroke="#a8937c" stroke-width="4"><path d="M0 642h1200M0 690h1200M0 745h1200M180 642v48M350 642v48M520 642v48M690 642v48M860 642v48M1030 642v48M95 690v55M265 690v55M435 690v55M780 690v55M950 690v55M1120 690v55M180 745v55M350 745v55M860 745v55M1030 745v55"/></g>
+  <g fill="none" stroke="#24476b" stroke-width="6" stroke-linecap="round"><path d="M500 600h280M500 626h280M500 592v52M535 600v26M570 592v52M605 600v26M640 592v52M675 600v26M710 592v52M745 600v26M780 592v52"/></g>
+  <g transform="translate(-20 0)"><g stroke="#35151a" stroke-width="5"><path fill="#24476b" d="M800 560h12v130h-12zM916 560h12v130h-12z"/><rect x="784" y="520" width="160" height="50" rx="8" fill="#fff"/></g><text x="864" y="555" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="600" font-size="31" fill="#24476b">Wickford</text></g>
+  <g transform="translate(-150 0)">
+  <ellipse cx="225" cy="700" rx="250" ry="18" fill="#9c8771"/>
   <g stroke="#35151a" stroke-width="6" stroke-linejoin="round">
     <path fill="#fff6dc" d="M20 300q0-30 30-30h350q40 0 50 50l16 120v230H20z"/>
     <path fill="#d92c20" d="M20 540h446v130H20z"/>
@@ -71,9 +89,10 @@ button:disabled{opacity:.55;cursor:default}
   <g fill="#d92c20"><path d="M90 303h40l-4 53q-21 26-43 0zM170 303h40v53q-21 26-43 0zM250 303h40l14 53q-21 26-43 0zM330 303h37l20 53q-20 26-40 0z"/></g>
   <g fill="#35151a"><circle cx="110" cy="676" r="40"/><circle cx="376" cy="676" r="40"/></g><g fill="#fff6dc"><circle cx="110" cy="676" r="17"/><circle cx="376" cy="676" r="17"/></g>
   <text x="243" y="620" text-anchor="middle" font-family="Chango,Arial Black,sans-serif" font-size="44" fill="#ffc61a">Big bites</text>
+  </g>
 </svg>
-<svg id="stage" viewBox="0 -15 600 735" preserveAspectRatio="xMidYMax meet" role="img" aria-label="A cartoon man with a round head, receding brown hair, glasses and a white and navy football shirt, standing on a big weighing scale" style="overflow:visible">
-  <ellipse cx="300" cy="706" rx="240" ry="14" fill="#a9652a"/>
+<svg id="stage" viewBox="0 -15 600 735" preserveAspectRatio="xMidYMax meet" role="img" aria-label="A cartoon man with a round head, receding brown hair and a white and navy football shirt, standing on a big weighing scale" style="overflow:visible">
+  <ellipse cx="300" cy="706" rx="240" ry="14" fill="#9c8771"/>
   <g stroke="#35151a" stroke-width="6" stroke-linejoin="round"><path fill="#a81a16" d="M120 704l24-92h312l24 92z"/><rect x="104" y="590" width="392" height="24" rx="12" fill="#ffc61a"/><path fill="#fff6dc" d="M226 704a74 74 0 0 1 148 0z"/></g>
   <g fill="none" stroke-width="12"><path stroke="#4fb9c9" d="M242 702a58 58 0 0 1 29-50"/><path stroke="#ffc61a" d="M271 652a58 58 0 0 1 58 0"/><path stroke="#d92c20" d="M329 652a58 58 0 0 1 29 50"/></g>
   <path id="needle" d="M300 704v-60" stroke="#35151a" stroke-width="7" stroke-linecap="round"/>
@@ -99,7 +118,7 @@ const foods=[
 ['Pizza','a pizza slice',.1,'squish','<path fill="#ffd34d" d="M9 18q23-9 46 0L32 60z"/><path fill="#c9772e" d="M6 18q26-18 52 0l-4 7q-22-10-44 0z"/><circle cx="25" cy="31" r="5" fill="#d92c20"/><circle cx="39" cy="32" r="5" fill="#d92c20"/><circle cx="32" cy="45" r="4" fill="#d92c20"/>'],
 ['Hot dog','a hot dog',.09,'squish','<path fill="#e9a03b" d="M6 30q0-11 12-11h28q12 0 12 11v6q0 12-12 12H18Q6 48 6 36z"/><rect x="2" y="25" width="60" height="13" rx="6.5" fill="#c4402a"/><path fill="none" stroke="#ffd34d" stroke-width="4" d="M9 32q5-7 10 0t10 0 10 0 10 0 6-2"/>'],
 ['Chicken','a fried chicken leg',.12,'crunch','<path fill="#fff6dc" d="M36 38l12 11q7-3 9 3t-6 6q-5 4-7-4L32 42z"/><path fill="#c9772e" d="M8 24Q8 6 27 7q19 2 18 20-2 18-14 18Q8 44 8 24z"/><path fill="none" stroke="#8d4a1c" stroke-width="3" d="M18 20q5-5 9-2M24 32q6 0 9-5"/>'],
-['Taco','a taco',.09,'crunch','<path fill="#6fbf3a" d="M8 34q1-10 9-12 2-9 12-9 9-5 15 3 10 1 12 18z"/><circle cx="23" cy="20" r="5" fill="#d92c20"/><circle cx="42" cy="21" r="5" fill="#d92c20"/><path fill="#ffc64a" d="M4 50q0-30 28-30t28 30q0 4-5 4H9q-5 0-5-4z"/>'],
+['Beer','a pint of beer',.09,'gulp','<path fill="none" stroke-width="9" d="M45 27h7q5 0 5 6v9q0 6-6 6h-6"/><path fill="none" stroke="#e8f4f4" stroke-width="4" d="M45 27h7q5 0 5 6v9q0 6-6 6h-6"/><path fill="#f2a71b" d="M12 18h33l-3 42H15z"/><path fill="none" stroke="#ffd877" stroke-width="4" d="M21 31l1 20M32 31v20"/><path fill="#fff" d="M9 20Q5 12 13 10q3-8 12-5 8-5 13 2 11 0 10 9-1 7-7 6-4 6-9 1-5 5-10 0-8 4-13-3z"/>'],
 ['Doughnut','a doughnut',.08,'squish','<circle cx="32" cy="32" r="26" fill="#d99645"/><path fill="#ff86ad" d="M32 9q22 1 23 23-3 9-9 6-5 10-13 7-9 6-13-3-10 1-11-10Q10 10 32 9z"/><circle cx="32" cy="31" r="8" fill="#fff6dc"/><path stroke="#fff" stroke-width="3" d="M18 22l4 3M41 17l3 4M46 31l4-2"/>'],
 ['Shake','a milkshake',.1,'slurp','<path fill="none" stroke="#d92c20" stroke-width="5" d="M34 22l5-17h9"/><path fill="#fff" d="M14 24q2-13 18-13t18 13z"/><path fill="#ff9fbd" d="M12 24h40l-6 36H18z"/><path fill="#fff6dc" d="M15 36h34l-2 12H17z"/>']];
 $('syms').innerHTML=foods.map((f,i)=>`<symbol id="f${i}" viewBox="-2 -2 68 68"><g stroke="${INK}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">${f[4]}</g></symbol>`).join('');
@@ -126,6 +145,7 @@ const snd={
   squish(){for(let i=0;i<3;i++){hiss('bandpass',500,1100,.09,.8,i*.15,3);tone('sine',180,110,.08,.35,i*.15)}},
   crunch(){for(let i=0;i<3;i++)for(let j=0;j<3;j++)hiss('highpass',1500,2600,.035,.45,i*.15+j*.025)},
   slurp(){hiss('bandpass',500,2600,.42,.9,0,7);for(let i=0;i<6;i++)tone('sine',300+i*60,600+i*70,.05,.12,.05+i*.06)},
+  gulp(){for(let i=0;i<4;i++){tone('sine',170+i*15,430+i*25,.1,.55,i*.13);hiss('bandpass',400,900,.06,.3,i*.13,5)}},
   grow(v){tone('triangle',170,330-clamp(v,0,1)*80,.3,.35,0,14);tone('sawtooth',105-clamp(v,0,1)*50,90-clamp(v,0,1)*45,.32,.4,.18,0,420)}, // stretch, then a tuba
   burp(){const a=rnd(85,115);tone('sawtooth',a,a*.62,.7,.9,0,23,520);hiss('lowpass',500,200,.6,.25)},
   ping(){tone('sine',2100,2900,.25,.3);tone('triangle',900,1900,.12,.2)},
@@ -133,6 +153,16 @@ const snd={
   creak(){tone('sawtooth',240,900,1.35,.16,0,19,1800);tone('sine',300,1500,1.35,.22,0,11);for(let i=0;i<9;i++)tone('triangle',120+i*25,100+i*25,.06,.3,i*.14)},
   boom(){hiss('lowpass',3800,60,1.5,1.6);tone('sine',150,26,1.1,1.3);hiss('highpass',900,3000,.18,.9);
     for(let i=0;i<9;i++){const t=rnd(.5,1.9);hiss('bandpass',900,300,.1,.6,t,3);tone('sine',260,90,.1,.3,t)}tone('sine',1500,300,1.3,.16,.7,6)},
+  roar(){ // a stadium: swelling noise, a choir of rough voices, whistles and claps
+    if(!ac)return;const t=ac.currentTime+.35,len=4.6,g=ac.createGain();g.connect(out);
+    g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(1,t+.55);g.gain.setValueAtTime(1,t+2.2);g.gain.exponentialRampToValueAtTime(.0001,t+len);
+    const band=(f,q,v)=>{const b=ac.createBiquadFilter(),h=ac.createGain();b.type='bandpass';b.frequency.value=f;b.Q.value=q;h.gain.value=v;b.connect(h).connect(g);return b};
+    const n=ac.createBufferSource();n.buffer=noiseBuf;n.loop=true;[[520,.8,.9],[1150,1,.7],[2600,.9,.22]].forEach(a=>n.connect(band(...a)));n.start(t);n.stop(t+len);
+    const a1=band(720,2.5,.16),a2=band(1180,4,.12);
+    for(let i=0;i<22;i++){const o=ac.createOscillator(),l=ac.createOscillator(),lg=ac.createGain(),f=rnd(130,360),d=rnd(0,.5);o.type='sawtooth';o.frequency.setValueAtTime(f*.8,t+d);o.frequency.linearRampToValueAtTime(f*1.15,t+d+.5);o.frequency.linearRampToValueAtTime(f*.85,t+len);
+      l.frequency.value=rnd(4,8);lg.gain.value=f*.035;l.connect(lg).connect(o.frequency);o.connect(a1);o.connect(a2);for(const x of[o,l]){x.start(t+d);x.stop(t+len)}}
+    [1,1.9,2.7].forEach(d=>{tone('sine',1900,2900,.16,.1,d);tone('sine',2900,2100,.28,.1,d+.16)});
+    for(let i=0;i<46;i++)hiss('bandpass',rnd(1100,2100),1000,.035,rnd(.1,.3),rnd(.9,4.3),2)},
   bones(){[[0,523],[.16,622],[.32,784],[.48,740],[.72,622],[.88,523],[1.04,587],[1.2,392],[1.5,523]].forEach(([t,f])=>{tone('sine',f*2,f*2,.22,.4,t);tone('triangle',f*4,f*4,.07,.2,t);hiss('bandpass',2400,2200,.03,.5,t,6)})},
   rattle(){for(let i=0;i<7;i++)tone('triangle',rnd(900,1700),rnd(800,1500),.05,.25,i*.06)},
   back(){tone('sine',280,1300,.4,.3,0,7);tone('sine',500,1000,.09,.5,.42)}
@@ -150,7 +180,6 @@ const NAVY='#16244f';
 const hair=k=>`<path transform="translate(300 0) scale(${k.toFixed(3)} 1) translate(-300 0)" fill="#6b4226" stroke="${INK}" stroke-width="5" stroke-linejoin="round" d="M232 194C226 142 258 114 300 114S374 142 368 194L357 192Q357 170 350 158Q346 134 328 124Q318 126 314 138Q300 145 286 138Q282 126 272 124Q254 134 250 158Q243 170 243 192z"/>`;
 const badge=`<g fill="${NAVY}"><circle cy="13" r="7"/><path d="M-3 7l-5-9q-6-2-8-9 7 3 11 1 2-8 8-11l3-4 2 5 5 3-5 2q2 9-4 15l1 7z"/></g>`;
 const shirt=`<path d="M-26-58Q0-42 26-58L74-36 56 2 42-6V62H-42V-6L-56 2-74-36z" fill="#fff" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/><path d="M-26-56Q0-38 26-56M-42 54H42" fill="none" stroke="${NAVY}" stroke-width="7"/><g transform="translate(20 -16)">${badge}</g>`;
-const specs=`<g fill="none" stroke="${INK}" stroke-width="5"><circle cx="276" cy="184" r="20"/><circle cx="324" cy="184" r="20"/><path d="M296 182q4-4 8 0"/></g>`;
 const boots=(x)=>`<g stroke="${INK}" stroke-width="5" stroke-linejoin="round" fill="#ffc61a">${[-1,1].map(s=>`<path transform="translate(${P(300+s*x)} 0) scale(${s} 1)" d="M-17 590v-32h30v12q26 2 26 20z"/>`).join('')}</g>`;
 let look=0;
 function man(v,mouth,T){
@@ -183,8 +212,8 @@ function man(v,mouth,T){
     <g fill="#f0745c" opacity=".55"><circle cx="${P(262-26*f)}" cy="216" r="${P(10+14*f-5*s)}"/><circle cx="${P(338+26*f)}" cy="216" r="${P(10+14*f-5*s)}"/></g>
     ${f>.3?`<path d="M${P(300-40*f-14)} ${P(258+10*f)}Q300 ${P(276+14*f)} ${P(314+40*f)} ${P(258+10*f)}" fill="none" stroke="${shade}" stroke-width="5" stroke-linecap="round"/>`:''}
     ${s>.4?`<path d="M262 212q12 10 6 26M338 212q-12 10-6 26" fill="none" stroke="${INK}" stroke-width="4" opacity="${P(s)}"/>`:''}
-    ${hair((66+10*f-5*s)/66)}<g fill="#fff"><circle cx="276" cy="184" r="20"/><circle cx="324" cy="184" r="20"/></g>
-    <g fill="${INK}"><circle cx="${P(276+look*6)}" cy="${worry?182:187}" r="${worry?5:7}"/><circle cx="${P(324+look*6)}" cy="${worry?182:187}" r="${worry?5:7}"/></g>${specs}
+    ${hair((66+10*f-5*s)/66)}<g fill="#fff" stroke="${INK}" stroke-width="4"><ellipse cx="277" cy="185" rx="14" ry="16"/><ellipse cx="323" cy="185" rx="14" ry="16"/></g>
+    <g fill="${INK}"><circle cx="${P(277+look*5)}" cy="${worry?182:187}" r="${worry?5:7}"/><circle cx="${P(323+look*5)}" cy="${worry?182:187}" r="${worry?5:7}"/></g>
     <path d="${worry||s>.7?'M258 158L284 148M342 158L316 148':'M258 154q12-9 26-2M342 154q-12-9-26-2'}" fill="none" stroke="#6b4226" stroke-width="7" stroke-linecap="round"/>
     ${mouth>.08?`<ellipse cx="300" cy="${my}" rx="${P(13+8*mouth)}" ry="${P(3+15*mouth)}" fill="#6b1420" stroke="${INK}" stroke-width="4"/>`:`<path d="${worry||s>.7?`M286 ${my+5}q14-10 28 0`:`M284 ${my-3}q16 14 32 0`}" fill="none" stroke="${INK}" stroke-width="5" stroke-linecap="round"/>`}
     <path d="M293 205q-8 14 7 14 9 0 8-6" fill="none" stroke="${INK}" stroke-width="5" stroke-linecap="round"/>
@@ -199,7 +228,7 @@ function bones(T){
   ${limb('M250 284L350 284',9,W)}<path d="M262 424q38 18 76 0 8 32-20 36-18-14-36 0-28-4-20-36z" fill="${W}" stroke="${INK}" stroke-width="5"/>${arm(-1,a)}${arm(1,-a)}
   <g transform="translate(0 -16) rotate(${P(b*.6)} 300 250)"><path transform="translate(0 ${P(j)})" d="M270 226h60l-6 30q-24 10-48 0z" fill="${W}" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
   <path d="M300 116q58 0 56 62-2 26-22 32v22h-68v-22q-20-6-22-32-2-62 56-62z" fill="${W}" stroke="${INK}" stroke-width="6"/><path d="M276 220v12M288 220v12M300 220v12M312 220v12M324 220v12" stroke="${INK}" stroke-width="4"/>
-  <g fill="${INK}"><circle cx="276" cy="184" r="15"/><circle cx="324" cy="184" r="15"/></g><g fill="#ffc61a"><circle cx="278" cy="184" r="4"/><circle cx="326" cy="184" r="4"/></g><path d="M300 200l-8 13h16z" fill="${INK}"/>${hair(.86)}${specs}</g></g></g>`}
+  <g fill="${INK}"><circle cx="276" cy="184" r="15"/><circle cx="324" cy="184" r="15"/></g><g fill="#ffc61a"><circle cx="278" cy="184" r="4"/><circle cx="326" cy="184" r="4"/></g><path d="M300 200l-8 13h16z" fill="${INK}"/>${hair(.86)}</g></g></g>`}
 
 /* ---------- game ---------- */
 let sel=0,goal=0,v=0,vel=0,mode='on',mt=0,chew=0,T=0,last=0,eaten=0,bits=[],shake=0,popped=false;
@@ -221,7 +250,7 @@ function bite(i){
   goal=Math.min(1,goal+f[2]);snd.grow(goal);
   if(goal>.5&&!popped){popped=true;snd.ping();add(`<g transform="scale(1.5)">${badge}</g>`,{x:350,y:315,vx:300,vy:-520,vr:600})}
   if(goal>=.995){mode='fuse';mt=0;say('Uh oh.');snd.creak();ui();return}
-  if(eaten%4===0)setTimeout(()=>mode==='on'&&snd.burp(),520);
+  if(eaten%4===0||f[3]==='gulp')setTimeout(()=>mode==='on'&&snd.burp(),520);
   mood()}
 function slim(){
   if(mode!=='on')return;wake();goal=Math.max(-1,goal-.125);if(goal<.5)popped=false;snd.zap(Math.max(0,-goal));
@@ -230,13 +259,12 @@ function slim(){
   mood()}
 function cloud(){for(let n=0;n<14;n++)add(puff('#fff'),{x:300+rnd(-80,80),y:rnd(170,560),vx:rnd(-90,90),vy:rnd(-60,20),grav:0,life:.7,sc:rnd(1,2.4)})}
 function boom(){
-  mode='gone';mt=0;shake=calm?0:1;snd.boom();say('Kaboom! That was one too many.');ui();
+  mode='gone';mt=0;shake=calm?0:1;snd.boom();snd.roar();say('Kaboom! The crowd goes wild.');ui();
   let star='';for(let n=0;n<28;n++){const a=n/28*Math.PI*2,r=n%2?150:n%4?270:320;star+=(n?'L':'M')+P(Math.cos(a)*r)+' '+P(Math.sin(a)*r)}
   add(`<path d="${star}z" fill="#d92c20" stroke="${INK}" stroke-width="8"/><path d="${star}z" fill="#ffc61a" transform="scale(.72)"/><path d="${star}z" fill="#fff" transform="scale(.4)"/>`,{y:370,grav:0,life:.55,star:1});
   for(let n=0;n<(calm?10:34);n++)add(foodBit(n%8,rnd(50,100)),{x:300+rnd(-60,60),y:370+rnd(-60,60),vx:rnd(-520,520),vy:rnd(-900,-120),vr:rnd(-500,500),life:2.6});
   for(let n=0;n<16;n++)add(puff(n%2?'#fff':'#f6d9a8'),{y:380,vx:rnd(-260,260),vy:rnd(-230,160),grav:-60,life:1.5,sc:rnd(1.5,4)});
-  const at=s=>`<g transform="translate(-300 -200)">${s}</g>`;
-  add(shirt,{y:300,vx:-50,vy:-420,drift:1,life:6});add(at(specs),{y:180,vx:110,vy:-620,vr:160,life:3});
+  add(shirt,{y:300,vx:-50,vy:-420,drift:1,life:6});
   add(`<path d="M-54-30q54 16 108 0l14 58q-34 12-60 2L0 12-8 30q-26 10-60-2z" fill="${NAVY}" stroke="${INK}" stroke-width="5"/>`,{y:450,vx:60,vy:-560,drift:1,life:6})}
 function reset(quiet){goal=0;v=mode==='gone'?-.6:v;vel=0;const was=mode;mode='on';popped=false;eaten=0;chew=0;look=0;bits.forEach(b=>b.g.remove());bits=[];if(!quiet){wake();snd.back();if(was!=='on')cloud()}say('Good as new. Go on, feed him.');ui()}
 function frame(now){
