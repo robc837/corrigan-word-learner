@@ -30,11 +30,11 @@ r('</main>','''<button id="install" hidden>Install</button>
 </main>
 <dialog id="idlg" aria-labelledby="ih"><h2 id="ih">Put the Fatmead on your Home Screen</h2>It opens full screen like any other app, and works without a connection.<ol id="isteps"></ol><button id="iclose">Got it</button></dialog>''')
 r('</script>\n</body>','</script>\n<script src="install.js"></script>\n</body>')
-(O/'index.html').write_text(s);shutil.copy(A/'install.js',O)
+(O/'index.html').write_text(s);shutil.copy(R/'voice.mp3',O);shutil.copy(A/'install.js',O)
 (O/'manifest.webmanifest').write_text(json.dumps({"id":"./","name":"The Fatmead","short_name":"Fatmead","description":D,"lang":"en-GB","start_url":"./","scope":"./","display":"standalone","orientation":"portrait","background_color":"#d92c20","theme_color":"#d92c20","categories":["games","entertainment"],
  "icons":[{"src":f"img/icon-{n}.png","sizes":f"{n}x{n}","type":"image/png","purpose":p} for n,p in((192,"any"),(512,"any"),(512,"maskable"))]},indent=1))
 (O/'.nojekyll').write_text('')
-(O/'README.md').write_text(f"# The Fatmead\n\n{D}\n\nPlay or install it: {BASE}\n\nFonts: Chango and Fredoka (SIL Open Font License).\n")
-F=['index.html','install.js','manifest.webmanifest','fonts/chango.woff2','fonts/fredoka.woff2','img/icon-192.png','img/icon-512.png','img/apple-touch-icon.png']
+(O/'README.md').write_text(f"# The Fatmead\n\n{D}\n\nPlay or install it: {BASE}\n\nVoice made with Kokoro (Apache 2.0). Fonts: Chango and Fredoka (SIL Open Font License).\n")
+F=['index.html','voice.mp3','install.js','manifest.webmanifest','fonts/chango.woff2','fonts/fredoka.woff2','img/icon-192.png','img/icon-512.png','img/apple-touch-icon.png']
 v=hashlib.sha256(b''.join((O/f).read_bytes() for f in F)).hexdigest()[:10]
 (O/'sw.js').write_text((A/'sw.js').read_text().replace('__V__',v).replace('__FILES__',json.dumps(['./']+F[1:])));print('built',v)
