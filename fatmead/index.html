@@ -14,7 +14,7 @@
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;color-scheme:light;background:var(--navy);color:var(--white);font:600 16px/1.3 Fredoka,"Trebuchet MS",sans-serif;
-  display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr);overflow:hidden;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+  display:grid;grid-template:auto auto minmax(0,1fr) auto/minmax(0,1fr);overflow:hidden;touch-action:manipulation;-webkit-user-select:none;user-select:none}
 button{font:inherit;color:var(--ink);cursor:pointer;border:3px solid var(--ink);-webkit-tap-highlight-color:transparent}
 button:focus-visible{outline:4px solid #6fa0ff;outline-offset:2px}
 header{display:flex;align-items:center;gap:8px;padding:calc(8px + env(safe-area-inset-top,0px)) 16px 8px;border-bottom:4px solid #fff}
@@ -23,19 +23,21 @@ header button{flex:none;width:46px;height:46px;padding:0;border-radius:50%;backg
 header svg,#reset svg{display:block;width:26px;height:26px;margin:auto;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}#reset svg{position:static;stroke-width:2.4}
 #nite[aria-pressed=true]{background:var(--blue);color:#fff;border-color:#fff}
 #reset{position:absolute;left:10px;bottom:10px;width:48px;height:48px;padding:0;border-radius:50%;background:var(--white)}
-#score{position:absolute;left:10px;top:60px;display:grid;gap:2px;padding:6px 10px;border:3px solid var(--ink);border-radius:12px;background:#16244f;color:#fff;font-size:15px;line-height:1.2}
+#score{position:absolute;left:10px;top:10px;display:grid;gap:2px;padding:6px 10px;border:3px solid var(--ink);border-radius:12px;background:#16244f;color:#fff;font-size:15px;line-height:1.2}
 #score span{display:flex;justify-content:space-between;gap:12px}#score b{color:var(--sky)}#score small{font-size:13px}
-main{position:relative;overflow:hidden}
+main{grid-row:3;position:relative;overflow:hidden}
 main svg{position:absolute;inset:0;width:100%;height:100%}
-#say{position:absolute;top:10px;left:50%;transform:translateX(-50%);margin:0;padding:6px 18px;max-width:92%;width:max-content;text-align:center;
+#talk{display:flex;align-items:center;justify-content:center;height:64px;padding:0 12px;border-bottom:4px solid #fff;background:var(--blue)}
+#say{margin:0;padding:5px 18px;max-width:100%;width:max-content;text-align:center;
   background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:20px;font-size:18px;line-height:1.2;text-wrap:balance}
 @media(max-width:600px){#say{font-size:16px}}
+@media(min-width:601px){#talk{height:52px}}
 #again{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);min-height:56px;padding:0 24px;width:max-content;border-radius:28px;background:var(--white);font-size:20px;box-shadow:0 5px 0 var(--ink)}
 #mute{position:absolute;right:10px;bottom:10px;width:48px;height:48px;padding:0;border-radius:50%;background:var(--white)}
 #mute svg{position:static;display:block;width:26px;height:26px;margin:auto;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 #mute[aria-pressed=false] #cross,#mute[aria-pressed=true] #waves{display:none}
 [hidden]{display:none!important}
-footer{border-top:4px solid #fff;padding:10px 16px calc(14px + env(safe-area-inset-bottom,0px))}
+footer{grid-row:4;border-top:4px solid #fff;padding:10px 16px calc(14px + env(safe-area-inset-bottom,0px))}
 footer>div{max-width:760px;margin:auto}
 #foods{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
 #foods button{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:72px;padding:4px 2px;border-radius:12px;background:var(--blue);color:var(--white);font-size:14px;line-height:1.1}
@@ -51,11 +53,13 @@ button:disabled{opacity:.55;cursor:default}
 @media(max-width:600px){#foods{grid-template-columns:repeat(4,minmax(0,1fr))}#foods button{min-height:58px}#foods svg{width:34px;height:34px}}
 @media(max-width:380px){#foods button{font-size:13px}}
 @media(max-height:600px){#foods button{min-height:46px;padding:2px;font-size:13px}#foods svg{width:26px;height:26px}#acts{margin-top:8px}#acts button{min-height:52px;font-size:13px}#acts b{font-size:19px}footer{padding-top:8px}}
+@media(max-height:480px) and (orientation:landscape){h1{font-size:22px}#talk{position:absolute;top:env(safe-area-inset-top,0px);left:220px;right:124px;height:62px;padding:0;border:0;background:none}#say{font-size:15px;padding:3px 14px}#score{display:flex;gap:10px;padding:3px 8px;font-size:13px}#score span{gap:5px}}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="syms"></defs></svg>
 <header><h1>The Fatmead</h1><button id="match" aria-label="Match day"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.500" fill="#fff"/><path fill="currentColor" d="M12 7.500l4.300 3.100-1.600 5h-5.400l-1.600-5z"/><path d="M12 7.500V2.800M16.300 10.600l4.700-1.400M14.700 15.600l2.800 4M9.300 15.600l-2.800 4M7.700 10.600L3 9.200"/></svg></button><button id="nite" aria-label="Night time" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#ffc61a" d="M20 14.500A8.700 8.700 0 1 1 9.500 4a7 7 0 0 0 10.500 10.500z"/></svg></button></header>
+<div id="talk"><p id="say" role="status">Go on, feed him.</p></div>
 <main>
 <svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
   <defs>
@@ -122,7 +126,6 @@ button:disabled{opacity:.55;cursor:default}
   <g font-family="Fredoka,sans-serif" font-weight="600" font-size="25" fill="#fff" text-anchor="middle"><text x="183" y="672">Bones</text><text x="417" y="672">Boom</text></g>
   <g id="guy"></g></g></g><g id="arm"></g><g id="fx"></g>
 </svg>
-<p id="say" role="status">Go on, feed him.</p>
 <div id="score" hidden><span>Spurs <b id="s1">0</b></span><span>Them <b id="s2">0</b></span><small id="min">1 min</small></div>
 <button id="reset" aria-label="Reset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12a7.500 7.500 0 1 0 2.500-5.600M7.800 2.500v4.300h4.300"/></svg></button>
 <button id="mute" aria-label="Mute sound" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 9h4l6-5v16l-6-5H3z"/><path id="waves" d="M16 9q2.500 3 0 6M18.500 6.500q5 5.500 0 11"/><path id="cross" d="M16 9l6 6M22 9l-6 6"/></svg></button>
