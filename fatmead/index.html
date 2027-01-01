@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>The Fatmead</title>
-<meta name="claude:search" content="A silly cartoon tap game set on a seaside pier. Pick a fast food and feed a moustached cartoon man until he swells up and explodes, or make him thinner until he is a dancing skeleton. Bright red and yellow burger van look, with cartoon sound effects. Similar to a feed-the-character or virtual pet toy.">
+<meta name="claude:search" content="A silly cartoon tap game set on a seaside pier. Pick a fast food and feed a cartoon football fan until he swells up and explodes, or make him thinner until he is a dancing skeleton. Bright red and yellow burger van look, with cartoon sound effects. Similar to a feed-the-character or virtual pet toy.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#d92c20">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -72,7 +72,7 @@ button:disabled{opacity:.55;cursor:default}
   <g fill="#35151a"><circle cx="110" cy="676" r="40"/><circle cx="376" cy="676" r="40"/></g><g fill="#fff6dc"><circle cx="110" cy="676" r="17"/><circle cx="376" cy="676" r="17"/></g>
   <text x="243" y="620" text-anchor="middle" font-family="Chango,Arial Black,sans-serif" font-size="44" fill="#ffc61a">Big bites</text>
 </svg>
-<svg id="stage" viewBox="0 -15 600 735" preserveAspectRatio="xMidYMax meet" role="img" aria-label="A cartoon man with a ginger quiff and moustache, standing on a big weighing scale" style="overflow:visible">
+<svg id="stage" viewBox="0 -15 600 735" preserveAspectRatio="xMidYMax meet" role="img" aria-label="A cartoon man with a round head, receding brown hair, glasses and a white and navy football shirt, standing on a big weighing scale" style="overflow:visible">
   <ellipse cx="300" cy="706" rx="240" ry="14" fill="#a9652a"/>
   <g stroke="#35151a" stroke-width="6" stroke-linejoin="round"><path fill="#a81a16" d="M120 704l24-92h312l24 92z"/><rect x="104" y="590" width="392" height="24" rx="12" fill="#ffc61a"/><path fill="#fff6dc" d="M226 704a74 74 0 0 1 148 0z"/></g>
   <g fill="none" stroke-width="12"><path stroke="#4fb9c9" d="M242 702a58 58 0 0 1 29-50"/><path stroke="#ffc61a" d="M271 652a58 58 0 0 1 58 0"/><path stroke="#d92c20" d="M329 652a58 58 0 0 1 29 50"/></g>
@@ -146,10 +146,12 @@ function blob(r,cy=0){ // smooth closed shape mirrored from right-hand points
   return d+'z'}
 const mix=(a,b,t)=>`rgb(${a.map((x,i)=>Math.round(x+(b[i]-x)*t))})`;
 const limb=(ds,w,c)=>`<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="${ds}" stroke="${INK}" stroke-width="${P(w+9)}"/><path d="${ds}" stroke="${c}" stroke-width="${P(w)}"/></g>`;
-const quiff=`<path fill="#e8702a" stroke="${INK}" stroke-width="5" stroke-linejoin="round" d="M246 166q-10-38 20-50-8-12 2-20 30 6 52 0 40-4 36 26 10 14-2 42-8-22-24-28-34 12-62 2-16 6-22 28z"/>`;
-const tache=(y)=>`<path fill="#e8702a" stroke="${INK}" stroke-width="4" stroke-linejoin="round" d="M300 ${y}q-16-12-30 0-12 10-22 2 4 18 24 16 18 0 28-10 10 10 28 10 20 2 24-16-10 8-22-2-14-12-30 0z"/>`;
+const NAVY='#16244f';
+const hair=k=>`<path transform="translate(300 0) scale(${k.toFixed(3)} 1) translate(-300 0)" fill="#6b4226" stroke="${INK}" stroke-width="5" stroke-linejoin="round" d="M232 194C226 142 258 114 300 114S374 142 368 194L357 192Q357 170 350 158Q346 134 328 124Q318 126 314 138Q300 145 286 138Q282 126 272 124Q254 134 250 158Q243 170 243 192z"/>`;
+const badge=`<g fill="${NAVY}"><circle cy="13" r="7"/><path d="M-3 7l-5-9q-6-2-8-9 7 3 11 1 2-8 8-11l3-4 2 5 5 3-5 2q2 9-4 15l1 7z"/></g>`;
+const shirt=`<path d="M-26-58Q0-42 26-58L74-36 56 2 42-6V62H-42V-6L-56 2-74-36z" fill="#fff" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/><path d="M-26-56Q0-38 26-56M-42 54H42" fill="none" stroke="${NAVY}" stroke-width="7"/><g transform="translate(20 -16)">${badge}</g>`;
 const specs=`<g fill="none" stroke="${INK}" stroke-width="5"><circle cx="276" cy="184" r="20"/><circle cx="324" cy="184" r="20"/><path d="M296 182q4-4 8 0"/></g>`;
-const boots=(x)=>`<g stroke="${INK}" stroke-width="5" stroke-linejoin="round" fill="#1f8f95">${[-1,1].map(s=>`<path transform="translate(${P(300+s*x)} 0) scale(${s} 1)" d="M-17 590v-32h30v12q26 2 26 20z"/>`).join('')}</g>`;
+const boots=(x)=>`<g stroke="${INK}" stroke-width="5" stroke-linejoin="round" fill="#ffc61a">${[-1,1].map(s=>`<path transform="translate(${P(300+s*x)} 0) scale(${s} 1)" d="M-17 590v-32h30v12q26 2 26 20z"/>`).join('')}</g>`;
 let look=0;
 function man(v,mouth,T){
   const f=clamp(v,0,1.15),s=clamp(-v,0,1),br=calm?0:Math.sin(T*2.4)*2;
@@ -158,50 +160,51 @@ function man(v,mouth,T){
   const body=blob([[0,246-4*f],[sh*.7,252],[sh,276],[ch,335],[bw,400+16*f],[hip,452+32*f],[0,472+44*f]]);
   const hx=92+185*f-14*s,hh=412-84*f,wave=calm?0:Math.sin(T*3)*(3+10*f);
   const arm=[-1,1].map(k=>`M${P(300+k*(sh-10))} 285Q${P(300+k*(hx*.9+12*f))} ${P(310+10*f)} ${P(300+k*hx)} ${P(hh+k*wave)}`).join('');
+  const mid=(a,b)=>a+(b-a)*.5,sleeve=[-1,1].map(k=>{const x0=sh-10,x1=hx*.9+12*f,y1=310+10*f,y2=hh+k*wave,ax=mid(x0,x1),ay=mid(285,y1);return`M${P(300+k*x0)} 285Q${P(300+k*ax)} ${P(ay)} ${P(300+k*mid(ax,mid(x1,hx)))} ${P(mid(ay,mid(y1,y2)))}`}).join('');
+  const sock=[-1,1].map(k=>`M${P(300+k*lx)} 540L${P(300+k*lx)} 560`).join('');
   const leg=[-1,1].map(k=>`M${P(300+k*lx)} 455L${P(300+k*lx)} 560`).join(''),thigh=[-1,1].map(k=>`M${P(300+k*lx*.7)} 455L${P(300+k*(lx+2))} 505`).join('');
   const hem=476-66*f,cut=`M0 200H600V${P(hem-26*f)}Q300 ${P(hem+40*f)} 0 ${P(hem-26*f)}z`;
-  let stripes='';for(let y=268;y<520;y+=34)stripes+=`<path d="M0 ${y}Q300 ${P(y+70*f)} 600 ${y}"/>`;
-  const head=blob([[0,118],[42,128],[54+8*f-3*s,178],[50+50*f-17*s,222+8*f],[30+52*f-9*s,250+18*f],[0,260+22*f]]);
-  const er=54+12*f-3*s,worry=f>.62?1:0,my=238+4*f;
-  return `${limb(arm,at,skin)}${limb(leg,lt,skin)}${boots(lx)}${limb(thigh,Math.max(lt+14,34),'#7b3b8c')}
+  const head=blob([[0,122],[47,142],[66+10*f-5*s,190],[52+47*f-13*s,234+14*f],[0,258+23*f]]);
+  const er=67+12*f-5*s,worry=f>.62?1:0,my=233+4*f;
+  return `${limb(arm,at,skin)}${limb(sleeve,at+11,'#fff')}${limb(leg,lt,skin)}${limb(sock,lt+2,'#fff')}${boots(lx)}${limb(thigh,Math.max(lt+14,34),NAVY)}
   <path d="${body}" fill="${skin}" stroke="${INK}" stroke-width="6"/>
   <clipPath id="cb"><path d="${body}"/></clipPath><clipPath id="ch"><path d="${cut}"/></clipPath>
   <g clip-path="url(#cb)">
     ${f>.25?`<path d="M${P(300-bw*.8)} ${P(470+28*f)}Q300 ${P(520+40*f)} ${P(300+bw*.8)} ${P(470+28*f)}" fill="none" stroke="${shade}" stroke-width="10" opacity=".6"/><ellipse cx="300" cy="${P(446+34*f)}" rx="6" ry="${P(4+4*f)}" fill="${INK}"/>`:''}
-    <g clip-path="url(#ch)"><path d="M0 200h600v400H0z" fill="#fff"/><g fill="none" stroke="#1f8f95" stroke-width="15">${stripes}</g><path d="M${P(300+bw*.55)} 240Q${P(300+bw*.95)} 400 ${P(300+bw*.3)} 530L600 530V240z" fill="#35151a" opacity=".13"/></g>
+    <g clip-path="url(#ch)"><path d="M0 200h600v400H0z" fill="#fff"/>${popped?'':`<g transform="translate(${P(300+ch*.5)} ${P(312+6*f)}) scale(${P(1+.5*f)})">${badge}</g>`}<path d="M${P(300+bw*.55)} 240Q${P(300+bw*.95)} 400 ${P(300+bw*.3)} 530L600 530V240z" fill="#35151a" opacity=".13"/></g>
     ${s>.45?`<g fill="none" stroke="${INK}" stroke-width="4" opacity="${P((s-.45)*1.3)}">${[300,322,344,366].map(y=>`<path d="M290 ${y}q-18-8-30 6M310 ${y}q18-8 30 6"/>`).join('')}</g>`:''}
-    <path d="M0 ${P(hem-26*f)}Q300 ${P(hem+40*f)} 600 ${P(hem-26*f)}" fill="none" stroke="${INK}" stroke-width="5"/>
+    <path d="M0 ${P(hem-26*f)}Q300 ${P(hem+40*f)} 600 ${P(hem-26*f)}" fill="none" stroke="${NAVY}" stroke-width="13"/>
   </g>
   <path d="${body}" fill="none" stroke="${INK}" stroke-width="6"/>
-  ${limb('M300 236L300 262',30+40*f-14*s,skin)}<path d="M${P(300-28-36*f+8*s)} 256Q300 ${P(300+10*f)} ${P(328+36*f-8*s)} 256" fill="${skin}" stroke="${INK}" stroke-width="5"/>
+  ${limb('M300 236L300 262',30+40*f-14*s,skin)}<path d="M${P(300-28-36*f+8*s)} 256Q300 ${P(300+10*f)} ${P(328+36*f-8*s)} 256" fill="${skin}" stroke="${NAVY}" stroke-width="11"/>
   <g transform="translate(0 ${P(hy)}) rotate(${calm?0:P(Math.sin(T*1.7)*1.6)} 300 250)">
     <g fill="${skin}" stroke="${INK}" stroke-width="5"><ellipse cx="${P(300-er)}" cy="192" rx="11" ry="15"/><ellipse cx="${P(300+er)}" cy="192" rx="11" ry="15"/></g>
     <path d="${head}" fill="${skin}" stroke="${INK}" stroke-width="6"/>
     <g fill="#f0745c" opacity=".55"><circle cx="${P(262-26*f)}" cy="216" r="${P(10+14*f-5*s)}"/><circle cx="${P(338+26*f)}" cy="216" r="${P(10+14*f-5*s)}"/></g>
     ${f>.3?`<path d="M${P(300-40*f-14)} ${P(258+10*f)}Q300 ${P(276+14*f)} ${P(314+40*f)} ${P(258+10*f)}" fill="none" stroke="${shade}" stroke-width="5" stroke-linecap="round"/>`:''}
     ${s>.4?`<path d="M262 212q12 10 6 26M338 212q-12 10-6 26" fill="none" stroke="${INK}" stroke-width="4" opacity="${P(s)}"/>`:''}
-    ${quiff}<g fill="#fff"><circle cx="276" cy="184" r="20"/><circle cx="324" cy="184" r="20"/></g>
+    ${hair((66+10*f-5*s)/66)}<g fill="#fff"><circle cx="276" cy="184" r="20"/><circle cx="324" cy="184" r="20"/></g>
     <g fill="${INK}"><circle cx="${P(276+look*6)}" cy="${worry?182:187}" r="${worry?5:7}"/><circle cx="${P(324+look*6)}" cy="${worry?182:187}" r="${worry?5:7}"/></g>${specs}
-    <path d="${worry||s>.7?'M258 158L284 148M342 158L316 148':'M258 154q12-9 26-2M342 154q-12-9-26-2'}" fill="none" stroke="#b8501a" stroke-width="7" stroke-linecap="round"/>
+    <path d="${worry||s>.7?'M258 158L284 148M342 158L316 148':'M258 154q12-9 26-2M342 154q-12-9-26-2'}" fill="none" stroke="#6b4226" stroke-width="7" stroke-linecap="round"/>
     ${mouth>.08?`<ellipse cx="300" cy="${my}" rx="${P(13+8*mouth)}" ry="${P(3+15*mouth)}" fill="#6b1420" stroke="${INK}" stroke-width="4"/>`:`<path d="${worry||s>.7?`M286 ${my+5}q14-10 28 0`:`M284 ${my-3}q16 14 32 0`}" fill="none" stroke="${INK}" stroke-width="5" stroke-linecap="round"/>`}
-    ${tache(209)}
+    <path d="M293 205q-8 14 7 14 9 0 8-6" fill="none" stroke="${INK}" stroke-width="5" stroke-linecap="round"/>
     ${worry?`<g fill="#8fe3e0" stroke="${INK}" stroke-width="3">${[[232,150],[372,166]].map(([x,y],i)=>`<path transform="translate(0 ${P((T*40+i*22)%44)})" d="M${x} ${y}q-9 14 0 18 9-4 0-18z"/>`).join('')}</g>`:''}
   </g>`}
 function bones(T){
   const k=calm?0:T*7,a=Math.sin(k)*22,b=Math.cos(k)*14,y=calm?0:Math.abs(Math.sin(k))*-9,j=calm?3:3+Math.abs(Math.sin(k*1.5))*8,W='#fffdf2';
   const arm=(s,r)=>`<g transform="rotate(${P(r)} ${300+s*50} 284)">${limb(`M${300+s*50} 284L${300+s*88} 335L${300+s*104} ${s>0?280:392}`,10,W)}<circle cx="${300+s*88}" cy="335" r="9" fill="${W}" stroke="${INK}" stroke-width="4"/>${limb(`M${300+s*104} ${s>0?280:392}l${s*12} ${s>0?-16:14}M${300+s*104} ${s>0?280:392}l${s*-2} ${s>0?-20:18}`,6,W)}</g>`;
   return `<g>${[-1,1].map(s=>limb(`M${300+s*20} ${445+y}L${300+s*(30+Math.abs(b))} ${P(505+y/2)}L${300+s*29} 565`,12,W)+`<circle cx="${300+s*(30+Math.abs(b))}" cy="${P(505+y/2)}" r="10" fill="${W}" stroke="${INK}" stroke-width="4"/>`).join('')}
-  <path d="M246 538q54 16 108 0l8 34q-30 12-54 2l-8-8-8 8q-24 10-54-2z" fill="#7b3b8c" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>${boots(29)}
+  <path d="M246 538q54 16 108 0l8 34q-30 12-54 2l-8-8-8 8q-24 10-54-2z" fill="${NAVY}" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>${boots(29)}
   <g transform="translate(0 ${P(y)})">${limb('M300 250L300 440',12,W)}${[290,314,338,362].map((r,i)=>limb(`M300 ${r}q-${46-i*4}-8-${44-i*5} 20M300 ${r}q${46-i*4}-8 ${44-i*5} 20`,8,W)).join('')}
   ${limb('M250 284L350 284',9,W)}<path d="M262 424q38 18 76 0 8 32-20 36-18-14-36 0-28-4-20-36z" fill="${W}" stroke="${INK}" stroke-width="5"/>${arm(-1,a)}${arm(1,-a)}
   <g transform="translate(0 -16) rotate(${P(b*.6)} 300 250)"><path transform="translate(0 ${P(j)})" d="M270 226h60l-6 30q-24 10-48 0z" fill="${W}" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
   <path d="M300 116q58 0 56 62-2 26-22 32v22h-68v-22q-20-6-22-32-2-62 56-62z" fill="${W}" stroke="${INK}" stroke-width="6"/><path d="M276 220v12M288 220v12M300 220v12M312 220v12M324 220v12" stroke="${INK}" stroke-width="4"/>
-  <g fill="${INK}"><circle cx="276" cy="184" r="15"/><circle cx="324" cy="184" r="15"/></g><g fill="#ffc61a"><circle cx="278" cy="184" r="4"/><circle cx="326" cy="184" r="4"/></g>${quiff}${specs}${tache(203)}</g></g></g>`}
+  <g fill="${INK}"><circle cx="276" cy="184" r="15"/><circle cx="324" cy="184" r="15"/></g><g fill="#ffc61a"><circle cx="278" cy="184" r="4"/><circle cx="326" cy="184" r="4"/></g><path d="M300 200l-8 13h16z" fill="${INK}"/>${hair(.86)}${specs}</g></g></g>`}
 
 /* ---------- game ---------- */
 let sel=0,goal=0,v=0,vel=0,mode='on',mt=0,chew=0,T=0,last=0,eaten=0,bits=[],shake=0,popped=false;
 const say=t=>{$('say').textContent=t};
-const lines=[[-.99,'Skin and bones, minus the skin.'],[-.75,'A strong breeze would do it.'],[-.5,'His vest is wearing him.'],[-.2,'Looking a bit peaky.'],[.15,'Fit as a fiddle.'],[.35,'Just a snack, he says.'],[.55,'The vest is giving up.'],[.75,'He can no longer see his boots.'],[.9,'Getting very, very tight.'],[9,'One more. What could go wrong?']];
+const lines=[[-.99,'Skin and bones, minus the skin.'],[-.75,'A strong breeze would do it.'],[-.5,'His shirt is wearing him.'],[-.2,'Looking a bit peaky.'],[.15,'Fit as a fiddle.'],[.35,'Just a snack, he says.'],[.55,'There goes the badge.'],[.75,'He can no longer see his boots.'],[.9,'Getting very, very tight.'],[9,'One more. What could go wrong?']];
 const mood=()=>say(lines.find(l=>goal<=l[0])[1]);
 function pick(i,focus){sel=i;[...$('foods').children].forEach((b,n)=>{b.setAttribute('aria-checked',n===i);b.tabIndex=n===i?0:-1});$('fl').textContent='Feed him '+foods[i][1];if(focus)$('food'+i).focus()}
 function add(svg,o){const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.innerHTML=svg;$('fx').append(g);const b={g,x:300,y:400,vx:0,vy:0,r:0,vr:0,sc:1,t:0,life:2,grav:900,...o};bits.push(b);return b}
@@ -216,7 +219,7 @@ function bite(i){
   for(let n=0;n<6;n++)add(`<circle r="${rnd(3,6)}" fill="${['#e9a03b','#ffd34d','#d92c20'][n%3]}"/>`,{x:300,y:225,vx:rnd(-170,170),vy:rnd(-220,-40),life:.8});
   if(mode==='bones'){mode='on';v=-.97;goal=-.8;cloud();snd.back();say('He has some meat on him again.');ui();return}
   goal=Math.min(1,goal+f[2]);snd.grow(goal);
-  if(goal>.5&&!popped){popped=true;snd.ping();add(`<circle r="10" fill="#ffc61a" stroke="${INK}" stroke-width="4"/>`,{y:420,vx:300,vy:-520,vr:600})}
+  if(goal>.5&&!popped){popped=true;snd.ping();add(`<g transform="scale(1.5)">${badge}</g>`,{x:350,y:315,vx:300,vy:-520,vr:600})}
   if(goal>=.995){mode='fuse';mt=0;say('Uh oh.');snd.creak();ui();return}
   if(eaten%4===0)setTimeout(()=>mode==='on'&&snd.burp(),520);
   mood()}
@@ -233,8 +236,8 @@ function boom(){
   for(let n=0;n<(calm?10:34);n++)add(foodBit(n%8,rnd(50,100)),{x:300+rnd(-60,60),y:370+rnd(-60,60),vx:rnd(-520,520),vy:rnd(-900,-120),vr:rnd(-500,500),life:2.6});
   for(let n=0;n<16;n++)add(puff(n%2?'#fff':'#f6d9a8'),{y:380,vx:rnd(-260,260),vy:rnd(-230,160),grav:-60,life:1.5,sc:rnd(1.5,4)});
   const at=s=>`<g transform="translate(-300 -200)">${s}</g>`;
-  add(at(tache(195)),{y:210,vx:-50,vy:-420,drift:1,life:6});add(at(specs),{y:180,vx:110,vy:-620,vr:160,life:3});
-  add(`<path d="M-54-30q54 16 108 0l14 58q-34 12-60 2L0 12-8 30q-26 10-60-2z" fill="#7b3b8c" stroke="${INK}" stroke-width="5"/>`,{y:450,vx:60,vy:-560,drift:1,life:6})}
+  add(shirt,{y:300,vx:-50,vy:-420,drift:1,life:6});add(at(specs),{y:180,vx:110,vy:-620,vr:160,life:3});
+  add(`<path d="M-54-30q54 16 108 0l14 58q-34 12-60 2L0 12-8 30q-26 10-60-2z" fill="${NAVY}" stroke="${INK}" stroke-width="5"/>`,{y:450,vx:60,vy:-560,drift:1,life:6})}
 function reset(quiet){goal=0;v=mode==='gone'?-.6:v;vel=0;const was=mode;mode='on';popped=false;eaten=0;chew=0;look=0;bits.forEach(b=>b.g.remove());bits=[];if(!quiet){wake();snd.back();if(was!=='on')cloud()}say('Good as new. Go on, feed him.');ui()}
 function frame(now){
   const dt=Math.min(.033,(now-last)/1000||0);last=now;T+=dt;mt+=dt;
