@@ -308,6 +308,8 @@ const later=(sec,fn)=>timers.push({sec,fn}),busy=()=>mode!=='on'&&mode!=='bones'
 const say=t=>{$('say').textContent=t};
 // captions: [smallest size, biggest size, line]. Each size band holds more lines than it takes taps to cross.
 const fed=[
+[-0.15,1,"Everything's growing except his hair."],[-0.15,1,"His hairline's retreating faster than Spurs."],
+[0.25,1,"More chins than hairs now."],
 [-0.15,1,"Teaching a spin class at six in the morning."],[-0.15,1,"Still teaching spin in the morning, he reckons."],
 [0.25,1,"Spin class tomorrow. Pray for the bike."],[0.25,1,"The spin bike has handed in its notice."],[0.25,1,"Front row of spin class: bring goggles."],[0.25,1,"That saddle's never coming back out."],
 [-0.15,1,"Still playing padel and doing a 5k tomorrow."],[-0.15,1,"He's carb loading. For a 5k. Apparently."],
@@ -323,6 +325,8 @@ const fed=[
 [.3,1,"That shirt's doing some serious bloody work."],[.3,1,"Shirt's gone from home kit to crop top."],[.3,1,"The scale has asked for a day off."],
 [.4,1,"He's got his own postcode now."],[.4,1,"Greater Anglia have asked him to buy two tickets."],[.4,1,"He can no longer see his boots."],[.4,1,"The Swan are widening the door."],[.4,1,"He's blocking the High Street."]];
 const zapped=[
+[-0.3,1,"Lost a stone. And another bit of fringe."],[-0.3,1,"Belly's going. Hair went years ago."],
+[-2,-0.99,"Well, that's the hair sorted."],
 [-0.3,1,"That's what six spin classes a week does."],[-0.3,1,"All that pedalling and he's still in Wickford."],
 [-0.99,-0.3,"Teaches spin. Could be one of the spokes."],[-0.99,-0.3,"Skipped breakfast for spin class. Bloody idiot."],
 [-0.3,1,"One game of padel and he won't shut up about it."],[-0.3,1,"Did a 5k. Told every fucker in Wickford."],
@@ -343,7 +347,7 @@ fuse:["He's gonna blow! Leg it, for fuck's sake!","Shit. Shit. Shit. Shit. Shit.
 boom:["Kaboom! Bloody hell, it's in my hair.","Kaboom! What a fucking mess.","Kaboom! Bits of the daft sod everywhere.","Kaboom! The crowd goes wild.","Kaboom! Clean-up on the High Street.","Kaboom! Loudest thing at Spurs all season.","Kaboom! They felt that in Basildon.","Kaboom! Chips for everyone."],
 gull:["Cheeky feathered bastard!","That gull's a right little shit.","A seagull's had those.","Oi! Thieving feathered git!","That gull's from Southend. They're trained.","Chips: nil. Seagull: one.","Robbed in broad daylight.","Nature is beautiful. And a bastard.","He'll be back for the curry sauce.","That gull's put on a few pounds as well.","Chip shop's best customer, that bird.","Gone. Didn't even leave him a scrap.","It's looking at his pie next."],
 fart:["Fuck me, that's ripe.","Jesus wept. Who died?","That was more than a fart, mate.","Bloody hell, my eyes.","Christ. Open a window.","The Wickford sign will never be the same.","That one had a postcode.","Trains delayed due to an incident.","The scale wants hazard pay.","That's the pie talking.","Somebody check his shorts.","They've closed the High Street.","That was a brave one.","Five miles away, a dog fainted."],
-poke:["Oi! Piss off!","Get your sodding hands off him.","He's not a bloody doorbell.","Do that again and he'll twat you one.","Boing.","Stop poking him.","It's all real, that.","He felt that in both chins.","There's an echo in there.","Like a waterbed with opinions.","Please do not touch the exhibit.","That'll ripple till Tuesday.","Poke a man while he's digesting, would you?","It wobbled back at you."],
+poke:["Careful, you'll knock his last hair out.","Oi! Piss off!","Get your sodding hands off him.","He's not a bloody doorbell.","Do that again and he'll twat you one.","Boing.","Stop poking him.","It's all real, that.","He felt that in both chins.","There's an echo in there.","Like a waterbed with opinions.","Please do not touch the exhibit.","That'll ripple till Tuesday.","Poke a man while he's digesting, would you?","It wobbled back at you."],
 cross:["He's got a right cob on now.","Oh bollocks, you've done it now.","Now you've pissed him off.","He's gone. He's proper gone.","That's his angry face. Or wind.","Mate, leave him alone."],
 prod:["Leave the poor bugger alone. He's dead.","Mind his ribs.","Careful, bits come off.","That's not a handle.","You've poked a skeleton. Happy?"],
 balloon:["There he goes, the daft bastard.","Pffffft! And he's off.","Somebody let go of the end.","Last seen over Billericay.","No refunds on balloons."],
@@ -354,7 +358,7 @@ goal:["GOAL! Fucking get in!","GOAL! Absolute scenes! Trousers off!","GOAL! Spur
 against:["Oh, for fuck's sake, Spurs.","Absolute shower of shit.","My nan would've saved that, and she's dead.","Oh no. They've let one in.","Here we go again.","Defending like a wet Greggs bag.","He's seen this film before.","That's another one. Of course it is.","The keeper waved at it."],
 lost:["Full time. Bottled it, the useless bastards. Pie!","Full time. They've thrown it away. Comfort food!","Full time. Spurs have Spursed it. Feed him!","Full time. He's eating his feelings."],
 won:["Full time. Bloody hell, they've actually won!","Full time. SPURS WIN! Check what's in that Bowyer!","Full time. They held on! He's having a cry."],
-night:["Shitfaced, and it's only half eight.","He's lost his keys, his phone and his bloody dignity.","Chucking-out time at The Swan.","Night out in Wickford. He's had a few already.","Last orders was an hour ago.","The last train's gone. So has he."],
+night:["Moonlight's bouncing off his forehead.","Shitfaced, and it's only half eight.","He's lost his keys, his phone and his bloody dignity.","Chucking-out time at The Swan.","Night out in Wickford. He's had a few already.","Last orders was an hour ago.","The last train's gone. So has he."],
 day:["Morning. He feels like absolute shit.","Morning. He remembers nothing.","Rise and shine, big lad.","The sun's up. He wishes it wasn't."],
 meat:["Bugger me, he's alive.","He has some meat on him again.","He's alive! And still hungry.","Back from the dead for a bite."],
 fresh:["Right, you greedy sod. Round two.","Patched the silly bugger up. Go again.","Good as new. Go on, feed him.","Found most of him. Go again.","Right, who's hungry?","Fresh shirt, same appetite."]};
