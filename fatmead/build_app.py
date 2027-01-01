@@ -3,7 +3,7 @@ import sys,pathlib,shutil,hashlib,json,re
 R=pathlib.Path(__file__).parent;A=R/'app';O=pathlib.Path(sys.argv[1]);BASE=sys.argv[2].rstrip('/')+'/'
 O.mkdir(parents=True,exist_ok=True)
 for d in('fonts','img'):shutil.copytree(A/d,O/d,dirs_exist_ok=True)
-s=(R/'index.html').read_text();D='Feed him until he pops, or zap him down to a skeleton. A silly cartoon game with sweary captions.'
+s=(R/'index.html').read_text();D='Feed him until he pops, or zap him down to a skeleton. A silly cartoon game with a lot of swearing.'
 def r(a,b):
     global s
     assert s.count(a)==1,(s.count(a),a);s=s.replace(a,b)
