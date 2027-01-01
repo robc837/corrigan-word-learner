@@ -308,6 +308,8 @@ const later=(sec,fn)=>timers.push({sec,fn}),busy=()=>mode!=='on'&&mode!=='bones'
 const say=t=>{$('say').textContent=t};
 // captions: [smallest size, biggest size, line]. Each size band holds more lines than it takes taps to cross.
 const fed=[
+[-0.15,1,"Forty years old and still can't say no to chips."],[-0.15,1,"Works in banking. Mostly deposits, by the look of it."],[-0.15,1,"He'll be putting that on expenses."],
+[0.25,1,"Life begins at forty. So does gout."],[0.25,1,"Too big to fail. Like the banks."],[0.25,1,"That's what I call gross profit."],
 [-0.15,1,"Everything's growing except his hair."],[-0.15,1,"His hairline's retreating faster than Spurs."],
 [0.25,1,"More chins than hairs now."],
 [-0.15,1,"Teaching a spin class at six in the morning."],[-0.15,1,"Still teaching spin in the morning, he reckons."],
@@ -325,6 +327,8 @@ const fed=[
 [.3,1,"That shirt's doing some serious bloody work."],[.3,1,"Shirt's gone from home kit to crop top."],[.3,1,"The scale has asked for a day off."],
 [.4,1,"He's got his own postcode now."],[.4,1,"Greater Anglia have asked him to buy two tickets."],[.4,1,"He can no longer see his boots."],[.4,1,"The Swan are widening the door."],[.4,1,"He's blocking the High Street."]];
 const zapped=[
+[-0.3,1,"Forty. His knees are sixty."],[-0.3,1,"That's a big withdrawal."],
+[-0.99,-0.3,"His assets have been frozen. And eaten."],[-0.99,-0.3,"Skinnier than a savings rate."],
 [-0.3,1,"Lost a stone. And another bit of fringe."],[-0.3,1,"Belly's going. Hair went years ago."],
 [-2,-0.99,"Well, that's the hair sorted."],
 [-0.3,1,"That's what six spin classes a week does."],[-0.3,1,"All that pedalling and he's still in Wickford."],
@@ -344,7 +348,7 @@ const stay={fly:3.2,float:4.4,sink:1.9};
 const moments={
 badge:["Bollocks, there goes the badge.","There goes the badge.","Ping! Badge down.","The badge has left the club.","Mind your eye, that was the badge."],
 fuse:["He's gonna blow! Leg it, for fuck's sake!","Shit. Shit. Shit. Shit. Shit.","Oh shit. Stand back.","Oh bollocks. He's going to blow.","Everybody get behind the van!","That was not a burp. Run."],
-boom:["Kaboom! Bloody hell, it's in my hair.","Kaboom! What a fucking mess.","Kaboom! Bits of the daft sod everywhere.","Kaboom! The crowd goes wild.","Kaboom! Clean-up on the High Street.","Kaboom! Loudest thing at Spurs all season.","Kaboom! They felt that in Basildon.","Kaboom! Chips for everyone."],
+boom:["Kaboom! Now that's a banking crash.","Kaboom! Bloody hell, it's in my hair.","Kaboom! What a fucking mess.","Kaboom! Bits of the daft sod everywhere.","Kaboom! The crowd goes wild.","Kaboom! Clean-up on the High Street.","Kaboom! Loudest thing at Spurs all season.","Kaboom! They felt that in Basildon.","Kaboom! Chips for everyone."],
 gull:["Cheeky feathered bastard!","That gull's a right little shit.","A seagull's had those.","Oi! Thieving feathered git!","That gull's from Southend. They're trained.","Chips: nil. Seagull: one.","Robbed in broad daylight.","Nature is beautiful. And a bastard.","He'll be back for the curry sauce.","That gull's put on a few pounds as well.","Chip shop's best customer, that bird.","Gone. Didn't even leave him a scrap.","It's looking at his pie next."],
 fart:["Fuck me, that's ripe.","Jesus wept. Who died?","That was more than a fart, mate.","Bloody hell, my eyes.","Christ. Open a window.","The Wickford sign will never be the same.","That one had a postcode.","Trains delayed due to an incident.","The scale wants hazard pay.","That's the pie talking.","Somebody check his shorts.","They've closed the High Street.","That was a brave one.","Five miles away, a dog fainted."],
 poke:["Careful, you'll knock his last hair out.","Oi! Piss off!","Get your sodding hands off him.","He's not a bloody doorbell.","Do that again and he'll twat you one.","Boing.","Stop poking him.","It's all real, that.","He felt that in both chins.","There's an echo in there.","Like a waterbed with opinions.","Please do not touch the exhibit.","That'll ripple till Tuesday.","Poke a man while he's digesting, would you?","It wobbled back at you."],
