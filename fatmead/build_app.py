@@ -19,11 +19,11 @@ r('<style>\n','''<style>
 r('</style>\n</head>','''/* app only */
 body{overscroll-behavior:none}
 #reset{bottom:72px}
-#install{position:absolute;left:8px;bottom:8px;width:56px;height:56px;padding:0;border-radius:50%;background:var(--mustard);font-size:14px}
-#newver{position:absolute;left:50%;bottom:76px;transform:translateX(-50%);width:max-content;min-height:48px;padding:0 20px;border-radius:24px;background:var(--mustard)}
-dialog{max-width:min(420px,90vw);padding:22px;border:4px solid var(--ink);border-radius:20px;background:var(--cream);color:var(--ink);font-weight:500;line-height:1.45}
+#install{position:absolute;left:8px;bottom:8px;width:56px;height:56px;padding:0;border-radius:50%;background:var(--sky);font-size:14px}
+#newver{position:absolute;left:50%;bottom:76px;transform:translateX(-50%);width:max-content;min-height:48px;padding:0 20px;border-radius:24px;background:var(--sky)}
+dialog{max-width:min(420px,90vw);padding:22px;border:4px solid var(--ink);border-radius:20px;background:var(--white);color:var(--ink);font-weight:500;line-height:1.45}
 dialog::backdrop{background:#000a}dialog h2{margin:0 0 6px;font-size:22px;line-height:1.2}dialog ol{margin:12px 0 18px;padding-left:22px}dialog li{padding:4px 0}
-#iclose{min-height:48px;padding:0 24px;border-radius:24px;background:var(--mustard)}
+#iclose{min-height:48px;padding:0 24px;border-radius:24px;background:var(--sky)}
 </style>
 </head>''')
 r('</main>','''<button id="install" hidden>Install</button>
@@ -32,7 +32,7 @@ r('</main>','''<button id="install" hidden>Install</button>
 <dialog id="idlg" aria-labelledby="ih"><h2 id="ih">Put the Fatmead on your Home Screen</h2>It opens full screen like any other app, and works without a connection.<ol id="isteps"></ol><button id="iclose">Got it</button></dialog>''')
 r('</script>\n</body>','</script>\n<script src="install.js"></script>\n</body>')
 (O/'index.html').write_text(s);shutil.copy(R/'voice.mp3',O);shutil.copy(A/'install.js',O)
-(O/'manifest.webmanifest').write_text(json.dumps({"id":"./","name":"The Fatmead","short_name":"Fatmead","description":D,"lang":"en-GB","start_url":"./","scope":"./","display":"standalone","orientation":"portrait","background_color":"#d92c20","theme_color":"#d92c20","categories":["games","entertainment"],
+(O/'manifest.webmanifest').write_text(json.dumps({"id":"./","name":"The Fatmead","short_name":"Fatmead","description":D,"lang":"en-GB","start_url":"./","scope":"./","display":"standalone","orientation":"portrait","background_color":"#132257","theme_color":"#132257","categories":["games","entertainment"],
  "icons":[{"src":f"img/icon-{n}.png","sizes":f"{n}x{n}","type":"image/png","purpose":p} for n,p in((192,"any"),(512,"any"),(512,"maskable"))]},indent=1))
 (O/'.nojekyll').write_text('')
 (O/'README.md').write_text(f"# The Fatmead\n\n{D}\n\nPlay or install it: {BASE}\n\nVoice made with Kokoro (Apache 2.0). Fonts: Chango and Fredoka (SIL Open Font License).\n")
