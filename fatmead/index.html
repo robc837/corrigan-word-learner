@@ -241,8 +241,15 @@ const say=t=>{$('say').textContent=t};
 const lines=[[-.99,'Skin and bones, minus the skin.'],[-.75,'A strong breeze would do it.'],[-.5,'His shirt is wearing him.'],[-.2,'Looking a bit peaky.'],[.15,'Fit as a fiddle.'],[.35,'Just a snack, he says.'],[.55,'There goes the badge.'],[.75,'He can no longer see his boots.'],[.9,'Getting very, very tight.'],[9,'One more. What could go wrong?']];
 // said when he is fed: [smallest size it suits, line]
 const fed=[[0,"Bloody hell, he's still going."],[0,'Fuck me, another one?'],[0,'Still more chance of winning something than Spurs.'],[.3,"That shirt's doing some serious bloody work."],[.4,"He's got his own postcode now."],[.4,'Greater Anglia have asked him to buy two tickets.']];
+// said when he is zapped: [biggest size, smallest size, line]
+const zapped=[[1,.2,"Steady on, he paid good money for that belly."],[1,.2,"Big Bites have issued a profit warning."],[1,.2,"He can see his boots again. Shit boots."],[1,.2,"The scale says thank you."],
+[.2,-.3,"Bollocks, there goes the beer belly."],[.2,-.3,"He only had a salad once. By accident."],[.2,-.3,"His shorts are hanging on for dear life."],
+[-.3,-.99,"Seen more meat on a Wickford chip."],[-.3,-.99,"Thinner than the Spurs trophy cabinet."],[-.3,-.99,"Hold on to him, there's a train coming."],[-.3,-.99,"He's hiding behind a lamp post. All of him."],[-.3,-.99,"Somebody get this man a bloody burger."],
+[-.99,-2,"Skin and bones, minus the skin."],[-.99,-2,"Well, shit. He's a xylophone."],[-.99,-2,"Still waiting for Spurs to win the league."]];
 let said='';
-const heckle=()=>{const o=fed.filter(l=>goal>=l[0]&&l[1]!==said);if(goal<.15)return mood();said=o[Math.floor(Math.random()*o.length)][1];say(said)};
+const oneOf=a=>{a=a.filter(l=>l!==said);said=a[Math.floor(Math.random()*a.length)];say(said)};
+const heckle=()=>goal<.15?mood():oneOf(fed.filter(l=>goal>=l[0]).map(l=>l[1]));
+const tease=()=>oneOf(zapped.filter(l=>goal<=l[0]&&goal>l[1]).map(l=>l[2]));
 const mood=()=>say(lines.find(l=>goal<=l[0])[1]);
 function pick(i,focus){sel=i;[...$('foods').children].forEach((b,n)=>{b.setAttribute('aria-checked',n===i);b.tabIndex=n===i?0:-1});$('fl').textContent='Feed him '+foods[i][1];if(focus)$('food'+i).focus()}
 function add(svg,o){const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.innerHTML=svg;$('fx').append(g);const b={g,x:300,y:400,vx:0,vy:0,r:0,vr:0,sc:1,t:0,life:2,grav:900,...o};bits.push(b);return b}
@@ -265,7 +272,7 @@ function slim(){
   if(mode!=='on')return;wake();goal=Math.max(-1,goal-.125);if(goal<.5)popped=false;snd.zap(Math.max(0,-goal));
   for(let n=0;n<7;n++)add(`<path d="M0-12L4-3 13 0 4 4 0 13-4 4-13 0-4-3z" fill="#fff" stroke="${INK}" stroke-width="2"/>`,{x:300+rnd(-1,1)*(80+150*Math.max(0,v)),y:rnd(230,520),vy:rnd(-90,-20),grav:0,life:.6,vr:200});
   if(goal<-.99){goal=-1;mode='bones';v=-1;vel=0;cloud();snd.rattle();setTimeout(()=>mode==='bones'&&snd.bones(),420);ui()}
-  mood()}
+  tease()}
 function cloud(){for(let n=0;n<14;n++)add(puff('#fff'),{x:300+rnd(-80,80),y:rnd(170,560),vx:rnd(-90,90),vy:rnd(-60,20),grav:0,life:.7,sc:rnd(1,2.4)})}
 function boom(){
   mode='gone';mt=0;shake=calm?0:1;snd.boom();snd.roar();say('Kaboom! The crowd goes wild.');ui();
