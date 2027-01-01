@@ -129,7 +129,7 @@ button:disabled{opacity:.55;cursor:default}
 <div id="score" hidden><span>Spurs <b id="s1">0</b></span><span>Them <b id="s2">0</b></span><small id="min">1 min</small></div>
 <button id="reset" aria-label="Reset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12a7.500 7.500 0 1 0 2.500-5.600M7.800 2.500v4.300h4.300"/></svg></button>
 <button id="mute" aria-label="Mute sound" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 9h4l6-5v16l-6-5H3z"/><path id="waves" d="M16 9q2.500 3 0 6M18.500 6.500q5 5.500 0 11"/><path id="cross" d="M16 9l6 6M22 9l-6 6"/></svg></button>
-<button id="again" hidden>Put him back together</button>
+<button id="again" hidden>Put that cunt back together</button>
 </main>
 <footer><div>
   <div id="foods" role="radiogroup" aria-label="Choose a fast food"></div>
@@ -308,6 +308,8 @@ const later=(sec,fn)=>timers.push({sec,fn}),busy=()=>mode!=='on'&&mode!=='bones'
 const say=t=>{$('say').textContent=t};
 // captions: [smallest size, biggest size, line]. Each size band holds more lines than it takes taps to cross.
 const fed=[
+[-0.15,1,"Still playing padel and doing a 5k tomorrow."],[-0.15,1,"He's carb loading. For a 5k. Apparently."],
+[0.25,1,"Padel at seven. Defibrillator at ten past."],[0.25,1,"It's all muscle, he says. From the padel."],[0.25,1,"His smartwatch has asked for a transfer."],[0.25,1,"Couch to 5k. He's nailed the couch bit."],
 [-1,-0.15,"Get that down you, you skinny sod."],[-1,-0.15,"About bloody time."],[-1,-0.15,"He's inhaled that. Jesus Christ."],[-1,-0.15,"Sod the calories. He hasn't got any."],[-1,-0.15,"There's life in the old bugger yet."],
 [-0.15,0.15,"Bollocks to the salad, then."],[-0.15,0.15,"Diet lasted eleven bloody minutes."],[-0.15,0.15,"Oh go on, you twisted his sodding arm."],
 [0.15,1,"Christ on a bike, slow down."],[0.15,1,"He's taking the absolute piss now."],[0.15,1,"Bugger me, it didn't touch the sides."],[0.15,1,"That's the dog's bollocks, that is."],
@@ -319,6 +321,8 @@ const fed=[
 [.3,1,"That shirt's doing some serious bloody work."],[.3,1,"Shirt's gone from home kit to crop top."],[.3,1,"The scale has asked for a day off."],
 [.4,1,"He's got his own postcode now."],[.4,1,"Greater Anglia have asked him to buy two tickets."],[.4,1,"He can no longer see his boots."],[.4,1,"The Swan are widening the door."],[.4,1,"He's blocking the High Street."]];
 const zapped=[
+[-0.3,1,"One game of padel and he won't shut up about it."],[-0.3,1,"Did a 5k. Told every fucker in Wickford."],
+[-0.99,-0.3,"Too much padel. Not enough pie."],[-0.99,-0.3,"The padel bat weighs more than him."],
 [0.2,1,"Oi! That belly cost him a bloody fortune."],[0.2,1,"Ten years of hard graft, pissed up the wall."],[0.2,1,"That's a month of sodding takeaways gone."],
 [-0.3,0.2,"Bugger. He can see his own knob again."],[-0.3,0.2,"Who nicked his arse?"],[-0.3,0.2,"Looks like shit, feels like shit. Needs a pie."],
 [-0.99,-0.3,"Arse: missing, presumed dead."],[-0.99,-0.3,"One decent fart and he's in Southend."],[-0.99,-0.3,"Bloody hell, he's a coat hanger."],
