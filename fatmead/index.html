@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>The Fatmead</title>
-<meta name="claude:search" content="A silly cartoon tap game set on Wickford High Street in Essex. Pick a fast food and feed a cartoon football fan until he swells up and explodes, or make him thinner until he is a dancing skeleton. Bright red and yellow burger van look, with cartoon sound effects. Similar to a feed-the-character or virtual pet toy.">
+<meta name="claude:search" content="A silly cartoon tap game set on Wickford High Street in Essex. Pick a fast food and feed a cartoon football fan until he swells up and explodes, or make him thinner until he is a dancing skeleton. The captions contain swearing. Bright red and yellow burger van look, with cartoon sound effects. Similar to a feed-the-character or virtual pet toy.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#d92c20">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -23,7 +23,8 @@ header button{min-height:44px;padding:0 14px;border-radius:22px;background:var(-
 main{position:relative;overflow:hidden}
 main svg{position:absolute;inset:0;width:100%;height:100%}
 #say{position:absolute;top:10px;left:50%;transform:translateX(-50%);margin:0;padding:6px 18px;max-width:92%;width:max-content;text-align:center;
-  background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:20px;font-size:18px}
+  background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:20px;font-size:18px;line-height:1.2;text-wrap:balance}
+@media(max-width:600px){#say{font-size:16px}}
 #again{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);min-height:56px;padding:0 24px;width:max-content;border-radius:28px;background:var(--mustard);font-size:20px;box-shadow:0 5px 0 var(--ink)}
 #mute{position:absolute;right:10px;bottom:10px;width:48px;height:48px;padding:0;border-radius:50%;background:var(--cream)}
 #mute svg{position:static;display:block;width:26px;height:26px;margin:auto;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
@@ -238,6 +239,10 @@ function bones(T){
 let sel=0,goal=0,v=0,vel=0,mode='on',mt=0,chew=0,T=0,last=0,eaten=0,bits=[],shake=0,popped=false;
 const say=t=>{$('say').textContent=t};
 const lines=[[-.99,'Skin and bones, minus the skin.'],[-.75,'A strong breeze would do it.'],[-.5,'His shirt is wearing him.'],[-.2,'Looking a bit peaky.'],[.15,'Fit as a fiddle.'],[.35,'Just a snack, he says.'],[.55,'There goes the badge.'],[.75,'He can no longer see his boots.'],[.9,'Getting very, very tight.'],[9,'One more. What could go wrong?']];
+// said when he is fed: [smallest size it suits, line]
+const fed=[[0,"Bloody hell, he's still going."],[0,'Fuck me, another one?'],[0,'Still more chance of winning something than Spurs.'],[.3,"That shirt's doing some serious bloody work."],[.4,"He's got his own postcode now."],[.4,'Greater Anglia have asked him to buy two tickets.']];
+let said='';
+const heckle=()=>{const o=fed.filter(l=>goal>=l[0]&&l[1]!==said);if(goal<.15)return mood();said=o[Math.floor(Math.random()*o.length)][1];say(said)};
 const mood=()=>say(lines.find(l=>goal<=l[0])[1]);
 function pick(i,focus){sel=i;[...$('foods').children].forEach((b,n)=>{b.setAttribute('aria-checked',n===i);b.tabIndex=n===i?0:-1});$('fl').textContent='Feed him '+foods[i][1];if(focus)$('food'+i).focus()}
 function add(svg,o){const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.innerHTML=svg;$('fx').append(g);const b={g,x:300,y:400,vx:0,vy:0,r:0,vr:0,sc:1,t:0,life:2,grav:900,...o};bits.push(b);return b}
@@ -251,11 +256,11 @@ function bite(i){
   if(mode==='fuse'||mode==='gone')return;const f=foods[i];snd[f[3]]();chew=.5;eaten++;look=0;
   for(let n=0;n<6;n++)add(`<circle r="${rnd(3,6)}" fill="${['#e9a03b','#ffd34d','#d92c20'][n%3]}"/>`,{x:300,y:225,vx:rnd(-170,170),vy:rnd(-220,-40),life:.8});
   if(mode==='bones'){mode='on';v=-.97;goal=-.8;cloud();snd.back();say('He has some meat on him again.');ui();return}
-  goal=Math.min(1,goal+f[2]);snd.grow(goal);
+  goal=Math.min(1,goal+f[2]);snd.grow(goal);const hadBadge=!popped;
   if(goal>.5&&!popped){popped=true;snd.ping();add(`<g transform="scale(1.5)">${badge}</g>`,{x:350,y:315,vx:300,vy:-520,vr:600})}
-  if(goal>=.995){mode='fuse';mt=0;say('Uh oh.');snd.creak();ui();return}
+  if(goal>=.995){mode='fuse';mt=0;say('Oh shit. Stand back.');snd.creak();ui();return}
   if(eaten%4===0||f[3]==='gulp')setTimeout(()=>mode==='on'&&snd.burp(),520);
-  mood()}
+  hadBadge&&popped?say('There goes the badge.'):heckle()}
 function slim(){
   if(mode!=='on')return;wake();goal=Math.max(-1,goal-.125);if(goal<.5)popped=false;snd.zap(Math.max(0,-goal));
   for(let n=0;n<7;n++)add(`<path d="M0-12L4-3 13 0 4 4 0 13-4 4-13 0-4-3z" fill="#fff" stroke="${INK}" stroke-width="2"/>`,{x:300+rnd(-1,1)*(80+150*Math.max(0,v)),y:rnd(230,520),vy:rnd(-90,-20),grav:0,life:.6,vr:200});
