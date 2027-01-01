@@ -300,7 +300,7 @@ function bones(T){
 
 /* ---------- game ---------- */
 let tipsy=0,tip=0,hicT=0,sel=0,goal=0,v=0,vel=0,mode='on',mt=0,chew=0,T=0,last=0,eaten=0,bits=[],shake=0,popped=false;
-let timers=[],end='boom',deck=['boom'],nextFart=3,jolt=0,droop=0,blow=0,peep=0,crack=0,tx=-900,tooted=false,pokes=[],quiet=0,tried={},robbed=false,puffT=0,leap=0;
+let timers=[],end='boom',deck=['boom'],nextFart=6,jolt=0,droop=0,blow=0,peep=0,crack=0,tx=-900,tooted=false,pokes=[],quiet=0,tried={},robbed=false,puffT=0,leap=0;
 const later=(sec,fn)=>timers.push({sec,fn}),busy=()=>mode!=='on'&&mode!=='bones',endings=['fly','float','sink'];
 const say=t=>{$('say').textContent=t};
 // captions: [smallest size, biggest size, line]. Each size band holds more lines than it takes taps to cross.
@@ -375,7 +375,7 @@ function react(i){
   if(i===4){later(.35,snd.cluck);for(let n=0;n<8;n++)add(`<path d="M-14 0q14-12 28 0-14 12-28 0zM-14 0h-8" fill="#fff" stroke="${INK}" stroke-width="3"/>`,{x:300,y:230,vx:rnd(-190,190),vy:rnd(-260,-90),vr:rnd(-200,200),drift:1,life:rnd(1.4,2.2)})}
   if(i===5)later(.6,()=>{snd.megaburp();blow=1;chew=1.2;shake=Math.max(shake,calm?0:.2);for(let n=0;n<3;n++)later(n*.18,()=>add('<path d="M-20-26q26 26 0 52" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/>',{x:330,y:225,vx:330,vy:-40,grav:0,grow:3,life:.8}))});
   if(i===6){later(.3,snd.kettle);for(let n=0;n<10;n++)later(.3+n*.08,()=>{for(const k of[-1,1])add(puff('#fff'),{x:300+k*78,y:180,vx:k*rnd(120,200),vy:rnd(-60,0),grav:-40,life:.6,sc:.5})})}
-  if(windy){nextFart=3+Math.floor(Math.random()*3);later(1,()=>fart(i===0?2.1:rnd(.7,1.5)))}
+  if(windy){nextFart=7+Math.floor(Math.random()*5);later(1,()=>fart(i===0?2.1:rnd(.7,1.5)))}
   const kind=chat[i],size=goal<-.15?'thin':goal<.15?'norm':'big',fond=kind&&(!tried[i]||i===7||Math.random()<.3&&!(spokenN-(spoken.get(kind)||-9)<4));
   if(eaten===1||fond||Math.random()<.5)later(i===5?2.1:.65,()=>speak(fond?kind:size));tried[i]=true}
 function fart(len){
@@ -438,7 +438,7 @@ function boom(){
   for(let n=0;n<16;n++)add(puff(n%2?'#fff':'#f6d9a8'),{y:380,vx:rnd(-260,260),vy:rnd(-230,160),grav:-60,life:1.5,sc:rnd(1.5,4)});
   add(shirt,{y:300,vx:-50,vy:-420,drift:1,life:6});
   add(`<path d="M-54-30q54 16 108 0l14 58q-34 12-60 2L0 12-8 30q-26 10-60-2z" fill="${NAVY}" stroke="${INK}" stroke-width="5"/>`,{y:450,vx:60,vy:-560,drift:1,life:6})}
-function reset(silent){goal=0;v=mode==='gone'?-.6:clamp(v,-1,1);timers=[];hush();game=null;board();sad=leap=0;strand=null;wob=cross=jolt=shake=0;pokes=[];nextFart=3;$('hole').style.display='none';$('clipper').removeAttribute('clip-path');$('arm').innerHTML='';vel=0;tipsy=tip=0;const was=mode;mode='on';popped=false;eaten=0;chew=0;look=0;bits.forEach(b=>b.g.remove());bits=[];if(!silent){wake();snd.back();if(was!=='on')cloud();if(was==='gone')later(.7,()=>speak('back',true))}fresh(moments.fresh);if(night)tipsy=.6;ui()}
+function reset(silent){goal=0;v=mode==='gone'?-.6:clamp(v,-1,1);timers=[];hush();game=null;board();sad=leap=0;strand=null;wob=cross=jolt=shake=0;pokes=[];nextFart=4+Math.floor(Math.random()*6);$('hole').style.display='none';$('clipper').removeAttribute('clip-path');$('arm').innerHTML='';vel=0;tipsy=tip=0;const was=mode;mode='on';popped=false;eaten=0;chew=0;look=0;bits.forEach(b=>b.g.remove());bits=[];if(!silent){wake();snd.back();if(was!=='on')cloud();if(was==='gone')later(.7,()=>speak('back',true))}fresh(moments.fresh);if(night)tipsy=.6;ui()}
 function frame(now){
   const dt=Math.min(.033,(now-last)/1000||0);last=now;T+=dt;mt+=dt;
   if(mode==='on'){vel+=((goal-v)*150-vel*(calm?25:9))*dt;v+=vel*dt}
