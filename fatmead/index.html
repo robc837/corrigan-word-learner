@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Fatmead</title>
+<meta name="claude:search" content="A silly cartoon tap game set on a seaside pier. Pick a fast food and feed a moustached cartoon man until he swells up and explodes, or make him thinner until he is a dancing skeleton. Bright red and yellow burger van look, with cartoon sound effects. Similar to a feed-the-character or virtual pet toy.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#d92c20">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Fatmead">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chango&family=Fredoka:wght@500;600&display=swap">
+<style>
+:root{--ink:#35151a;--red:#d92c20;--deep:#a81a16;--mustard:#ffc61a;--cream:#fff6dc}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;color-scheme:light;background:var(--red);color:var(--cream);font:600 16px/1.3 Fredoka,"Trebuchet MS",sans-serif;
+  display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr);overflow:hidden;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+button{font:inherit;color:var(--ink);cursor:pointer;border:3px solid var(--ink);-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:4px solid #fff;outline-offset:2px}
+header{display:flex;align-items:center;gap:8px;padding:calc(8px + env(safe-area-inset-top,0px)) 16px 8px;border-bottom:4px solid var(--ink)}
+h1{margin:0;flex:1;font:400 clamp(24px,6.5vw,38px)/1.05 Chango,"Arial Black",sans-serif;color:var(--mustard);text-shadow:0 3px 0 var(--ink)}
+header button{min-height:44px;padding:0 14px;border-radius:22px;background:var(--cream)}
+main{position:relative;overflow:hidden}
+main svg{position:absolute;inset:0;width:100%;height:100%}
+#say{position:absolute;top:10px;left:50%;transform:translateX(-50%);margin:0;padding:6px 18px;max-width:92%;width:max-content;text-align:center;
+  background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:20px;font-size:18px}
+#again{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);min-height:56px;padding:0 24px;width:max-content;border-radius:28px;background:var(--mustard);font-size:20px;box-shadow:0 5px 0 var(--ink)}
+[hidden]{display:none!important}
+footer{border-top:4px solid var(--ink);padding:10px 16px calc(14px + env(safe-area-inset-bottom,0px))}
+footer>div{max-width:760px;margin:auto}
+#foods{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
+#foods button{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:72px;padding:4px 2px;border-radius:12px;background:var(--deep);color:var(--cream);font-size:14px;line-height:1.1}
+#foods svg{width:44px;height:44px}
+#foods [aria-checked=true]{background:var(--cream);color:var(--ink)}
+#acts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+#acts button{min-height:70px;border-radius:18px;box-shadow:0 6px 0 var(--ink);font-size:15px;line-height:1.2;padding:4px 6px}
+#acts b{display:block;font:400 clamp(20px,5.6vw,28px)/1.15 Chango,"Arial Black",sans-serif}
+#fat{background:var(--mustard)}#thin{background:#8fe3e0}
+#acts button:active:not(:disabled){transform:translateY(5px);box-shadow:0 1px 0 var(--ink)}
+button:disabled{opacity:.55;cursor:default}
+@media(max-width:600px){#foods{grid-template-columns:repeat(4,minmax(0,1fr))}#foods button{min-height:58px}#foods svg{width:34px;height:34px}}
+@media(max-height:560px){#foods{grid-template-columns:repeat(8,minmax(0,1fr))}#foods button{min-height:44px;font-size:0}#foods svg{width:32px;height:32px}#acts button{min-height:50px;font-size:13px}#acts b{font-size:18px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="syms"></defs></svg>
+<header><h1>The Fatmead</h1><button id="mute" aria-pressed="false">Sound on</button><button id="reset">Reset</button></header>
+<main>
+<svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2fb4c8"/><stop offset="1" stop-color="#c9f0d8"/></linearGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a9fb8"/><stop offset="1" stop-color="#12718f"/></linearGradient>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h1200v520H0z"/>
+  <circle cx="905" cy="190" r="74" fill="#ffe27a"/>
+  <g fill="#fff" opacity=".85"><path d="M560 130q10-40 50-34 20-40 62-18 44-10 48 32 34 4 30 30H550q-14-4 10-10z"/><path d="M170 90q10-30 40-26 20-30 52-12 34-6 38 26 24 4 20 22H160q-10-6 10-10z"/></g>
+  <path fill="url(#sea)" d="M0 480h1200v180H0z"/>
+  <g stroke="#9fe3e4" stroke-width="5" stroke-linecap="round" opacity=".7"><path d="M470 520h60M640 548h90M830 515h50M960 560h110M1060 510h70M560 590h70"/></g>
+  <g fill="#1d5f78"><path d="M790 440h410v18H790z"/><path d="M820 458h12v60h-12zM900 458h12v60h-12zM980 458h12v60h-12zM1060 458h12v60h-12zM1140 458h12v60h-12z"/><path d="M1010 440v-60q60-60 120 0v60z"/></g>
+  <path fill="#e2a24f" d="M0 640h1200v160H0z"/>
+  <g stroke="#b97431" stroke-width="5"><path d="M0 642h1200M0 690h1200M0 745h1200M180 642v48M520 642v48M860 642v48M340 690v55M700 690v55M1040 690v55M120 745v55M480 745v55M900 745v55"/></g>
+  <ellipse cx="225" cy="700" rx="250" ry="18" fill="#a9652a"/>
+  <g stroke="#35151a" stroke-width="6" stroke-linejoin="round">
+    <path fill="#fff6dc" d="M20 300q0-30 30-30h350q40 0 50 50l16 120v230H20z"/>
+    <path fill="#d92c20" d="M20 540h446v130H20z"/>
+    <path fill="#5b2330" d="M70 350h280v130H70z"/>
+    <path fill="#8fe3e0" d="M376 340h36q14 0 18 20l14 90h-68z"/>
+    <path fill="#ffc61a" d="M56 476h308v24H56z"/>
+    <path fill="#fff" d="M50 300h320l20 56q-20 26-43 0-21 26-43 0-21 26-43 0-21 26-42 0-21 26-43 0-21 26-43 0-21 26-42 0-22 26-51 0z"/>
+  </g>
+  <g fill="#d92c20"><path d="M90 303h40l-4 53q-21 26-43 0zM170 303h40v53q-21 26-43 0zM250 303h40l14 53q-21 26-43 0zM330 303h37l20 53q-20 26-40 0z"/></g>
+  <g fill="#35151a"><circle cx="110" cy="676" r="40"/><circle cx="376" cy="676" r="40"/></g><g fill="#fff6dc"><circle cx="110" cy="676" r="17"/><circle cx="376" cy="676" r="17"/></g>
+  <text x="243" y="620" text-anchor="middle" font-family="Chango,Arial Black,sans-serif" font-size="44" fill="#ffc61a">Big bites</text>
+</svg>
+<svg id="stage" viewBox="0 -15 600 735" preserveAspectRatio="xMidYMax meet" role="img" aria-label="A cartoon man with a ginger quiff and moustache, standing on a big weighing scale" style="overflow:visible">
+  <ellipse cx="300" cy="706" rx="240" ry="14" fill="#a9652a"/>
+  <g stroke="#35151a" stroke-width="6" stroke-linejoin="round"><path fill="#a81a16" d="M120 704l24-92h312l24 92z"/><rect x="104" y="590" width="392" height="24" rx="12" fill="#ffc61a"/><path fill="#fff6dc" d="M226 704a74 74 0 0 1 148 0z"/></g>
+  <g fill="none" stroke-width="12"><path stroke="#4fb9c9" d="M242 702a58 58 0 0 1 29-50"/><path stroke="#ffc61a" d="M271 652a58 58 0 0 1 58 0"/><path stroke="#d92c20" d="M329 652a58 58 0 0 1 29 50"/></g>
+  <path id="needle" d="M300 704v-60" stroke="#35151a" stroke-width="7" stroke-linecap="round"/>
+  <g font-family="Fredoka,sans-serif" font-weight="600" font-size="25" fill="#fff6dc" text-anchor="middle"><text x="183" y="672">Bones</text><text x="417" y="672">Boom</text></g>
+  <g id="guy"></g><g id="fx"></g>
+</svg>
+<p id="say" role="status">Go on, feed him.</p>
+<button id="again" hidden>Put him back together</button>
+</main>
+<footer><div>
+  <div id="foods" role="radiogroup" aria-label="Choose a fast food"></div>
+  <div id="acts"><button id="fat"><b>Fatter</b><span id="fl"></span></button><button id="thin"><b>Thinner</b><span>Zap a bit off</span></button></div>
+</div></footer>
+<script>
+{
+const $=i=>document.getElementById(i),INK='#35151a',calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const rnd=(a,b)=>a+Math.random()*(b-a),clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+
+// name, label on the button, weight gain, eating sound, 64x64 drawing
+const foods=[
+['Burger','a burger',.11,'squish','<path fill="#e9a03b" d="M6 28q2-20 26-20t26 20z"/><path fill="#6fbf3a" d="M4 32q7-8 14 0 7-6 14 0 7-6 14 0 7-6 14 0v5H4z"/><path fill="#7a3a1e" d="M6 37h52v9H6z"/><path fill="#e9a03b" d="M7 46h50q0 11-11 11H18Q7 57 7 46z"/>'],
+['Fries','some fries',.08,'crunch','<path fill="#ffd34d" d="M15 30V10h8v18V5h8v23V8h8v20V12h9v20z"/><path fill="#d92c20" d="M11 26q21 12 42 0l-6 33H17z"/>'],
+['Pizza','a pizza slice',.1,'squish','<path fill="#ffd34d" d="M9 18q23-9 46 0L32 60z"/><path fill="#c9772e" d="M6 18q26-18 52 0l-4 7q-22-10-44 0z"/><circle cx="25" cy="31" r="5" fill="#d92c20"/><circle cx="39" cy="32" r="5" fill="#d92c20"/><circle cx="32" cy="45" r="4" fill="#d92c20"/>'],
+['Hot dog','a hot dog',.09,'squish','<path fill="#e9a03b" d="M6 30q0-11 12-11h28q12 0 12 11v6q0 12-12 12H18Q6 48 6 36z"/><rect x="2" y="25" width="60" height="13" rx="6.5" fill="#c4402a"/><path fill="none" stroke="#ffd34d" stroke-width="4" d="M9 32q5-7 10 0t10 0 10 0 10 0 6-2"/>'],
+['Chicken','a fried chicken leg',.12,'crunch','<path fill="#fff6dc" d="M36 38l12 11q7-3 9 3t-6 6q-5 4-7-4L32 42z"/><path fill="#c9772e" d="M8 24Q8 6 27 7q19 2 18 20-2 18-14 18Q8 44 8 24z"/><path fill="none" stroke="#8d4a1c" stroke-width="3" d="M18 20q5-5 9-2M24 32q6 0 9-5"/>'],
+['Taco','a taco',.09,'crunch','<path fill="#6fbf3a" d="M8 34q1-10 9-12 2-9 12-9 9-5 15 3 10 1 12 18z"/><circle cx="23" cy="20" r="5" fill="#d92c20"/><circle cx="42" cy="21" r="5" fill="#d92c20"/><path fill="#ffc64a" d="M4 50q0-30 28-30t28 30q0 4-5 4H9q-5 0-5-4z"/>'],
+['Doughnut','a doughnut',.08,'squish','<circle cx="32" cy="32" r="26" fill="#d99645"/><path fill="#ff86ad" d="M32 9q22 1 23 23-3 9-9 6-5 10-13 7-9 6-13-3-10 1-11-10Q10 10 32 9z"/><circle cx="32" cy="31" r="8" fill="#fff6dc"/><path stroke="#fff" stroke-width="3" d="M18 22l4 3M41 17l3 4M46 31l4-2"/>'],
+['Shake','a milkshake',.1,'slurp','<path fill="none" stroke="#d92c20" stroke-width="5" d="M34 22l5-17h9"/><path fill="#fff" d="M14 24q2-13 18-13t18 13z"/><path fill="#ff9fbd" d="M12 24h40l-6 36H18z"/><path fill="#fff6dc" d="M15 36h34l-2 12H17z"/>']];
+$('syms').innerHTML=foods.map((f,i)=>`<symbol id="f${i}" viewBox="-2 -2 68 68"><g stroke="${INK}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">${f[4]}</g></symbol>`).join('');
+$('foods').innerHTML=foods.map((f,i)=>`<button role="radio" id="food${i}" data-i="${i}"><svg aria-hidden="true"><use href="#f${i}"/></svg>${f[0]}</button>`).join('');
+
+/* ---------- sound: everything is made on the spot ---------- */
+let ac,out,noiseBuf,muted=false;try{muted=localStorage.fatmeadMute==='1'}catch{}
+function wake(){
+  if(!ac){const C=window.AudioContext||window.webkitAudioContext;if(!C)return;
+    ac=new C();out=ac.createGain();const c=ac.createDynamicsCompressor();out.connect(c).connect(ac.destination);out.gain.value=muted?0:.8;
+    noiseBuf=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate);const d=noiseBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
+  if(ac.state!=='running')ac.resume().catch(()=>{});
+}
+function env(t,len,vol,att=.008){const g=ac.createGain();g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+att);g.gain.exponentialRampToValueAtTime(.0001,t+len);g.connect(out);return g}
+function tone(type,a,b,len,vol,at=0,wob=0,cut=0){ // glide from a to b Hz
+  if(!ac)return;const t=ac.currentTime+at,o=ac.createOscillator();o.type=type;o.frequency.setValueAtTime(a,t);o.frequency.exponentialRampToValueAtTime(b,t+len);
+  if(wob){const l=ac.createOscillator(),lg=ac.createGain();l.frequency.value=wob;lg.gain.value=a*.13;l.connect(lg).connect(o.frequency);l.start(t);l.stop(t+len)}
+  let n=o;if(cut){const f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=cut;f.Q.value=5;n=o.connect(f)}
+  n.connect(env(t,len,vol));o.start(t);o.stop(t+len+.02)}
+function hiss(type,a,b,len,vol,at=0,q=1){
+  if(!ac)return;const t=ac.currentTime+at,s=ac.createBufferSource(),f=ac.createBiquadFilter();s.buffer=noiseBuf;f.type=type;f.Q.value=q;
+  f.frequency.setValueAtTime(a,t);f.frequency.exponentialRampToValueAtTime(b,t+len);s.connect(f).connect(env(t,len,vol));s.start(t,Math.random());s.stop(t+len+.02)}
+const snd={
+  squish(){for(let i=0;i<3;i++){hiss('bandpass',500,1100,.09,.8,i*.15,3);tone('sine',180,110,.08,.35,i*.15)}},
+  crunch(){for(let i=0;i<3;i++)for(let j=0;j<3;j++)hiss('highpass',1500,2600,.035,.45,i*.15+j*.025)},
+  slurp(){hiss('bandpass',500,2600,.42,.9,0,7);for(let i=0;i<6;i++)tone('sine',300+i*60,600+i*70,.05,.12,.05+i*.06)},
+  grow(v){tone('triangle',170,330-clamp(v,0,1)*80,.3,.35,0,14);tone('sawtooth',105-clamp(v,0,1)*50,90-clamp(v,0,1)*45,.32,.4,.18,0,420)}, // stretch, then a tuba
+  burp(){const a=rnd(85,115);tone('sawtooth',a,a*.62,.7,.9,0,23,520);hiss('lowpass',500,200,.6,.25)},
+  ping(){tone('sine',2100,2900,.25,.3);tone('triangle',900,1900,.12,.2)},
+  zap(s){tone('sine',1100-s*200,380-s*80,.34,.35,0,9);tone('square',1700,300,.16,.07)},
+  creak(){tone('sawtooth',240,900,1.35,.16,0,19,1800);tone('sine',300,1500,1.35,.22,0,11);for(let i=0;i<9;i++)tone('triangle',120+i*25,100+i*25,.06,.3,i*.14)},
+  boom(){hiss('lowpass',3800,60,1.5,1.6);tone('sine',150,26,1.1,1.3);hiss('highpass',900,3000,.18,.9);
+    for(let i=0;i<9;i++){const t=rnd(.5,1.9);hiss('bandpass',900,300,.1,.6,t,3);tone('sine',260,90,.1,.3,t)}tone('sine',1500,300,1.3,.16,.7,6)},
+  bones(){[[0,523],[.16,622],[.32,784],[.48,740],[.72,622],[.88,523],[1.04,587],[1.2,392],[1.5,523]].forEach(([t,f])=>{tone('sine',f*2,f*2,.22,.4,t);tone('triangle',f*4,f*4,.07,.2,t);hiss('bandpass',2400,2200,.03,.5,t,6)})},
+  rattle(){for(let i=0;i<7;i++)tone('triangle',rnd(900,1700),rnd(800,1500),.05,.25,i*.06)},
+  back(){tone('sine',280,1300,.4,.3,0,7);tone('sine',500,1000,.09,.5,.42)}
+};
+
+/* ---------- the man: redrawn from one number, v: -1 bones, 0 normal, 1 bang ---------- */
+const P=n=>n.toFixed(1);
+function blob(r,cy=0){ // smooth closed shape mirrored from right-hand points
+  const p=r.map(([x,y])=>[300+x,y+cy]).concat(r.slice(1,-1).reverse().map(([x,y])=>[300-x,y+cy])),n=p.length;let d=`M${P(p[0][0])} ${P(p[0][1])}`;
+  for(let i=0;i<n;i++){const a=p[(i+n-1)%n],b=p[i],c=p[(i+1)%n],e=p[(i+2)%n];d+=`C${P(b[0]+(c[0]-a[0])/6)} ${P(b[1]+(c[1]-a[1])/6)} ${P(c[0]-(e[0]-b[0])/6)} ${P(c[1]-(e[1]-b[1])/6)} ${P(c[0])} ${P(c[1])}`}
+  return d+'z'}
+const mix=(a,b,t)=>`rgb(${a.map((x,i)=>Math.round(x+(b[i]-x)*t))})`;
+const limb=(ds,w,c)=>`<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="${ds}" stroke="${INK}" stroke-width="${P(w+9)}"/><path d="${ds}" stroke="${c}" stroke-width="${P(w)}"/></g>`;
+const quiff=`<path fill="#e8702a" stroke="${INK}" stroke-width="5" stroke-linejoin="round" d="M246 166q-10-38 20-50-8-12 2-20 30 6 52 0 40-4 36 26 10 14-2 42-8-22-24-28-34 12-62 2-16 6-22 28z"/>`;
+const tache=(y)=>`<path fill="#e8702a" stroke="${INK}" stroke-width="4" stroke-linejoin="round" d="M300 ${y}q-16-12-30 0-12 10-22 2 4 18 24 16 18 0 28-10 10 10 28 10 20 2 24-16-10 8-22-2-14-12-30 0z"/>`;
+const specs=`<g fill="none" stroke="${INK}" stroke-width="5"><circle cx="276" cy="184" r="20"/><circle cx="324" cy="184" r="20"/><path d="M296 182q4-4 8 0"/></g>`;
+const boots=(x)=>`<g stroke="${INK}" stroke-width="5" stroke-linejoin="round" fill="#1f8f95">${[-1,1].map(s=>`<path transform="translate(${P(300+s*x)} 0) scale(${s} 1)" d="M-17 590v-32h30v12q26 2 26 20z"/>`).join('')}</g>`;
+let look=0;
+function man(v,mouth,T){
+  const f=clamp(v,0,1.15),s=clamp(-v,0,1),br=calm?0:Math.sin(T*2.4)*2;
+  const skin=mix([247,190,150],f>.6?[238,92,74]:[214,206,176],f>.6?(f-.6)*1.9>1?1:(f-.6)*1.9:s*.8),shade=f>.6?'#c94a3a':'#dd9468';
+  const sh=60+50*f-18*s,ch=58+112*f-24*s+br,bw=57+168*f-32*s+br,hip=50+112*f-22*s,lt=34+48*f-23*s,lx=29+50*f-8*s,at=27+40*f-17*s,hy=-10-10*s-8*f;
+  const body=blob([[0,246-4*f],[sh*.7,252],[sh,276],[ch,335],[bw,400+16*f],[hip,452+32*f],[0,472+44*f]]);
+  const hx=92+185*f-14*s,hh=412-84*f,wave=calm?0:Math.sin(T*3)*(3+10*f);
+  const arm=[-1,1].map(k=>`M${P(300+k*(sh-10))} 285Q${P(300+k*(hx*.9+12*f))} ${P(310+10*f)} ${P(300+k*hx)} ${P(hh+k*wave)}`).join('');
+  const leg=[-1,1].map(k=>`M${P(300+k*lx)} 455L${P(300+k*lx)} 560`).join(''),thigh=[-1,1].map(k=>`M${P(300+k*lx*.7)} 455L${P(300+k*(lx+2))} 505`).join('');
+  const hem=476-66*f,cut=`M0 200H600V${P(hem-26*f)}Q300 ${P(hem+40*f)} 0 ${P(hem-26*f)}z`;
+  let stripes='';for(let y=268;y<520;y+=34)stripes+=`<path d="M0 ${y}Q300 ${P(y+70*f)} 600 ${y}"/>`;
+  const head=blob([[0,118],[42,128],[54+8*f-3*s,178],[50+50*f-17*s,222+8*f],[30+52*f-9*s,250+18*f],[0,260+22*f]]);
+  const er=54+12*f-3*s,worry=f>.62?1:0,my=238+4*f;
+  return `${limb(arm,at,skin)}${limb(leg,lt,skin)}${boots(lx)}${limb(thigh,Math.max(lt+14,34),'#7b3b8c')}
+  <path d="${body}" fill="${skin}" stroke="${INK}" stroke-width="6"/>
+  <clipPath id="cb"><path d="${body}"/></clipPath><clipPath id="ch"><path d="${cut}"/></clipPath>
+  <g clip-path="url(#cb)">
+    ${f>.25?`<path d="M${P(300-bw*.8)} ${P(470+28*f)}Q300 ${P(520+40*f)} ${P(300+bw*.8)} ${P(470+28*f)}" fill="none" stroke="${shade}" stroke-width="10" opacity=".6"/><ellipse cx="300" cy="${P(446+34*f)}" rx="6" ry="${P(4+4*f)}" fill="${INK}"/>`:''}
+    <g clip-path="url(#ch)"><path d="M0 200h600v400H0z" fill="#fff"/><g fill="none" stroke="#1f8f95" stroke-width="15">${stripes}</g><path d="M${P(300+bw*.55)} 240Q${P(300+bw*.95)} 400 ${P(300+bw*.3)} 530L600 530V240z" fill="#35151a" opacity=".13"/></g>
+    ${s>.45?`<g fill="none" stroke="${INK}" stroke-width="4" opacity="${P((s-.45)*1.3)}">${[300,322,344,366].map(y=>`<path d="M290 ${y}q-18-8-30 6M310 ${y}q18-8 30 6"/>`).join('')}</g>`:''}
+    <path d="M0 ${P(hem-26*f)}Q300 ${P(hem+40*f)} 600 ${P(hem-26*f)}" fill="none" stroke="${INK}" stroke-width="5"/>
+  </g>
+  <path d="${body}" fill="none" stroke="${INK}" stroke-width="6"/>
+  ${limb('M300 236L300 262',30+40*f-14*s,skin)}<path d="M${P(300-28-36*f+8*s)} 256Q300 ${P(300+10*f)} ${P(328+36*f-8*s)} 256" fill="${skin}" stroke="${INK}" stroke-width="5"/>
+  <g transform="translate(0 ${P(hy)}) rotate(${calm?0:P(Math.sin(T*1.7)*1.6)} 300 250)">
+    <g fill="${skin}" stroke="${INK}" stroke-width="5"><ellipse cx="${P(300-er)}" cy="192" rx="11" ry="15"/><ellipse cx="${P(300+er)}" cy="192" rx="11" ry="15"/></g>
+    <path d="${head}" fill="${skin}" stroke="${INK}" stroke-width="6"/>
+    <g fill="#f0745c" opacity=".55"><circle cx="${P(262-26*f)}" cy="216" r="${P(10+14*f-5*s)}"/><circle cx="${P(338+26*f)}" cy="216" r="${P(10+14*f-5*s)}"/></g>
+    ${f>.3?`<path d="M${P(300-40*f-14)} ${P(258+10*f)}Q300 ${P(276+14*f)} ${P(314+40*f)} ${P(258+10*f)}" fill="none" stroke="${shade}" stroke-width="5" stroke-linecap="round"/>`:''}
+    ${s>.4?`<path d="M262 212q12 10 6 26M338 212q-12 10-6 26" fill="none" stroke="${INK}" stroke-width="4" opacity="${P(s)}"/>`:''}
+    ${quiff}<g fill="#fff"><circle cx="276" cy="184" r="20"/><circle cx="324" cy="184" r="20"/></g>
+    <g fill="${INK}"><circle cx="${P(276+look*6)}" cy="${worry?182:187}" r="${worry?5:7}"/><circle cx="${P(324+look*6)}" cy="${worry?182:187}" r="${worry?5:7}"/></g>${specs}
+    <path d="${worry||s>.7?'M258 158L284 148M342 158L316 148':'M258 154q12-9 26-2M342 154q-12-9-26-2'}" fill="none" stroke="#b8501a" stroke-width="7" stroke-linecap="round"/>
+    ${mouth>.08?`<ellipse cx="300" cy="${my}" rx="${P(13+8*mouth)}" ry="${P(3+15*mouth)}" fill="#6b1420" stroke="${INK}" stroke-width="4"/>`:`<path d="${worry||s>.7?`M286 ${my+5}q14-10 28 0`:`M284 ${my-3}q16 14 32 0`}" fill="none" stroke="${INK}" stroke-width="5" stroke-linecap="round"/>`}
+    ${tache(209)}
+    ${worry?`<g fill="#8fe3e0" stroke="${INK}" stroke-width="3">${[[232,150],[372,166]].map(([x,y],i)=>`<path transform="translate(0 ${P((T*40+i*22)%44)})" d="M${x} ${y}q-9 14 0 18 9-4 0-18z"/>`).join('')}</g>`:''}
+  </g>`}
+function bones(T){
+  const k=calm?0:T*7,a=Math.sin(k)*22,b=Math.cos(k)*14,y=calm?0:Math.abs(Math.sin(k))*-9,j=calm?3:3+Math.abs(Math.sin(k*1.5))*8,W='#fffdf2';
+  const arm=(s,r)=>`<g transform="rotate(${P(r)} ${300+s*50} 284)">${limb(`M${300+s*50} 284L${300+s*88} 335L${300+s*104} ${s>0?280:392}`,10,W)}<circle cx="${300+s*88}" cy="335" r="9" fill="${W}" stroke="${INK}" stroke-width="4"/>${limb(`M${300+s*104} ${s>0?280:392}l${s*12} ${s>0?-16:14}M${300+s*104} ${s>0?280:392}l${s*-2} ${s>0?-20:18}`,6,W)}</g>`;
+  return `<g>${[-1,1].map(s=>limb(`M${300+s*20} ${445+y}L${300+s*(30+Math.abs(b))} ${P(505+y/2)}L${300+s*29} 565`,12,W)+`<circle cx="${300+s*(30+Math.abs(b))}" cy="${P(505+y/2)}" r="10" fill="${W}" stroke="${INK}" stroke-width="4"/>`).join('')}
+  <path d="M246 538q54 16 108 0l8 34q-30 12-54 2l-8-8-8 8q-24 10-54-2z" fill="#7b3b8c" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>${boots(29)}
+  <g transform="translate(0 ${P(y)})">${limb('M300 250L300 440',12,W)}${[290,314,338,362].map((r,i)=>limb(`M300 ${r}q-${46-i*4}-8-${44-i*5} 20M300 ${r}q${46-i*4}-8 ${44-i*5} 20`,8,W)).join('')}
+  ${limb('M250 284L350 284',9,W)}<path d="M262 424q38 18 76 0 8 32-20 36-18-14-36 0-28-4-20-36z" fill="${W}" stroke="${INK}" stroke-width="5"/>${arm(-1,a)}${arm(1,-a)}
+  <g transform="translate(0 -16) rotate(${P(b*.6)} 300 250)"><path transform="translate(0 ${P(j)})" d="M270 226h60l-6 30q-24 10-48 0z" fill="${W}" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M300 116q58 0 56 62-2 26-22 32v22h-68v-22q-20-6-22-32-2-62 56-62z" fill="${W}" stroke="${INK}" stroke-width="6"/><path d="M276 220v12M288 220v12M300 220v12M312 220v12M324 220v12" stroke="${INK}" stroke-width="4"/>
+  <g fill="${INK}"><circle cx="276" cy="184" r="15"/><circle cx="324" cy="184" r="15"/></g><g fill="#ffc61a"><circle cx="278" cy="184" r="4"/><circle cx="326" cy="184" r="4"/></g>${quiff}${specs}${tache(203)}</g></g></g>`}
+
+/* ---------- game ---------- */
+let sel=0,goal=0,v=0,vel=0,mode='on',mt=0,chew=0,T=0,last=0,eaten=0,bits=[],shake=0,popped=false;
+const say=t=>{$('say').textContent=t};
+const lines=[[-.99,'Skin and bones, minus the skin.'],[-.75,'A strong breeze would do it.'],[-.5,'His vest is wearing him.'],[-.2,'Looking a bit peaky.'],[.15,'Fit as a fiddle.'],[.35,'Just a snack, he says.'],[.55,'The vest is giving up.'],[.75,'He can no longer see his boots.'],[.9,'Getting very, very tight.'],[9,'One more. What could go wrong?']];
+const mood=()=>say(lines.find(l=>goal<=l[0])[1]);
+function pick(i,focus){sel=i;[...$('foods').children].forEach((b,n)=>{b.setAttribute('aria-checked',n===i);b.tabIndex=n===i?0:-1});$('fl').textContent='Feed him '+foods[i][1];if(focus)$('food'+i).focus()}
+function add(svg,o){const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.innerHTML=svg;$('fx').append(g);const b={g,x:300,y:400,vx:0,vy:0,r:0,vr:0,sc:1,t:0,life:2,grav:900,...o};bits.push(b);return b}
+const foodBit=(i,z)=>`<use href="#f${i}" x="${-z/2}" y="${-z/2}" width="${z}" height="${z}"/>`;
+const puff=c=>`<circle r="20" fill="${c}"/>`;
+function ui(){const off=mode==='fuse'||mode==='gone';$('fat').disabled=off;$('thin').disabled=off||mode==='bones';$('again').hidden=mode!=='gone'||mt<1.3}
+function feed(){
+  if(mode==='fuse'||mode==='gone')return;wake();const i=sel,side=Math.random()<.5?-1:1;look=side;
+  add(foodBit(i,96),{fly:1,sx:300+side*270,life:.42,done(){bite(i)}})}
+function bite(i){
+  if(mode==='fuse'||mode==='gone')return;const f=foods[i];snd[f[3]]();chew=.5;eaten++;look=0;
+  for(let n=0;n<6;n++)add(`<circle r="${rnd(3,6)}" fill="${['#e9a03b','#ffd34d','#d92c20'][n%3]}"/>`,{x:300,y:225,vx:rnd(-170,170),vy:rnd(-220,-40),life:.8});
+  if(mode==='bones'){mode='on';v=-.97;goal=-.8;cloud();snd.back();say('He has some meat on him again.');ui();return}
+  goal=Math.min(1,goal+f[2]);snd.grow(goal);
+  if(goal>.5&&!popped){popped=true;snd.ping();add(`<circle r="10" fill="#ffc61a" stroke="${INK}" stroke-width="4"/>`,{y:420,vx:300,vy:-520,vr:600})}
+  if(goal>=.995){mode='fuse';mt=0;say('Uh oh.');snd.creak();ui();return}
+  if(eaten%4===0)setTimeout(()=>mode==='on'&&snd.burp(),520);
+  mood()}
+function slim(){
+  if(mode!=='on')return;wake();goal=Math.max(-1,goal-.125);if(goal<.5)popped=false;snd.zap(Math.max(0,-goal));
+  for(let n=0;n<7;n++)add(`<path d="M0-12L4-3 13 0 4 4 0 13-4 4-13 0-4-3z" fill="#fff" stroke="${INK}" stroke-width="2"/>`,{x:300+rnd(-1,1)*(80+150*Math.max(0,v)),y:rnd(230,520),vy:rnd(-90,-20),grav:0,life:.6,vr:200});
+  if(goal<-.99){goal=-1;mode='bones';v=-1;vel=0;cloud();snd.rattle();setTimeout(()=>mode==='bones'&&snd.bones(),420);ui()}
+  mood()}
+function cloud(){for(let n=0;n<14;n++)add(puff('#fff'),{x:300+rnd(-80,80),y:rnd(170,560),vx:rnd(-90,90),vy:rnd(-60,20),grav:0,life:.7,sc:rnd(1,2.4)})}
+function boom(){
+  mode='gone';mt=0;shake=calm?0:1;snd.boom();say('Kaboom! That was one too many.');ui();
+  let star='';for(let n=0;n<28;n++){const a=n/28*Math.PI*2,r=n%2?150:n%4?270:320;star+=(n?'L':'M')+P(Math.cos(a)*r)+' '+P(Math.sin(a)*r)}
+  add(`<path d="${star}z" fill="#d92c20" stroke="${INK}" stroke-width="8"/><path d="${star}z" fill="#ffc61a" transform="scale(.72)"/><path d="${star}z" fill="#fff" transform="scale(.4)"/>`,{y:370,grav:0,life:.55,star:1});
+  for(let n=0;n<(calm?10:34);n++)add(foodBit(n%8,rnd(50,100)),{x:300+rnd(-60,60),y:370+rnd(-60,60),vx:rnd(-520,520),vy:rnd(-900,-120),vr:rnd(-500,500),life:2.6});
+  for(let n=0;n<16;n++)add(puff(n%2?'#fff':'#f6d9a8'),{y:380,vx:rnd(-260,260),vy:rnd(-230,160),grav:-60,life:1.5,sc:rnd(1.5,4)});
+  const at=s=>`<g transform="translate(-300 -200)">${s}</g>`;
+  add(at(tache(195)),{y:210,vx:-50,vy:-420,drift:1,life:6});add(at(specs),{y:180,vx:110,vy:-620,vr:160,life:3});
+  add(`<path d="M-54-30q54 16 108 0l14 58q-34 12-60 2L0 12-8 30q-26 10-60-2z" fill="#7b3b8c" stroke="${INK}" stroke-width="5"/>`,{y:450,vx:60,vy:-560,drift:1,life:6})}
+function reset(quiet){goal=0;v=mode==='gone'?-.6:v;vel=0;const was=mode;mode='on';popped=false;eaten=0;chew=0;look=0;bits.forEach(b=>b.g.remove());bits=[];if(!quiet){wake();snd.back();if(was!=='on')cloud()}say('Good as new. Go on, feed him.');ui()}
+function frame(now){
+  const dt=Math.min(.033,(now-last)/1000||0);last=now;T+=dt;mt+=dt;
+  if(mode==='on'){vel+=((goal-v)*150-vel*(calm?25:9))*dt;v+=vel*dt}
+  if(mode==='fuse'){v+=(1.12-v)*dt*3;if(mt>1.4)boom()}
+  if(mode==='gone'&&mt>1.3&&$('again').hidden)ui();
+  chew=Math.max(0,chew-dt);shake=Math.max(0,shake-dt*1.6);
+  const flying=bits.some(b=>b.fly),mouth=mode==='fuse'?.9:chew?Math.abs(Math.sin(chew*21))*.6:flying?1:0;
+  const q=mode==='fuse'&&!calm?mt*7:shake*22;
+  $('guy').setAttribute('transform',`translate(${P(rnd(-q,q))} ${P(rnd(-q,q)*.4)})`);
+  $('guy').innerHTML=mode==='bones'?bones(T):mode==='gone'?boots(79)+(calm?'':[221,379].map((x,i)=>{const p=(T*.7+i*.5)%1;return`<circle cx="${P(x+Math.sin(p*9)*8)}" cy="${P(550-p*90)}" r="${P(6+p*14)}" fill="#fff" opacity="${P((1-p)*.8)}"/>`}).join('')):man(v,mouth,T);
+  $('needle').setAttribute('transform',`rotate(${P(mode==='gone'?88+Math.sin(T*30)*(calm?0:3):clamp(v,-1.05,1.1)*80)} 300 704)`);
+  for(const b of bits.slice()){
+    b.t+=dt;const p=b.t/b.life;
+    if(p>=1){b.g.remove();bits.splice(bits.indexOf(b),1);b.done?.();continue}
+    if(b.fly){b.x=b.sx+(300-b.sx)*p;b.y=560+(222-560)*p-Math.sin(p*Math.PI)*120;b.r=p*360;b.sc=1-.55*p*p}
+    else{b.vy+=b.grav*dt;if(b.drift&&b.vy>70){b.vy=70;b.x+=Math.sin(b.t*3)*1.8;b.r=Math.sin(b.t*3)*22}b.x+=b.vx*dt;b.y+=b.vy*dt;b.r+=b.vr*dt;if(b.drift&&b.y>565){b.y=565;b.vx=0;b.r=0}}
+    b.g.setAttribute('transform',`translate(${P(b.x)} ${P(b.y)}) rotate(${P(b.r)}) scale(${(b.star?Math.min(1,p*5):b.sc).toFixed(2)})`);
+    b.g.setAttribute('opacity',P(b.fly?1:Math.min(1,(1-p)*3)))}
+  requestAnimationFrame(frame)}
+
+$('foods').onclick=e=>{const b=e.target.closest('button');if(b){wake();pick(+b.dataset.i);if(ac)tone('sine',500,800,.07,.2)}};
+$('foods').onkeydown=e=>{const d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(d){e.preventDefault();pick((sel+d+8)%8,true)}};
+$('fat').onclick=feed;$('thin').onclick=slim;$('reset').onclick=()=>reset();$('again').onclick=()=>reset();
+const muteUi=()=>{$('mute').textContent=muted?'Sound off':'Sound on';$('mute').setAttribute('aria-pressed',muted)};
+$('mute').onclick=()=>{muted=!muted;wake();if(out)out.gain.value=muted?0:.8;try{localStorage.fatmeadMute=muted?'1':'0'}catch{}muteUi()};
+muteUi();pick(0);ui();
+const hot=window.claude?.hot,start=d=>{if(d&&typeof d.goal==='number'){pick(clamp(d.sel|0,0,7));goal=v=clamp(d.goal,-1,.99);if(goal<=-.99)mode='bones';if(goal)mood();ui()}requestAnimationFrame(frame)};
+hot?.snapshot?.(()=>({sel,goal:mode==='gone'||mode==='fuse'?0:goal}));
+hot?.ready?hot.ready(start):start(hot?.data??{});
+}
+</script>
+</body>
+</html>
