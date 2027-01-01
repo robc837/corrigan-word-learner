@@ -308,6 +308,8 @@ const later=(sec,fn)=>timers.push({sec,fn}),busy=()=>mode!=='on'&&mode!=='bones'
 const say=t=>{$('say').textContent=t};
 // captions: [smallest size, biggest size, line]. Each size band holds more lines than it takes taps to cross.
 const fed=[
+[-0.15,1,"Eight quid a pint? That's how empires fall."],[-0.15,1,"He's written to the council about the bins. Again."],[-0.15,1,"Self-checkouts. That's where it all went wrong."],
+[0.25,1,"Twenty's plenty? He can't waddle that fast."],
 [-0.15,1,"Had a tenner on the 3:15. It's still running."],[-0.15,1,"His horse stopped for a pie as well."],[-0.15,1,"Ten-fold acca. First leg's already fucked."],
 [0.25,1,"The jockey's taken one look and resigned."],[0.25,1,"Evens he pops before the next race."],
 [-0.15,1,"Forty years old and still can't say no to chips."],[-0.15,1,"Works in banking. Mostly deposits, by the look of it."],[-0.15,1,"He'll be putting that on expenses."],
@@ -329,6 +331,8 @@ const fed=[
 [.3,1,"That shirt's doing some serious bloody work."],[.3,1,"Shirt's gone from home kit to crop top."],[.3,1,"The scale has asked for a day off."],
 [.4,1,"He's got his own postcode now."],[.4,1,"Greater Anglia have asked him to buy two tickets."],[.4,1,"He can no longer see his boots."],[.4,1,"The Swan are widening the door."],[.4,1,"He's blocking the High Street."]];
 const zapped=[
+[-0.3,1,"Chocolate bars have shrunk as well. He's livid."],[-0.3,1,"Blames the new bypass for this."],
+[-0.99,-0.3,"Too weak to moan about the parking."],
 [-0.3,1,"Lost more than that at Chelmsford races."],
 [-0.99,-0.3,"Finally, jockey weight."],[-0.99,-0.3,"Put his dinner money on a donkey."],
 [-0.3,1,"Forty. His knees are sixty."],[-0.3,1,"That's a big withdrawal."],
@@ -363,7 +367,7 @@ float:["Who put helium in this prick?","He's cleared for take-off.","Southend Ai
 sink:["Oh, for fuck's sake. Not the pavement.","The pavement has resigned.","Basildon Council will not be happy.","He's in the River Crouch now.","Another bloody pothole."],
 kick:["He's got a tenner on Spurs. Pray for him.","Kick-off. Strap in, this'll be shit.","Match day. What could go wrong?","Kick-off. He's nervous already.","Spurs are on. Hide the breakables."],
 goal:["GOAL! The acca lives!","GOAL! Fucking get in!","GOAL! Absolute scenes! Trousers off!","GOAL! Spurs score! He's airborne!","GOAL! Somebody hold his pint!","GOAL! He's booked the open-top bus!","GOAL! The scale just left the ground!"],
-against:["There goes the acca.","Cash out! Cash out! Too bloody late.","Oh, for fuck's sake, Spurs.","Absolute shower of shit.","My nan would've saved that, and she's dead.","Oh no. They've let one in.","Here we go again.","Defending like a wet Greggs bag.","He's seen this film before.","That's another one. Of course it is.","The keeper waved at it."],
+against:["Don't get him started on VAR.","There goes the acca.","Cash out! Cash out! Too bloody late.","Oh, for fuck's sake, Spurs.","Absolute shower of shit.","My nan would've saved that, and she's dead.","Oh no. They've let one in.","Here we go again.","Defending like a wet Greggs bag.","He's seen this film before.","That's another one. Of course it is.","The keeper waved at it."],
 lost:["Full time. Bet lost, dignity lost. Pie!","Full time. Bottled it, the useless bastards. Pie!","Full time. They've thrown it away. Comfort food!","Full time. Spurs have Spursed it. Feed him!","Full time. He's eating his feelings."],
 won:["Full time. The bet's come in! Morettis all round!","Full time. Bloody hell, they've actually won!","Full time. SPURS WIN! Check what's in that Bowyer!","Full time. They held on! He's having a cry."],
 night:["Moonlight's bouncing off his forehead.","Shitfaced, and it's only half eight.","He's lost his keys, his phone and his bloody dignity.","Chucking-out time at The Swan.","Night out in Wickford. He's had a few already.","Last orders was an hour ago.","The last train's gone. So has he."],
